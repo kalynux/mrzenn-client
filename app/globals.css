@@ -1,26 +1,82 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* WhatsApp-inspired colors - Light Theme */
+  --primary-color: #25d366;
+  --secondary-color: #128c7e;
+  --text-color: #333333;
+  --background-color: #ffffff;
+  --card-background: #f5f5f5;
+  --border-color: #e0e0e0;
+  --header-background: #075e54;
+  --header-text: #ffffff;
+  --footer-background: #273443;
+  --footer-text: #ffffff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark"] {
+  /* WhatsApp-inspired colors - Dark Theme */
+  --primary-color: #25d366;
+  --secondary-color: #128c7e;
+  --text-color: #f0f0f0;
+  --background-color: #121b22;
+  --card-background: #1f2c34;
+  --border-color: #2a3942;
+  --header-background: #1f2c34;
+  --header-text: #f0f0f0;
+  --footer-background: #0c1419;
+  --footer-text: #f0f0f0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+  background-color: var(--background-color);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 2rem 0;
+  }
 }

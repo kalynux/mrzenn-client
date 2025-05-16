@@ -1,0 +1,73 @@
+"use client"
+
+import { useState } from "react"
+import { useTheme } from "../theme-provider"
+import { useLanguage } from "../language-provider"
+import styles from "./header.module.css"
+
+export default function Header() {
+  const { theme, toggleTheme } = useTheme()
+  const { language, setLanguage, t } = useLanguage()
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const toggleMenu = () => {
+    setMenuOpen(!menuOpen)
+  }
+
+  return (
+    <header className={styles.header}>
+      <div className={`container ${styles.headerContainer}`}>
+        <div className={styles.logo}>
+          <span className={styles.logoText}>MrZenn Bot</span>
+        </div>
+
+        <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`}>
+          <ul className={styles.navList}>
+            <li className={styles.navItem}>
+              <a href="#home">{t("nav.home")}</a>
+            </li>
+            <li className={styles.navItem}>
+              <a href="#features">{t("nav.features")}</a>
+            </li>
+            <li className={styles.navItem}>
+              <a href="#pricing">{t("nav.pricing")}</a>
+            </li>
+            <li className={styles.navItem}>
+              <a href="#contact">{t("nav.contact")}</a>
+            </li>
+          </ul>
+
+          <div className={styles.controls}>
+            <div className={styles.languageSelector}>
+              {/* <span>{t("language.select")}:</span> */}
+              <button
+                className={`${styles.langButton} ${language === "en" ? styles.active : ""}`}
+                onClick={() => setLanguage("en")}
+              >
+                EN
+              </button>
+              <button
+                className={`${styles.langButton} ${language === "fr" ? styles.active : ""}`}
+                onClick={() => setLanguage("fr")}
+              >
+                FR
+              </button>
+            </div>
+
+            <button className={styles.themeToggle} onClick={toggleTheme} aria-label={t("theme.toggle")}>
+              {theme === "light" ? "🌙" : "☀️"}
+            </button>
+          </div>
+        </nav>
+
+        <button className={styles.menuButton} onClick={toggleMenu} aria-label="Toggle menu">
+          <div className={`${styles.menuIcon} ${menuOpen ? styles.open : ""}`}>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
+      </div>
+    </header>
+  )
+}
