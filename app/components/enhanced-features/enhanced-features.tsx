@@ -116,7 +116,7 @@ export default function EnhancedFeatures() {
                                         shipping costs $5.99.
                                     </div>
                                     <div className={styles.messageReceived}>
-                                        What's your return policy?
+                                        What&apos;s your return policy?
                                     </div>
                                     <div className={styles.messageSent}>
                                         We offer a 30-day return policy for all unused items in
