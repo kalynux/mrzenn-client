@@ -111,7 +111,7 @@ export const translations: Translations = {
     },
     'features.list.free_trial': {
         en: '✓ 1 day free trial',
-        fr: "✓ Essai gratuit d'1 jour",
+        fr: '✓ Essai gratuit d\'1 jour',
     },
     'enhanced.title': {
         en: 'Our Core Features',
@@ -119,11 +119,11 @@ export const translations: Translations = {
     },
     'enhanced.feature1.title': {
         en: 'Product Image Viewer',
-        fr: "Visionneuse d'Images de Produits",
+        fr: 'Visionneuse d\'Images de Produits',
     },
     'enhanced.feature1.description': {
         en: 'Allow customers to browse all images of a product with an intuitive gallery interface.',
-        fr: "Permettez aux clients de parcourir toutes les images d'un produit avec une interface de galerie intuitive.",
+        fr: 'Permettez aux clients de parcourir toutes les images d\'un produit avec une interface de galerie intuitive.',
     },
     'enhanced.feature1.bullet1': {
         en: 'Multi-angle product views for better customer understanding.',
