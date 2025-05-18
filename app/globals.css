@@ -3,13 +3,31 @@
   --primary-color: #25d366;
   --secondary-color: #128c7e;
   --text-color: #333333;
-  --background-color: #ffffff;
-  --card-background: #f5f5f5;
+  /* --background-color: #ffffff;
+  --card-background: #f5f5f5; */
+  --background-color: #f5f7fa;
+  --card-background: #ffffff;
+  --card-background-2: #ececec;
   --border-color: #e0e0e0;
   --header-background: #075e54;
   --header-text: #ffffff;
   --footer-background: #273443;
   --footer-text: #ffffff;
+
+  
+  /* Add these new variables for the help & support page */
+  --primary: #0070f3;
+  --primary-hover: #0060df;
+  --primary-rgb: 0, 112, 243;
+  --background: #ffffff;
+  --background-secondary: #f9fafb;
+  --background-tertiary: #f1f5f9;
+  --background-hover: #f1f5f9;
+  --foreground: #111827;
+  --foreground-secondary: #4b5563;
+  --border: #e5e7eb;
+  --code-background: #f1f5f9;
+  --code-foreground: #1e293b;
 }
 
 [data-theme="dark"] {
@@ -19,11 +37,27 @@
   --text-color: #f0f0f0;
   --background-color: #121b22;
   --card-background: #1f2c34;
+  --card-background-2: #2c3d48;
   --border-color: #2a3942;
   --header-background: #1f2c34;
   --header-text: #f0f0f0;
   --footer-background: #0c1419;
   --footer-text: #f0f0f0;
+
+  
+  /* Add these new variables for the help & support page in dark mode */
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-rgb: 59, 130, 246;
+  --background: #1e1e2e;
+  --background-secondary: #181825;
+  --background-tertiary: #11111b;
+  --background-hover: #313244;
+  --foreground: #cdd6f4;
+  --foreground-secondary: #a6adc8;
+  --border: #313244;
+  --code-background: #11111b;
+  --code-foreground: #cdd6f4;
 }
 
 * {
@@ -39,6 +73,7 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   color: var(--text-color);
   background-color: var(--background-color);
+  height: 100%;
 }
 
 a {
@@ -78,5 +113,9 @@ button {
 @media (max-width: 768px) {
   .section {
     padding: 2rem 0;
+  }
+
+  .container {
+    padding: 0 0.75rem;
   }
 }

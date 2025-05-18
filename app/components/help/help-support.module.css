@@ -1,0 +1,119 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--foreground);
+}
+
+.header p {
+    font-size: 1.1rem;
+    color: var(--foreground-secondary);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.commandsSection {
+    background-color: var(--background-secondary);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.categoryTabs {
+    display: flex;
+    overflow-x: auto;
+    background-color: var(--background-tertiary);
+    border-bottom: 1px solid var(--border);
+}
+
+.categoryTab {
+    padding: 1rem 1.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--foreground-secondary);
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.categoryTab:hover {
+    color: var(--foreground);
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.activeTab {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+    background-color: var(--background-secondary);
+}
+
+.commandsList {
+    padding: 1.5rem;
+}
+
+.commandsList h2 {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    color: var(--foreground);
+}
+
+.formSection {
+    background-color: var(--background-secondary);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+}
+
+/* Dark mode styles */
+.dark .container {
+    --background-secondary: #1e1e2e;
+    --background-tertiary: #181825;
+    --foreground-secondary: #a6adc8;
+    --border: #313244;
+}
+
+@media (min-width: 768px) {
+    .commandsSection {
+        flex: 3;
+    }
+
+    .formSection {
+        flex: 2;
+    }
+}
+
+@media (max-width: 767px) {
+    .container {
+        padding: 2rem .5rem;
+    }
+
+    .formSection,
+    .commandsList {
+        padding: 1rem;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .categoryTab {
+        padding: 0.75rem 1rem;
+    }
+}

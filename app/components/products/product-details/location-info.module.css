@@ -1,0 +1,53 @@
+.locationInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.country {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  color: var(--text-color);
+}
+
+.country svg {
+  width: 20px;
+  height: 20px;
+  color: var(--primary-color);
+}
+
+.regions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.regionsTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-color);
+  margin: 0;
+}
+
+.regionTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.regionTag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--text-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  .regionTag {
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+}

@@ -1,0 +1,48 @@
+.formattedDescription {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+.formattedDescription strong {
+  font-weight: bold;
+}
+
+.formattedDescription em {
+  font-style: italic;
+}
+
+.formattedDescription del {
+  text-decoration: line-through;
+}
+
+.formattedDescription code {
+  font-family: monospace;
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 0.1rem 0.2rem;
+  border-radius: 3px;
+}
+
+.formattedDescription ul,
+.formattedDescription ol {
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+}
+
+.formattedDescription li {
+  margin-bottom: 0.5rem;
+}
+
+.formattedDescription ul li {
+  list-style-type: disc;
+}
+
+.formattedDescription ol li {
+  list-style-type: decimal;
+}
+
+@media (prefers-color-scheme: dark) {
+  .formattedDescription code {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+}

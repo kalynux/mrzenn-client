@@ -1,0 +1,180 @@
+.messageList {
+  padding: 1rem;
+}
+
+.productInfo {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background-color: rgba(0, 0, 0, 0.03);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.productImageContainer {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-right: 1rem;
+  flex-shrink: 0;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.productImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.productDetails {
+  flex: 1;
+}
+
+.productCode {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+  color: var(--text-color);
+}
+
+.productDescription {
+  font-size: 0.875rem;
+  color: var(--text-color);
+  opacity: 0.8;
+  margin: 0;
+}
+
+.messageGroup {
+  margin-bottom: 1.5rem;
+}
+
+.dateHeader {
+  text-align: center;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.dateHeader span {
+  background-color: var(--card-background-2);
+  padding: 0 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-color);
+  opacity: 0.7;
+  position: relative;
+  z-index: 1;
+}
+
+.dateHeader::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.1);
+  z-index: 0;
+}
+
+.messageItem {
+  display: flex;
+  margin-bottom: 1rem;
+  max-width: 80%;
+  background-color: var(--card-background-2);
+  border-radius: 12px;
+}
+
+/* .userMessage {
+  margin-right: auto;
+}
+
+.botMessage {
+  margin-left: auto;
+} */
+
+.messageContent {
+  padding: 0.75rem 1rem;
+  position: relative;
+}
+
+/* .userMessage .messageContent {
+  background-color: var(--card-background-2);
+  border-bottom-left-radius: 4px;
+}
+
+.botMessage .messageContent {
+  background-color: #dcf8c6;
+  border-bottom-right-radius: 4px;
+} */
+
+.messageText {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+.messageTime {
+  font-size: 0.7rem;
+  color: var(--text-color);
+  opacity: 0.7;
+  display: block;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .messageList {
+    padding: 0.75rem;
+  }
+
+  .productInfo {
+    padding: 0.75rem;
+  }
+
+  .productImageContainer {
+    width: 50px;
+    height: 50px;
+  }
+
+  .messageItem {
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 480px) {
+  .messageList {
+    padding: 0.5rem;
+  }
+
+  .productInfo {
+    padding: 0.5rem;
+  }
+
+  .productImageContainer {
+    width: 40px;
+    height: 40px;
+    margin-right: 0.75rem;
+  }
+
+  .productCode {
+    font-size: 0.9rem;
+  }
+
+  .productDescription {
+    font-size: 0.8rem;
+  }
+
+  .messageItem {
+    max-width: 95%;
+  }
+
+  .messageContent {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .messageText {
+    font-size: 0.85rem;
+  }
+}

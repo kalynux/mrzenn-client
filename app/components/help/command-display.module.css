@@ -1,0 +1,157 @@
+.commandCard {
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.commandCard:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.commandHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  cursor: pointer;
+  background-color: var(--background);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.2s ease;
+}
+
+.commandHeader:hover {
+  background-color: var(--background-hover);
+}
+
+.commandHeader h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.expandButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.expandIcon {
+  width: 12px;
+  height: 12px;
+  position: relative;
+}
+
+.expandIcon::before,
+.expandIcon::after {
+  content: "";
+  position: absolute;
+  background-color: var(--foreground);
+  transition: transform 0.3s ease;
+}
+
+.expandIcon::before {
+  width: 12px;
+  height: 2px;
+  top: 5px;
+  left: 0;
+}
+
+.expandIcon::after {
+  width: 2px;
+  height: 12px;
+  top: 0;
+  left: 5px;
+}
+
+.expandButton.expanded .expandIcon::after {
+  transform: rotate(90deg);
+}
+
+.commandDetails {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  padding: 0 1rem;
+}
+
+.commandDetails.expanded {
+  max-height: 500px;
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.detailRow {
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.detailLabel {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--foreground-secondary);
+  font-size: 0.9rem;
+}
+
+.codeBlock {
+  background-color: var(--code-background);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: var(--code-foreground);
+  display: inline-block;
+  word-break: break-all;
+}
+
+.note {
+  font-style: italic;
+  color: var(--foreground-secondary);
+}
+
+.copyButton {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  margin-top: 0.5rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.copyButton:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Dark mode styles */
+.dark .commandCard {
+  --background-hover: #313244;
+  --code-background: #181825;
+  --code-foreground: #cdd6f4;
+}
+
+/* Media queries for responsive design */
+@media (min-width: 768px) {
+  .detailRow {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .detailLabel {
+    width: 120px;
+    margin-bottom: 0;
+    margin-right: 1rem;
+  }
+}

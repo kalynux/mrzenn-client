@@ -1,0 +1,211 @@
+.conversationItem {
+  background-color: var(--card-background);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.conversationItem.expanded {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.conversationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.conversationHeader:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0; /* Allows text to truncate properly */
+}
+
+.userAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.userDetails {
+  min-width: 0; /* Allows text to truncate properly */
+}
+
+.userName {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+  color: var(--text-color);
+}
+
+.lastMessage {
+  font-size: 0.875rem;
+  color: var(--text-color);
+  opacity: 0.8;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.conversationMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.timestamp {
+  font-size: 0.75rem;
+  color: var(--text-color);
+  opacity: 0.7;
+}
+
+.whatsappButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.whatsappButton:hover {
+  background-color: rgba(37, 211, 102, 0.1);
+}
+
+.whatsappIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.dropdownToggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-color);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.dropdownToggle:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dropdownToggle svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.dropdownToggle.expanded svg {
+  transform: rotate(180deg);
+}
+
+.conversationContent {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.loadingContainer,
+.errorContainer,
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.loadingSpinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-left-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 0.75rem;
+}
+
+.errorMessage {
+  color: #e53935;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 768px) {
+  .conversationHeader {
+    padding: 0.75rem;
+  }
+
+  .userAvatar {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+    margin-right: 0.75rem;
+  }
+
+  .userName {
+    font-size: 0.9rem;
+  }
+
+  .lastMessage {
+    font-size: 0.8rem;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 576px) {
+  .conversationHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .userInfo {
+    margin-bottom: 0.75rem;
+    width: 100%;
+  }
+
+  .conversationMeta {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .lastMessage {
+    max-width: 100%;
+  }
+}

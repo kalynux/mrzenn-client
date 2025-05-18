@@ -2,8 +2,6 @@ import type React from "react"
 import "./globals.css"
 import { ThemeProvider } from "./components/theme-provider"
 import { LanguageProvider } from "./components/language-provider"
-import Header from "./components/header/header"
-import Footer from "./components/footer/footer"
 
 export const metadata = {
   title: "MrZenn WhatsApp Bot",
@@ -20,9 +18,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <LanguageProvider>
-            <Header />
             <main>{children}</main>
-            <Footer />
           </LanguageProvider>
         </ThemeProvider>
       </body>

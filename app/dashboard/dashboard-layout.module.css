@@ -1,0 +1,29 @@
+.dashboardLayout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboardMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  height: 100%;
+}
+
+.dashboardContent {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  background-color: var(--background-color);
+}
+
+@media (max-width: 768px) {
+  .dashboardLayout {
+    flex-direction: column;
+  }
+
+  .dashboardContent {
+    padding: 5px;
+  }
+}
