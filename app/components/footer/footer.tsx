@@ -83,7 +83,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className={styles.footerLinks}>
+          {/* <div className={styles.footerLinks}>
             <h3>Resources</h3>
             <ul>
               <li>
@@ -99,7 +99,7 @@ export default function Footer() {
                 <a href="#">Support</a>
               </li>
             </ul>
-          </div>
+          </div> */}
 
           <div className={styles.footerContact}>
             <h3>Contact Us</h3>

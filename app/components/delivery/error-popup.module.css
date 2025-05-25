@@ -1,0 +1,209 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.popup {
+  background-color: var(--card-background);
+  border-radius: 16px;
+  padding: 2rem;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border-color);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.errorIcon {
+  margin: 0 auto 1rem;
+  width: 48px;
+  height: 48px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: var(--foreground-secondary, #666);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.content {
+  margin-bottom: 2rem;
+}
+
+.errorDetails {
+  background-color: #fef2f2;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #ef4444;
+}
+
+[data-theme="dark"] .errorDetails {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.errorTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.errorMessage {
+  color: #dc2626;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+[data-theme="dark"] .errorMessage {
+  color: #fca5a5;
+}
+
+.suggestions {
+  background-color: var(--background-secondary, #f9fafb);
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.suggestionsTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+
+.suggestionsList {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: var(--foreground-secondary, #666);
+}
+
+.suggestionsList li {
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.suggestionsList li:last-child {
+  margin-bottom: 0;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.button {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.retryButton {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.retryButton:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-1px);
+}
+
+.cancelButton {
+  background-color: var(--background-secondary, #f3f4f6);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+.cancelButton:hover {
+  background-color: var(--border-color);
+  transform: translateY(-1px);
+}
+
+.closeButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 6px;
+  color: var(--foreground-secondary, #666);
+  transition: all 0.2s;
+}
+
+.closeButton:hover {
+  background-color: var(--background-secondary, #f3f4f6);
+  color: var(--text-color);
+}
+
+@media (max-width: 768px) {
+  .popup {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .button {
+    justify-content: center;
+  }
+
+  .errorDetails,
+  .suggestions {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .overlay {
+    padding: 0.5rem;
+  }
+
+  .popup {
+    padding: 1rem;
+  }
+
+  .header {
+    margin-bottom: 1.5rem;
+  }
+
+  .title {
+    font-size: 1.25rem;
+  }
+
+  .content {
+    margin-bottom: 1.5rem;
+  }
+}
