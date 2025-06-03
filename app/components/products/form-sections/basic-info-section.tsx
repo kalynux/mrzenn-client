@@ -3,22 +3,31 @@
 import type React from 'react';
 
 import { useState, useRef, type ChangeEvent } from 'react';
-import type { ProductFormData } from '../add-product-form';
-import WhatsAppRichEditor from "../whatsapp-rich-editor";
+import WhatsAppRichEditor from '../whatsapp-rich-editor';
 import styles from '../add-product-form.module.css';
-import Image from "next/image";
+import Image from 'next/image';
+import { UserPlanLimitType } from '../../services/types/plans';
+import { ProductFormDataType } from "../../services/types/products";
 
 interface BasicInfoSectionProps {
-    formData: ProductFormData;
-    onChange: (field: keyof ProductFormData, value: any) => void;
+    formData: ProductFormDataType;
+    onChange: (field: keyof ProductFormDataType, value: any) => void;
     errors: Record<string, string>;
+    planLimit: UserPlanLimitType;
 }
 
-export default function BasicInfoSection({ formData, onChange, errors }: BasicInfoSectionProps) {
+export default function BasicInfoSection({
+    formData,
+    onChange,
+    errors,
+    planLimit,
+}: BasicInfoSectionProps) {
     const mainImageInputRef = useRef<HTMLInputElement>(null);
     const galleryInputRef = useRef<HTMLInputElement>(null);
     const [dragActive, setDragActive] = useState(false);
+    const [internError, setInternError] = useState<string | null>(null);
 
+    const maxLenthUploadable = planLimit.maxGalleryImages - formData.gallery.length;
     // Handle main image upload
     const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
@@ -37,29 +46,41 @@ export default function BasicInfoSection({ formData, onChange, errors }: BasicIn
 
     // Handle gallery images upload
     const handleGalleryUpload = (e: ChangeEvent<HTMLInputElement>) => {
+        setInternError(null);
         const files = e.target.files;
         if (files && files.length > 0) {
-            const newFiles = Array.from(files);
-            const updatedGallery = [...formData.gallery, ...newFiles];
-            onChange('gallery', updatedGallery);
+            const isMax = files.length <= maxLenthUploadable;
+            if (isMax) {
+                const newFiles = Array.from(files);
+                const updatedGallery = [...formData.gallery, ...newFiles];
+                onChange('gallery', updatedGallery);
 
-            // Create preview URLs
-            const newPreviews: string[] = [];
-            newFiles.forEach((file) => {
-                const reader = new FileReader();
-                reader.onload = () => {
-                    newPreviews.push(reader.result as string);
-                    if (newPreviews.length === newFiles.length) {
-                        onChange('galleryPreviews', [...formData.galleryPreviews, ...newPreviews]);
-                    }
-                };
-                reader.readAsDataURL(file);
-            });
+                // Create preview URLs
+                const newPreviews: string[] = [];
+                newFiles.forEach((file) => {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        newPreviews.push(reader.result as string);
+                        if (newPreviews.length === newFiles.length) {
+                            onChange('galleryPreviews', [
+                                ...formData.galleryPreviews,
+                                ...newPreviews,
+                            ]);
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            } else {
+                setInternError(
+                    `You have ${maxLenthUploadable} image(s) left to upload out of ${planLimit.maxGalleryImages}`
+                );
+            }
         }
     };
 
     // Handle removing a gallery image
     const handleRemoveGalleryImage = (index: number) => {
+        setInternError(null);
         const updatedGallery = [...formData.gallery];
         const updatedPreviews = [...formData.galleryPreviews];
         updatedGallery.splice(index, 1);
@@ -124,13 +145,14 @@ export default function BasicInfoSection({ formData, onChange, errors }: BasicIn
                     type="number"
                     id="price"
                     className={styles.input}
-                    value={formData.price}
+                    value={formData.price || ''}
                     onChange={(e) => onChange('price', e.target.value)}
                     placeholder="Enter price in FCFA"
-                    min="0"
-                    step="1"
+                    min="10"
+                    step="500"
                 />
-                <p className={styles.helpText}>Leave blank if price varies or is negotiable</p>
+                {errors.price && <span className={styles.errorText}>{errors.price}</span>}
+                {/* <p className={styles.helpText}>Leave blank if price varies or is negotiable</p> */}
             </div>
 
             <div className={styles.formGroup}>
@@ -207,31 +229,33 @@ export default function BasicInfoSection({ formData, onChange, errors }: BasicIn
 
             <div className={styles.formGroup}>
                 <label className={styles.label}>Gallery Images (Optional)</label>
-                <div
-                    className={styles.galleryUpload}
-                    onClick={() => galleryInputRef.current?.click()}
-                >
-                    <div className={styles.uploadPlaceholder}>
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </svg>
-                        <span>Click to add more product images</span>
+                {!!maxLenthUploadable && (
+                    <div
+                        className={styles.galleryUpload}
+                        onClick={() => galleryInputRef.current?.click()}
+                    >
+                        <div className={styles.uploadPlaceholder}>
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                            <span>Click to add more product images</span>
+                        </div>
+                        <input
+                            type="file"
+                            ref={galleryInputRef}
+                            className={styles.fileInput}
+                            onChange={handleGalleryUpload}
+                            accept="image/*"
+                            multiple
+                        />
                     </div>
-                    <input
-                        type="file"
-                        ref={galleryInputRef}
-                        className={styles.fileInput}
-                        onChange={handleGalleryUpload}
-                        accept="image/*"
-                        multiple
-                    />
-                </div>
+                )}
 
                 {formData.galleryPreviews.length > 0 && (
                     <div className={styles.galleryPreviewGrid}>
@@ -267,6 +291,7 @@ export default function BasicInfoSection({ formData, onChange, errors }: BasicIn
                         ))}
                     </div>
                 )}
+                {internError && <span className={styles.errorText}>{internError}</span>}
             </div>
 
             <div className={styles.formGroup}>
@@ -311,8 +336,7 @@ export default function BasicInfoSection({ formData, onChange, errors }: BasicIn
                     </label>
                 </div>
                 <p className={styles.helpText}>
-                    If checked, the price includes delivery. If unchecked, delivery fee will be
-                    charged separately.
+                    If selected, the product will be FREE for delivery.
                 </p>
             </div>
         </div>

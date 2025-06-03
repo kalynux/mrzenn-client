@@ -4,84 +4,99 @@ import type React from 'react';
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ProductData } from '@/app/dashboard/products/[id]/edit/page';
+// import { ProductData } from '@/app/dashboard/products/[id]/edit/page';
 import EditBasicInfo from './edit-sections/edit-basic-info';
 import EditDeliveryOptions from './edit-sections/edit-delivery-options';
 import EditLocationInfo from './edit-sections/edit-location-info';
 import EditFaqs from './edit-sections/edit-faqs';
 import styles from './edit-product-form.module.css';
+import {
+    ProductFormDataType,
+    ProductType,
+    UpdateProductFormDataType,
+    UpdateProductType,
+} from '../services/types/products';
 
 // Define the form data structure for editing
-export interface EditFormData {
-    name: string;
-    price: string;
-    description: string;
-    isAvailable: boolean;
-    hasDeliveryFee: boolean;
-    image: File | null;
-    currentImage: string;
-    galleryImages: File[];
-    currentGalleryImages: string[];
-    delivery: {
-        pickup: boolean;
-        pickupAddress: string;
-        homeDelivery: boolean;
-        deliveryAgentId: string;
-        deliveryAgentName: string;
-    };
-    payment: {
-        cash: boolean;
-        bankTransfer: boolean;
-        mobileMoney: boolean;
-    };
-    country: string;
-    region: string[];
-    faqs: {
-        question: string;
-        answer: string;
-        id?: string;
-    }[];
-}
+// export interface UpdateProductType {
+//     name: string;
+//     price: string;
+//     description: string;
+//     isAvailable: boolean;
+//     hasDeliveryFee: boolean;
+//     image: File | null;
+//     currentImage: string;
+//     galleryImages: File[];
+//     currentGalleryImages: string[];
+//     delivery: {
+//         pickup: boolean;
+//         pickupAddress: string;
+//         homeDelivery: boolean;
+//         deliveryAgentId: string;
+//         deliveryAgentName: string;
+//     };
+//     payment: {
+//         cash: boolean;
+//         bankTransfer: boolean;
+//         mobileMoney: boolean;
+//     };
+//     country: string;
+//     region: string[];
+//     faqs: {
+//         question: string;
+//         answer: string;
+//         id?: string;
+//     }[];
+// }
 
 interface EditProductFormProps {
-    product: ProductData;
+    product: ProductType;
     onSuccess: () => void;
 }
 
 export default function EditProductForm({ product, onSuccess }: EditProductFormProps) {
     // Initialize form data from product
-    const initialFormData: EditFormData = {
+    const initialFormData: UpdateProductFormDataType = {
         name: product.name,
-        price: product.price.toString(),
-        description: product.description || '',
+        price: Number(product.price),
+        description: product.description,
         isAvailable: product.isAvailable,
         hasDeliveryFee: product.hasDeliveryFee,
-        image: null,
-        currentImage: product.image,
-        galleryImages: [],
-        currentGalleryImages: product.gallery_images || [],
-        delivery: {
-            pickup: product.delivery_methods.pickup,
-            pickupAddress: product.delivery_methods.pickup_address || '',
-            homeDelivery: product.delivery_methods.home_delivery,
-            deliveryAgentId: product.delivery_methods.delivery_agent?.id || '',
-            deliveryAgentName: product.delivery_methods.delivery_agent?.name || '',
-        },
-        payment: {
-            cash: product.payment_options.cash,
-            bankTransfer: product.payment_options.bank_transfer,
-            mobileMoney: product.payment_options.mobile_money,
-        },
+        currentImage: product.image[0],
+        imagePreview: '',
+        currentGallery: product.gallery || [],
+        galleryPreviews: [],
+        category: '',
+        // delivery: {
+        //     pickup: product.delivery_methods.pickup,
+        //     pickupAddress: product.delivery_methods.pickup_address || '',
+        //     homeDelivery: product.delivery_methods.home_delivery,
+        //     deliveryAgentId: product.delivery_methods.delivery_agent?.id || '',
+        //     deliveryAgentName: product.delivery_methods.delivery_agent?.name || '',
+        // },
+        deliveryMethods: product.deliveryMethods,
+
+        // payment: {
+        //     cash: product.payment_options.cash,
+        //     bankTransfer: product.payment_options.bank_transfer,
+        //     mobileMoney: product.payment_options.mobile_money,
+        // },
+        paymentOptions: product.paymentOptions,
         country: product.country,
         region: product.region,
-        faqs:
-            product.faqs?.map((faq) => ({
-                ...faq,
-                id: Math.random().toString(36).substring(2, 9),
-            })) || [],
+        pickupAddress: product.pickupAddress || '',
+        faqs: product.faqs,
+        deliveryAgentId:
+            typeof product.deliveryAgentId === 'string'
+                ? product.deliveryAgentId
+                : product.deliveryAgentId?._id || '',
+        deliveryAgentRegion: [],
+        deliveryAgentName: '',
     };
 
-    const [formData, setFormData] = useState<EditFormData>(initialFormData);
+    const initUpdateState = { productId: product._id };
+
+    const [formData, setFormData] = useState<UpdateProductFormDataType>(initialFormData);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [currentStep, setCurrentStep] = useState(1);
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -89,99 +104,77 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
     const [successMessage, setSuccessMessage] = useState('');
 
     // Track if form data has changed
-    const [formChangedData, setFormChangedData] = useState({
-        name: product.name,
-        price: product.price.toString(),
-        description: product.description || '',
-        isAvailable: product.isAvailable,
-        hasDeliveryFee: product.hasDeliveryFee,
-        image: null,
-        currentImage: product.image,
-        galleryImages: [],
-        currentGalleryImages: product.gallery_images || [],
-        delivery: {
-            pickup: product.delivery_methods.pickup,
-            pickupAddress: product.delivery_methods.pickup_address || '',
-            homeDelivery: product.delivery_methods.home_delivery,
-            deliveryAgentId: product.delivery_methods.delivery_agent?.id || '',
-            deliveryAgentName: product.delivery_methods.delivery_agent?.name || '',
-        },
-        payment: {
-            cash: product.payment_options.cash,
-            bankTransfer: product.payment_options.bank_transfer,
-            mobileMoney: product.payment_options.mobile_money,
-        },
-        country: product.country,
-        region: product.region,
-        faqs:
-            product.faqs?.map((faq) => ({ ...faq, question: faq.question, answer: faq.answer })) ||
-            [],
-    });
+    const [formChangedData, setFormChangedData] = useState<UpdateProductType>(initUpdateState);
 
     useEffect(() => {
-        const hasFormChanged =
-            JSON.stringify({
-                name: formData.name,
-                price: formData.price,
-                description: formData.description,
-                isAvailable: formData.isAvailable,
-                hasDeliveryFee: formData.hasDeliveryFee,
-                delivery: formData.delivery,
-                payment: formData.payment,
-                country: formData.country,
-                region: formData.region,
-                faqs: formData.faqs.map(({ question, answer }) => ({ question, answer })),
-            }) !== JSON.stringify(formChangedData);
+        const { image, gallery, ...data } = formChangedData;
+        const hasFormChanged = JSON.stringify(data) !== JSON.stringify(initUpdateState);
+        const hasNewImages =
+            formChangedData.image !== null || (formChangedData.gallery?.length ?? 0) > 0;
+        setHasChanges(hasFormChanged || hasNewImages);
+    }, [formChangedData]);
 
-        const hasNewImages = formData.image !== null || formData.galleryImages.length > 0;
-        const hasRemovedImages =
-            formData.currentGalleryImages.length !== formChangedData.currentGalleryImages.length;
-
-        setHasChanges(hasFormChanged || hasNewImages || hasRemovedImages);
-    }, [formData, formChangedData]);
-
-    useEffect(() => {
-        setFormChangedData({
-            name: product.name,
-            price: product.price.toString(),
-            description: product.description || '',
-            isAvailable: product.isAvailable,
-            hasDeliveryFee: product.hasDeliveryFee,
-            image: null,
-            currentImage: product.image,
-            galleryImages: [],
-            currentGalleryImages: product.gallery_images || [],
-            delivery: {
-                pickup: product.delivery_methods.pickup,
-                pickupAddress: product.delivery_methods.pickup_address || '',
-                homeDelivery: product.delivery_methods.home_delivery,
-                deliveryAgentId: product.delivery_methods.delivery_agent?.id || '',
-                deliveryAgentName: product.delivery_methods.delivery_agent?.name || '',
-            },
-            payment: {
-                cash: product.payment_options.cash,
-                bankTransfer: product.payment_options.bank_transfer,
-                mobileMoney: product.payment_options.mobile_money,
-            },
-            country: product.country,
-            region: product.region,
-            faqs:
-                product.faqs?.map((faq) => ({
-                    ...faq,
-                    question: faq.question,
-                    answer: faq.answer,
-                })) || [],
-        });
-    }, [product]);
+    // useEffect(() => {
+    //     setFormChangedData({
+    //         name: product.name,
+    //         price: product.price.toString(),
+    //         description: product.description || '',
+    //         isAvailable: product.isAvailable,
+    //         hasDeliveryFee: product.hasDeliveryFee,
+    //         image: null,
+    //         currentImage: product.image,
+    //         galleryImages: [],
+    //         currentGalleryImages: product.gallery_images || [],
+    //         delivery: {
+    //             pickup: product.delivery_methods.pickup,
+    //             pickupAddress: product.delivery_methods.pickup_address || '',
+    //             homeDelivery: product.delivery_methods.home_delivery,
+    //             deliveryAgentId: product.delivery_methods.delivery_agent?.id || '',
+    //             deliveryAgentName: product.delivery_methods.delivery_agent?.name || '',
+    //         },
+    //         payment: {
+    //             cash: product.payment_options.cash,
+    //             bankTransfer: product.payment_options.bank_transfer,
+    //             mobileMoney: product.payment_options.mobile_money,
+    //         },
+    //         country: product.country,
+    //         region: product.region,
+    //         faqs:
+    //             product.faqs?.map((faq) => ({
+    //                 ...faq,
+    //                 question: faq.question,
+    //                 answer: faq.answer,
+    //             })) || [],
+    //     });
+    // }, [product]);
 
     // Handle form field changes
-    const handleChange = (field: keyof EditFormData, value: any) => {
-        setFormData((prev) => ({
+
+    // const handleChange = (field: keyof UpdateProductType, value: any) => {
+    //     setFormData((prev) => ({
+    //         ...prev,
+    //         [field]: value,
+    //     }));
+
+    //     // Clear error for this field
+    //     if (errors[field]) {
+    //         setErrors((prev) => ({
+    //             ...prev,
+    //             [field]: '',
+    //         }));
+    //     }
+    // };
+
+    const handleChange = (
+        field: keyof UpdateProductType,
+        value: string | boolean | string[] | File | File[] | { question: string; answer: string }[]
+    ) => {
+        setFormChangedData((prev) => ({
             ...prev,
             [field]: value,
         }));
 
-        // Clear error for this field
+        // Clear error for this field when user makes a change
         if (errors[field]) {
             setErrors((prev) => ({
                 ...prev,
@@ -191,24 +184,24 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
     };
 
     // Handle nested field changes
-    const handleNestedChange = (parent: 'delivery' | 'payment', field: string, value: any) => {
-        setFormData((prev) => ({
-            ...prev,
-            [parent]: {
-                ...prev[parent],
-                [field]: value,
-            },
-        }));
+    // const handleNestedChange = (parent: 'delivery' | 'payment', field: string, value: any) => {
+    //     setFormData((prev) => ({
+    //         ...prev,
+    //         [parent]: {
+    //             ...prev[parent],
+    //             [field]: value,
+    //         },
+    //     }));
 
-        // Clear error for this field
-        const errorKey = `${parent}.${field}`;
-        if (errors[errorKey]) {
-            setErrors((prev) => ({
-                ...prev,
-                [errorKey]: '',
-            }));
-        }
-    };
+    //     // Clear error for this field
+    //     const errorKey = `${parent}.${field}`;
+    //     if (errors[errorKey]) {
+    //         setErrors((prev) => ({
+    //             ...prev,
+    //             [errorKey]: '',
+    //         }));
+    //     }
+    // };
 
     // Validate the form based on the current step
     const validateStep = (step: number): boolean => {
@@ -220,28 +213,50 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                 newErrors.name = 'Product name is required';
             }
 
+            if (formData.price < 9) {
+                newErrors.price = 'Please enter a valid price. (Should not be less than 10)';
+            }
+
+            if (!formData.image) {
+                newErrors.image = 'Main product image is required';
+            }
+
             if (!formData.description.trim()) {
                 newErrors.description = 'Product description is required';
+            } else if (formData.description.length < 10) {
+                newErrors.description =
+                    'Product description is too short, should be atleast 10 characters';
             }
         } else if (step === 2) {
             // Validate delivery and payment
-            if (!formData.delivery.pickup && !formData.delivery.homeDelivery) {
-                newErrors['delivery.methods'] = 'At least one delivery method must be selected';
-            }
-
-            if (formData.delivery.pickup && !formData.delivery.pickupAddress.trim()) {
-                newErrors['delivery.pickupAddress'] =
-                    'Pickup address is required when pickup is selected';
-            }
-
-            if (formData.delivery.homeDelivery && !formData.delivery.deliveryAgentId) {
-                newErrors['delivery.deliveryAgentId'] =
-                    'Delivery agent is required when home delivery is selected';
+            if (formData.deliveryMethods.length === 0) {
+                newErrors.deliveryMethods = 'At least one delivery method must be selected';
             }
         } else if (step === 3) {
             // Validate location
             if (formData.region.length === 0) {
                 newErrors.region = 'At least one region must be selected';
+            }
+
+            if (
+                formData.deliveryMethods.includes('pickup') &&
+                !formData.pickupAddress.trim()
+            ) {
+                newErrors.pickupAddress = 'Pickup address is required when pickup is selected';
+            } else if (
+                formData.deliveryMethods.includes('pickup') &&
+                formData.pickupAddress.length < 10
+            ) {
+                newErrors.pickupAddress =
+                    'Pickup address is too short, should be atleast 10 characters';
+            }
+
+            if (
+                formData.deliveryMethods.includes('home_delivery') &&
+                !formData.deliveryAgentId.trim()
+            ) {
+                newErrors.deliveryAgentId =
+                    'Delivery agent is required when home delivery is selected';
             }
         } else if (step === 4) {
             // Validate FAQs
@@ -255,6 +270,11 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                         'Question is required when answer is provided';
                 }
             });
+        } else if (step === 5) {
+            // Validate category
+            if (!formData.category.trim()) {
+                newErrors.category = 'Product category is required';
+            }
         }
 
         setErrors(newErrors);
@@ -402,7 +422,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                     <EditDeliveryOptions
                         delivery={formData.delivery}
                         payment={formData.payment}
-                        onChange={handleNestedChange}
+                        onChange={handleChange}
                         errors={errors}
                     />
                 )}

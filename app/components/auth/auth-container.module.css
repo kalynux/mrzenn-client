@@ -1,0 +1,57 @@
+.authContainer {
+  background: var(--card-background);
+}
+
+.tabContainer {
+  display: flex;
+  background: var(--background-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tab {
+  flex: 1;
+  padding: 1rem;
+  background: none;
+  border: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.tab:hover {
+  color: var(--text-primary);
+  background: var(--hover-color);
+}
+
+.activeTab {
+  color: var(--primary-color);
+  background: var(--card-background);
+}
+
+.activeTab::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--primary-color);
+}
+
+.formContainer {
+  padding: 2rem;
+}
+
+@media (max-width: 768px) {
+  .formContainer {
+    padding: 1.5rem;
+  }
+
+  .tab {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+  }
+}

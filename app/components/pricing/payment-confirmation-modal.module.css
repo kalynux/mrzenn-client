@@ -1,0 +1,257 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  padding: 1rem;
+}
+
+.modalContent {
+  background-color: var(--background-color);
+  border-radius: 15px;
+  width: 100%;
+  max-width: 450px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modalHeader {
+  /* background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); */
+  color: var(--text-color);
+  padding: .75rem 1rem;
+  border-radius: 15px 15px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modalHeader h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.modalBody {
+  padding: 2rem;
+  text-align: center;
+}
+
+.messageSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.messageSection h3 {
+  color: var(--text-color);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.messageSection span {
+  color: var(--text-secondary);
+  font-size: small;
+}
+
+.actionSection {
+  margin-bottom: 3rem;
+}
+
+.dialButton {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: var(--background-color);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 212, 46, 0.3);
+}
+
+.dialButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 212, 39, 0.4);
+}
+
+.statusSection {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statusMessage {
+  font-size: smaller;
+  margin-bottom: 10px;
+  width: fit-content;
+  border: 1px solid var(--border);
+  padding: 0 5px;
+  border-radius: 4px;
+  color: var(--background-color);
+}
+
+.statusMessage.failed {
+  background-color: var(--error-color);
+}
+
+.statusMessage.pending {
+  background-color: var(--primary);
+}
+
+.statusMessage.success {
+  background-color: var(--primary-color);
+  color: var(--text-color);
+}
+
+.statusButton {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: var(--background-color);
+  border: 2px solid var(--primary-color);
+  padding: 0.75rem 2rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: .75rem;
+  min-width: 180px;
+}
+
+.statusButton:hover:not(.disabled) {
+  transform: translateY(-1px) scale(1.1);
+}
+
+.statusButton.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+.processingNote {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .modalContent {
+  background-color: var(--card-background);
+}
+
+[data-theme="dark"] .statusButton.disabled {
+  border-color: #444;
+  color: #888;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .modalContent {
+    margin: 1rem;
+    max-height: 95vh;
+  }
+
+  .modalHeader {
+    padding: .75rem 1rem;
+  }
+
+  .modalHeader h2 {
+    font-size: 1.125rem;
+  }
+
+  .modalBody {
+    padding: 1.5rem;
+  }
+
+  .messageSection h3 {
+    font-size: 1.125rem;
+  }
+
+  .dialButton {
+    padding: 0.875rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .statusButton {
+    padding: 0.625rem 1.5rem;
+    font-size: 0.9rem;
+    min-width: 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .modalOverlay {
+    padding: 0.5rem;
+  }
+
+  .modalHeader {
+    padding: .5rem .85rem;
+  }
+
+  .modalBody {
+    padding: 1rem;
+  }
+
+  .messageSection {
+    /* margin-bottom: 1.5rem; */
+  }
+
+  .actionSection {
+    margin-bottom: 2rem;
+  }
+
+  .dialButton {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .statusButton {
+    width: 100%;
+    max-width: 200px;
+  }
+}

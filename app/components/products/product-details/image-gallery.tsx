@@ -5,16 +5,16 @@ import styles from './image-gallery.module.css';
 import Image from 'next/image';
 
 interface ImageGalleryProps {
-    mainImage: string;
+    mainImage: string[];
     galleryImages: string[];
 }
 
 export default function ImageGallery({ mainImage, galleryImages }: ImageGalleryProps) {
-    const [currentImage, setCurrentImage] = useState(mainImage);
+    const [currentImage, setCurrentImage] = useState(mainImage[0]);
     const [isZoomed, setIsZoomed] = useState(false);
 
     // Combine main image with gallery images for the thumbnail strip
-    const allImages = [mainImage, ...galleryImages.filter((img) => img !== mainImage)];
+    const allImages = [...mainImage, ...galleryImages];
 
     return (
         <div className={styles.imageGallery}>

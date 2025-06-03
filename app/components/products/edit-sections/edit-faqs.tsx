@@ -1,6 +1,6 @@
 'use client';
 
-import { EditFormData } from '../edit-product-form';
+import { UpdateProductType } from '../edit-product-form';
 import styles from './edit-sections.module.css';
 
 interface FAQ {
@@ -11,7 +11,7 @@ interface FAQ {
 
 interface EditFaqsProps {
     faqs: FAQ[];
-    onChange: (field: keyof EditFormData, value: any) => void;
+    onChange: (field: keyof UpdateProductType, value: any) => void;
     errors: Record<string, string>;
 }
 

@@ -6,109 +6,20 @@ export type PaymentMethod = 'MOBILE' | 'MOMO' | 'CASH' | 'OM';
 
 export type OrderStatus = 'PENDING' | 'READ' | 'ON_THE_WAY' | 'DELIVERED' | 'CANCELLED' | 'ON_HOLD';
 
-export type FeeType = 'standard' | 'express';
-
-export interface OrderedBottle {
-    _id: string;
-    brand: string;
-    type: string;
-    size: string;
-    sizeUnit?: {
-        symbol: string;
-        label: string;
-        _id: string;
-    };
-    images: string;
-}
-
-
-// Interface for creating a new order
-export interface CreateOrderData {
-    agencyId: string;
-    items: {
-        bottleId: string;
-        quantity: number;
-        unitPrice: number;
-    }[];
-    payment: {
-        method: string;
-        payerName: string;
-        payerEmail: string;
-        payerPhone: string;
-    };
-    deliveryAddress: {
-        address: string;
-        description?: string;
-    };
-}
-
-export interface PaymentTransaction {
-    _id: string;
-    payerInfo: {
-        name?: string;
-        firstName?: string;
-        lastName?: string;
-        role?: string;
-    };
-    receiverInfo: {
-        name?: string;
-        firstName?: string;
-        lastName?: string;
-        role?: string;
-    };
-    middleManInfo?: {
-        name?: string;
-        firstName?: string;
-        lastName?: string;
-        role?: string;
-    }; // Only provided for cash payments
-    amount: number;
-    paymentMethod: PaymentMethod;
-    status: PaymentStatus;
-    gateway?: string;
-    transactionId?: string;
-    createdAt: string;
-    updatedAt: string;
-}
-
-export interface Ordering {
-    storeId: string;
-    agentId?: string;
-    orderItems: { gasBottleId: string; quantity: number }[];
-    paymentInfo: {
-        paymentMethod: PaymentMethod;
-    };
-    feeType: FeeType;
-    deliveryAddress: string;
-}
-
-export interface Ordered {
-    _id: string;
-    storeId: string;
-    orderCode: string;
-    totalFee: number;
-    totalAmount: number;
-    status: OrderStatus;
-    paymentInfo: {
-        paymentMethod: PaymentMethod;
-        paidStatus: PaidStatus;
-        amountPaid: number;
-        amountLeft: number;
-    };
-    deliveryAddress: string;
-    createdAt?: string;
-    updatedAt?: string;
-}
-
-export interface FAQ {
+interface FAQ {
     question: string;
     answer: string;
-    _id: string;
+    _id?: string;
 }
 
-export interface DeliveryFee {
+interface DeliveryFee {
     standard: number;
     express: number;
+}
+
+interface ImageToReplace {
+    index: string;
+    url: string;
 }
 
 export interface DeliveryAgent {
@@ -119,14 +30,14 @@ export interface DeliveryAgent {
     delivery_fee: DeliveryFee;
 }
 
-export interface Vendor {
+interface Vendor {
     _id: string;
     name: string;
     logo: string[];
     whatsapp: string;
 }
 
-export interface Product {
+export interface ProductType {
     _id: string;
     product_code: string;
     name: string;
@@ -143,9 +54,73 @@ export interface Product {
     region: string[];
     pickupAddress?: string;
     faqs: FAQ[];
-    vendorId: Vendor;
-    deliveryAgentId?: DeliveryAgent;
+    vendorId: Vendor | string;
+    deliveryAgentId?: DeliveryAgent | string;
     createdAt: string;
     updatedAt: string;
     __v: number;
+}
+
+export interface UpdateProductType {
+    productId: string;
+    category?: string;
+    name?: string;
+    price?: string;
+    image?: File | null;
+    gallery?: File[];
+    description?: string;
+    isAvailable?: boolean;
+    hasDeliveryFee?: boolean;
+    deliveryMethods?: Array<'pickup' | 'home_delivery'>;
+    paymentOptions?: Array<'mobile_payment' | 'cash_payment'>;
+    country?: string;
+    region?: string[];
+    pickupAddress?: string;
+    faqs?: FAQ[];
+    deliveryAgentId?: DeliveryAgent | string;
+    imageToReplace?: ImageToReplace[];
+}
+
+export interface ProductFormDataType {
+    name: string;
+    price: number;
+    image: File | null;
+    imagePreview: string;
+    gallery: File[];
+    galleryPreviews: string[];
+    description: string;
+    category: string;
+    isAvailable: boolean;
+    hasDeliveryFee: boolean;
+    deliveryMethods: string[];
+    paymentOptions: string[];
+    country: string;
+    region: string[];
+    pickupAddress: string;
+    deliveryAgentId: string;
+    deliveryAgentName: string;
+    deliveryAgentRegion: string[];
+    faqs: FAQ[];
+}
+
+export interface UpdateProductFormDataType {
+    name: string;
+    price: number;
+    currentImage: string;
+    imagePreview: string;
+    currentGallery: string[];
+    galleryPreviews: string[];
+    description: string;
+    category: string;
+    isAvailable: boolean;
+    hasDeliveryFee: boolean;
+    deliveryMethods: string[];
+    paymentOptions: string[];
+    country: string;
+    region: string[];
+    pickupAddress: string;
+    deliveryAgentId: string;
+    deliveryAgentName: string;
+    deliveryAgentRegion: string[];
+    faqs: FAQ[];
 }

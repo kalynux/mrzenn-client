@@ -8,7 +8,7 @@ import { useLanguage } from "../language-provider"
 interface SuccessPopupProps {
   isOpen: boolean
   onClose: () => void
-  whatsappNumber: string
+  whatsapp: string
   orderDetails: {
     orderCode: string
     productName: string
@@ -16,14 +16,14 @@ interface SuccessPopupProps {
   }
 }
 
-export default function SuccessPopup({ isOpen, onClose, whatsappNumber, orderDetails }: SuccessPopupProps) {
+export default function SuccessPopup({ isOpen, onClose, whatsapp, orderDetails }: SuccessPopupProps) {
   const router = useRouter()
   const { language } = useLanguage()
 
   if (!isOpen) return null
 
   const handleOpenWhatsApp = () => {
-    const whatsappUrl = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}`
+    const whatsappUrl = `https://wa.me/${whatsapp.replace(/[^0-9]/g, "")}`
 
     window.open(whatsappUrl, "_blank")
   }
@@ -79,7 +79,7 @@ export default function SuccessPopup({ isOpen, onClose, whatsappNumber, orderDet
             </div>
             <div className={styles.notificationText}>
                 <div>Your order was send to our Delivery Agent who will reach out shortly.</div>
-              <div>An order summary will be sent to your WhatsApp number: <strong>{whatsappNumber}</strong></div>
+              <div>An order summary will be sent to your WhatsApp number: <strong>{whatsapp}</strong></div>
             </div>
           </div>
         </div>

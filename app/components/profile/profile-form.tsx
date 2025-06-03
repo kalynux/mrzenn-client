@@ -1,23 +1,25 @@
 'use client';
 
 import { useState, type FormEvent, type ChangeEvent } from 'react';
-import type { VendorProfileData } from './vendor-profile';
+// import type { VendorProfileData } from './vendor-profile';
 import styles from './profile-form.module.css';
+import { UpdateUser, User } from '../services/types/auth';
+import utils from '../services/utils.service';
 
 interface ProfileFormProps {
-    profileData: VendorProfileData;
-    onSubmit: (data: VendorProfileData) => Promise<void>;
+    profileData: User;
+    onSubmit: (data: UpdateUser) => Promise<void>;
     isLoading: boolean;
 }
 
 export default function ProfileForm({ profileData, onSubmit, isLoading }: ProfileFormProps) {
-    const [formData, setFormData] = useState<VendorProfileData>(profileData);
+    const [formData, setFormData] = useState<User>(profileData);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
     // Handle form input changes
-    const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { name, value, type } = e.target;
-
+        const phoneType = ['primaryPhone', 'whatsapp'];
         // Handle checkbox inputs
         if (type === 'checkbox') {
             const checkbox = e.target as HTMLInputElement;
@@ -28,7 +30,13 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
         } else {
             setFormData({
                 ...formData,
-                [name]: value,
+                [name]: phoneType.includes(name)
+                    ? value.toString().startsWith('+')
+                        ? value
+                        : !value
+                        ? ''
+                        : `+${value}`
+                    : value,
             });
         }
 
@@ -42,44 +50,54 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
     };
 
     // Validate form data
-    const validateForm = (): boolean => {
-        const newErrors: Record<string, string> = {};
+    // const validateForm = (): boolean => {
+    //     const newErrors: Record<string, string> = {};
 
-        // Required fields validation
-        if (!formData.name.trim()) {
-            newErrors.name = 'Name is required';
-        }
+    //     // Required fields validation
+    //     if (!formData.name.trim()) {
+    //         newErrors.name = 'Name is required';
+    //     }
 
-        if (!formData.primaryPhone.trim()) {
-            newErrors.primaryPhone = 'Primary phone number is required';
-        } else if (!/^\+?[0-9]{10,15}$/.test(formData.primaryPhone.trim())) {
-            newErrors.primaryPhone = 'Enter a valid phone number';
-        }
+    //     if (!formData.primaryPhone.trim()) {
+    //         newErrors.primaryPhone = 'Primary phone number is required';
+    //     } else if (!/^\+?[0-9]{10,15}$/.test(formData.primaryPhone.trim())) {
+    //         newErrors.primaryPhone = 'Enter a valid phone number';
+    //     }
 
-        if (!formData.whatsappNumber.trim()) {
-            newErrors.whatsappNumber = 'WhatsApp number is required';
-        } else if (!/^\+?[0-9]{10,15}$/.test(formData.whatsappNumber.trim())) {
-            newErrors.whatsappNumber = 'Enter a valid WhatsApp number';
-        }
+    //     if (!formData.whatsapp.trim()) {
+    //         newErrors.whatsapp = 'WhatsApp number is required';
+    //     } else if (!/^\+?[0-9]{10,15}$/.test(formData.whatsapp.trim())) {
+    //         newErrors.whatsapp = 'Enter a valid WhatsApp number';
+    //     }
 
-        if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-            newErrors.email = 'Enter a valid email address';
-        }
+    //     if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    //         newErrors.email = 'Enter a valid email address';
+    //     }
 
-        if (!formData.address.trim()) {
-            newErrors.address = 'Address is required';
-        }
+    //     if (!formData.address.trim()) {
+    //         newErrors.address = 'Address is required';
+    //     }
 
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
+    //     setErrors(newErrors);
+    //     return Object.keys(newErrors).length === 0;
+    // };
 
     // Handle form submission
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
+        const validation = utils.validateUserUpdateForm({
+            name: formData.name ?? '',
+            primaryPhone: formData.primaryPhone ?? '',
+            whatsapp: formData.whatsapp ?? '',
+            email: formData.email ?? '',
+            address: formData.address ?? '',
+        });
 
-        if (validateForm()) {
-            await onSubmit(formData);
+        if (!validation.isValid) {
+            setErrors(validation.errors);
+            return;
+        } else {
+            onSubmit(formData);
         }
     };
 
@@ -125,24 +143,20 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
                 </div>
 
                 <div className={styles.formGroup}>
-                    <label htmlFor="whatsappNumber" className={styles.label}>
+                    <label htmlFor="whatsapp" className={styles.label}>
                         WhatsApp Number <span className={styles.required}>*</span>
                     </label>
                     <input
                         type="tel"
-                        id="whatsappNumber"
-                        name="whatsappNumber"
-                        value={formData.whatsappNumber}
+                        id="whatsapp"
+                        name="whatsapp"
+                        value={formData.whatsapp}
                         onChange={handleChange}
-                        className={`${styles.input} ${
-                            errors.whatsappNumber ? styles.inputError : ''
-                        }`}
+                        className={`${styles.input} ${errors.whatsapp ? styles.inputError : ''}`}
                         placeholder="e.g. +1234567890"
                         disabled={isLoading}
                     />
-                    {errors.whatsappNumber && (
-                        <span className={styles.errorText}>{errors.whatsappNumber}</span>
-                    )}
+                    {errors.whatsapp && <span className={styles.errorText}>{errors.whatsapp}</span>}
                 </div>
 
                 <div className={styles.formGroup}>
@@ -178,6 +192,27 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
                     disabled={isLoading}
                 ></textarea>
                 {errors.address && <span className={styles.errorText}>{errors.address}</span>}
+            </div>
+
+            <div className={styles.formGroup}>
+                <label htmlFor="language" className={styles.label}>
+                    Preferred Language *
+                </label>
+                <select
+                    id="language"
+                    name="language"
+                    value={formData.language}
+                    onChange={handleChange}
+                    className={styles.select}
+                    disabled={isLoading}
+                >
+                    <option className={styles.option} value="fr">
+                        Français
+                    </option>
+                    <option className={styles.option} value="en">
+                        English
+                    </option>
+                </select>
             </div>
 
             <div className={styles.formActions}>

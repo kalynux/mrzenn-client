@@ -9,13 +9,16 @@
   --background-color: #f5f7fa;
   --card-background: #ffffff;
   --card-background-2: #ececec;
-  --border-color: #e0e0e0;
+  --border-color: #d3d3d3;
   --header-background: #075e54;
   --header-text: #ffffff;
   --footer-background: #273443;
   --footer-text: #ffffff;
 
-  
+  --muted: #f5f5f5;
+  --muted-foreground: #6b7280;
+
+
   /* Add these new variables for the help & support page */
   --primary: #0070f3;
   --primary-hover: #0060df;
@@ -26,9 +29,13 @@
   --background-hover: #f1f5f9;
   --foreground: #111827;
   --foreground-secondary: #4b5563;
-  --border: #e5e7eb;
+  --border: #e2e3e7;
   --code-background: #f1f5f9;
   --code-foreground: #1e293b;
+  --error-color: #ef4444;
+  --error-background: #fff1f1;
+  --error-border: #ffdddd;
+  --input-background: #f5f7fa;
 }
 
 [data-theme="dark"] {
@@ -46,7 +53,10 @@
   --footer-background: #0c1419;
   --footer-text: #f0f0f0;
 
-  
+  --muted: #1f2937;
+  --muted-foreground: #9ca3af;
+
+
   /* Add these new variables for the help & support page in dark mode */
   --primary: #3b82f6;
   --primary-hover: #2563eb;
@@ -60,6 +70,10 @@
   --border: #313244;
   --code-background: #11111b;
   --code-foreground: #cdd6f4;
+  --error-color: #ff8888;
+  --error-background: #432222;
+  --error-border: #633434;
+  --input-background: #343c46;
 }
 
 * {

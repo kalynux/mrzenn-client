@@ -104,8 +104,12 @@ export default function WhatsAppRichEditor({
             }, 0);
         } else {
             // Apply formatting to each line in the selection
+            const number = Number(prefix);
+            const isNumeric = !isNaN(number) && isFinite(number);
             const lines = selectedText.split('\n');
-            const formattedLines = lines.map((line) => prefix + line);
+            const formattedLines = lines.map(
+                (line, index) => `${isNumeric ? `${Number(prefix) + index}. ` : prefix}` + line
+            );
             const formattedText = formattedLines.join('\n');
 
             const newText = value.substring(0, start) + formattedText + value.substring(end);

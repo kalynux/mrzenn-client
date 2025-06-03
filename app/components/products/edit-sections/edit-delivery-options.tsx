@@ -118,95 +118,6 @@ export default function EditDeliveryOptions({
                 <p className={styles.helpText}>Select at least one delivery method</p>
             </div>
 
-            {delivery.pickup && (
-                <div className={styles.formGroup}>
-                    <label htmlFor="pickupAddress" className={styles.label}>
-                        Pickup Address <span className={styles.required}>*</span>
-                    </label>
-                    <textarea
-                        id="pickupAddress"
-                        className={`${styles.textarea} ${
-                            errors['delivery.pickupAddress'] ? styles.inputError : ''
-                        }`}
-                        value={delivery.pickupAddress}
-                        onChange={(e) => onChange('delivery', 'pickupAddress', e.target.value)}
-                        placeholder="Enter the address where customers can pick up the product"
-                        rows={3}
-                    ></textarea>
-                    {errors['delivery.pickupAddress'] && (
-                        <span className={styles.errorText}>{errors['delivery.pickupAddress']}</span>
-                    )}
-                </div>
-            )}
-
-            {delivery.homeDelivery && (
-                <div className={styles.formGroup}>
-                    <label htmlFor="deliveryAgentId" className={styles.label}>
-                        Delivery Agent <span className={styles.required}>*</span>
-                    </label>
-                    <div className={styles.inputGroup}>
-                        <input
-                            type="text"
-                            id="deliveryAgentId"
-                            className={`${styles.input} ${
-                                errors['delivery.deliveryAgentId'] ? styles.inputError : ''
-                            }`}
-                            value={agentSearchCode}
-                            onChange={(e) => setAgentSearchCode(e.target.value)}
-                            placeholder="Enter delivery agent code"
-                        />
-                        <button
-                            type="button"
-                            className={styles.searchButton}
-                            onClick={handleAgentSearch}
-                        >
-                            {agentSearchCode.trim() ? 'Search' : 'Select Agent'}
-                        </button>
-                    </div>
-                    {agentSearchError && (
-                        <span className={styles.errorText}>{agentSearchError}</span>
-                    )}
-                    {errors['delivery.deliveryAgentId'] && (
-                        <span className={styles.errorText}>
-                            {errors['delivery.deliveryAgentId']}
-                        </span>
-                    )}
-
-                    {delivery.deliveryAgentId && (
-                        <div className={styles.selectedAgent}>
-                            <div className={styles.agentInfo}>
-                                <span className={styles.agentId}>{delivery.deliveryAgentId}</span>
-                                <span className={styles.agentName}>
-                                    {delivery.deliveryAgentName}
-                                </span>
-                            </div>
-                            <button
-                                type="button"
-                                className={styles.removeAgentButton}
-                                onClick={() => {
-                                    onChange('delivery', 'deliveryAgentId', '');
-                                    onChange('delivery', 'deliveryAgentName', '');
-                                }}
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M18 6L6 18M6 6l12 12"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </button>
-                        </div>
-                    )}
-                </div>
-            )}
-
             <div className={styles.formGroup}>
                 <label className={styles.label}>Payment Options</label>
                 <div className={styles.checkboxContainer}>
@@ -239,14 +150,6 @@ export default function EditDeliveryOptions({
                 <p className={styles.helpText}>Some payment methods are not yet available.</p>
             </div>
 
-            {/* Delivery Agent Selection Modal */}
-            {showAgentModal && (
-                <DeliveryAgentModal
-                    agents={mockDeliveryAgents}
-                    onSelect={handleAgentSelect}
-                    onClose={() => setShowAgentModal(false)}
-                />
-            )}
         </div>
     );
 }

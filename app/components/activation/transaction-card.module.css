@@ -1,0 +1,293 @@
+.transactionCard {
+  background: var(--background-hover);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  transition: all 0.2s ease;
+}
+
+.transactionCard:hover {
+  background: var(--background-secondary);
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.transactionInfo {
+  width: 100%;
+}
+
+.transactionId {
+  display: flex;
+  /* flex-direction: column; */
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.value {
+  font-family: monospace;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.transactionDate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.status {
+  padding: 0.375rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  width: fit-content;
+}
+
+.complete,
+.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.failed {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.pending {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.processing {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.cancelled {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+.default {
+  background: var(--background-secondary);
+  color: var(--text-secondary);
+}
+
+.cardBody {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.amountSection {}
+
+.amount {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* .paymentDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+} */
+
+.paymentMethod {
+  font-size: 0.75rem;
+  color: var(--text-primary);
+}
+
+.statusCheck {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.checkButton {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.checkButton:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.checkButton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.checkButton .spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.lastChecked {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .transactionCard {
+    padding: 0.875rem;
+  }
+
+  .cardHeader {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .status {
+    align-self: flex-start;
+  }
+
+  /* .cardBody {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  } */
+
+  .statusCheck {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .checkButton {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 480px) {
+  /* .transactionId {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  } */
+
+  .label {
+    white-space: nowrap;
+  }
+
+  .value {
+    font-size: 0.8rem;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  /* .transactionCard {
+    background: var(--card-background-dark);
+    border-color: var(--border-color-dark);
+  }*/
+
+  /* .transactionCard:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  } */
+
+  /* 
+  .value {
+    color: var(--text-primary-dark);
+  }
+
+  .transactionDate {
+    color: var(--text-secondary-dark);
+  }
+
+  .amount {
+    color: var(--text-primary-dark);
+  }
+
+  .paymentMethod {
+    color: var(--text-primary-dark);
+  }
+
+  .gateway {
+    color: var(--text-secondary-dark);
+  }
+
+  .lastChecked {
+    color: var(--text-secondary-dark);
+  } */
+
+  .statusSuccess {
+    background: #064e3b;
+    color: #6ee7b7;
+  }
+
+  .statusFailed {
+    background: #7f1d1d;
+    color: #fca5a5;
+  }
+
+  .statusPending {
+    background: #78350f;
+    color: #fcd34d;
+  }
+
+  .statusProcessing {
+    background: #1e3a8a;
+    color: #93c5fd;
+  }
+
+  .statusCancelled {
+    background: #374151;
+    color: #d1d5db;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

@@ -9,8 +9,9 @@ class HttpService {
     private axiosInstance: AxiosInstance;
     private readonly apiUrl: string;
     private endPoint: typeof endPoint;
+    private contentType: 'json' | 'form';
 
-    constructor(timeout: number = 10000) {
+    constructor(timeout: number = 30000 * 3, contentType: 'json' | 'form' = 'json') {
         this.apiUrl =
             process.env.NODE_ENV === 'production'
                 ? process.env.NEXT_PUBLIC_PROD_SERVER_URL || ''
@@ -20,15 +21,22 @@ class HttpService {
             timeout,
         });
 
+        this.contentType = contentType;
+
         this.endPoint = endPoint;
 
         this.initializeInterceptors();
     }
 
+    set bodyType(type: 'json' | 'form') {
+        this.contentType = type;
+    }
+
     public async getHeaders(): Promise<Record<string, string>> {
         const token = StorageService.getToken();
         const headers = {
-            'Content-Type': 'application/json',
+            'Content-Type':
+                this.contentType === 'json' ? 'application/json' : 'multipart/form-data',
             Authorization: `Bearer ${token || ' '}`,
         };
         return headers;
@@ -48,6 +56,7 @@ class HttpService {
                 }
 
                 config.withCredentials = true; // Include credentials in requests
+                console.log('Request send:', config);
                 return config;
             },
             (error) => {
@@ -84,10 +93,10 @@ class HttpService {
                     const response = await this.axiosInstance.request({
                         url,
                         method,
-                        data: {
-                            params: data,
+                        ...(this.contentType === 'json' ? {data: {
+                             params: data,
                             ...(backAction ? { backAction } : {}),
-                        },
+                        }} : {data}),
                     });
                     const resData = response.data;
                     const hasError = await this.responseHasError(resData);
@@ -98,8 +107,6 @@ class HttpService {
                         message = resData.message;
                         responseData = undefined;
                     }
-
-                    console.log({ header: response.headers });
 
                     if (
                         !hasError &&

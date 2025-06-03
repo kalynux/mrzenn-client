@@ -1,7 +1,8 @@
 import { backAction } from '../constants/api.constant';
 import HttpService from './http.service';
 import { StorageService } from './storage.service';
-import { InfoToUpdate, User, UserRegistration } from './types/auth';
+import { AgentType, RegisterUser, UpdateUser, User } from './types/auth';
+// import { InfoToUpdate, User, UserRegistration } from './types/auth';
 import { SendParams } from './types/http';
 
 export class AuthService extends HttpService {
@@ -9,18 +10,9 @@ export class AuthService extends HttpService {
         super();
     }
 
-    saveUser = async (user: User): Promise<void> => {
-        try {
-            StorageService.save('user', JSON.stringify(user));
-        } catch (error) {
-            console.error('Error saving user:', error);
-            throw new Error('Failed to save user');
-        }
-    };
-
     getUser = async (): Promise<User | null> => {
         try {
-            const user = StorageService.pull('user');
+            const user = StorageService.get('user');
             console.log({ SAVEDUSER: user });
             return user ? JSON.parse(user) : null;
         } catch (error) {
@@ -29,18 +21,17 @@ export class AuthService extends HttpService {
         }
     };
 
-    login = async (phone: string, password: string): Promise<User> => {
+    authUser = async (): Promise<User> => {
         try {
             const reqData: SendParams = {
                 route: 'AUTH',
                 method: 'POST',
-                data: { primaryPhone: phone, password },
-                backAction: backAction.login,
+                // data: { whatsapp, password },
+                backAction: backAction.authUser,
             };
 
             const { success, data, message } = await super.send(reqData);
-            if (!success) throw new Error(message);
-            await this.saveUser(data);
+            if (!success || !data) throw new Error(message);
             console.log(data);
             return data;
         } catch (error) {
@@ -48,18 +39,35 @@ export class AuthService extends HttpService {
         }
     };
 
-    register = async (userData: UserRegistration): Promise<User> => {
+    login = async (whatsapp: string, password: string): Promise<User> => {
         try {
             const reqData: SendParams = {
                 route: 'AUTH',
                 method: 'POST',
-                data: { ...userData, role: 'USER' },
+                data: { whatsapp, password },
+                backAction: backAction.login,
+            };
+
+            const { success, data, message } = await super.send(reqData);
+            if (!success || !data) throw new Error(message);
+            console.log(data);
+            return data;
+        } catch (error) {
+            throw error;
+        }
+    };
+
+    register = async (userData: RegisterUser): Promise<User> => {
+        try {
+            const reqData: SendParams = {
+                route: 'AUTH',
+                method: 'POST',
+                data: userData,
                 backAction: backAction.register,
             };
 
             const { success, data, message } = await super.send(reqData);
             if (!success) throw new Error(message);
-            await this.saveUser(data);
             console.log(data);
             return data;
         } catch (error) {
@@ -67,7 +75,7 @@ export class AuthService extends HttpService {
         }
     };
 
-    updateMyProfile = async (userData: InfoToUpdate): Promise<User> => {
+    updateMyProfile = async (userData: UpdateUser): Promise<User> => {
         try {
             const reqData: SendParams = {
                 route: 'USER',
@@ -78,7 +86,41 @@ export class AuthService extends HttpService {
 
             const { success, data, message } = await super.send(reqData);
             if (!success) throw new Error(message);
-            await this.saveUser(data);
+            console.log(data);
+            return data;
+        } catch (error) {
+            throw error;
+        }
+    };
+
+    getAgents = async (): Promise<AgentType[]> => {
+        try {
+            const reqData: SendParams = {
+                route: 'USER',
+                method: 'POST',
+                backAction: backAction.getAgents,
+            };
+
+            const { success, data, message } = await super.send(reqData);
+            if (!success) throw new Error(message);
+            console.log(data);
+            return data;
+        } catch (error) {
+            throw error;
+        }
+    };
+
+    getAgentByCode = async (agent_code: string): Promise<AgentType> => {
+        try {
+            const reqData: SendParams = {
+                route: 'USER',
+                method: 'POST',
+                data: { agent_code },
+                backAction: backAction.getAgentByCode,
+            };
+
+            const { success, data, message } = await super.send(reqData);
+            if (!success) throw new Error(message);
             console.log(data);
             return data;
         } catch (error) {
@@ -97,7 +139,7 @@ export class AuthService extends HttpService {
 
     getAvatar = async (): Promise<string | null> => {
         try {
-            const data = StorageService.pull('avatar');
+            const data = StorageService.get('avatar');
             return data || '';
         } catch (error) {
             console.error('Error getting user:', error);

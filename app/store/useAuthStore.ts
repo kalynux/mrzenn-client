@@ -1,49 +1,134 @@
 import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
-
-interface User {
-    name: string;
-    email: string;
-}
-
-interface AuthState {
-    user: User | null;
-    isLoading: boolean;
-    error: string;
-    login: (name: string, email: string) => void;
-    logout: () => void;
-}
+import { persist } from 'zustand/middleware';
+import { AuthService } from '../components/services/auth.service';
+import { AuthState, RegisterVendor, UpdateUser } from '../components/services/types/auth';
 
 export const useAuthStore = create<AuthState>()(
     persist(
-        (set) => ({
+        (set, get) => ({
             user: null,
+            isAuthenticated: false,
             isLoading: false,
-            error: '',
-            login: async (name, email) => {
-                set({ isLoading: true, error: '' });
-                try {
-                    const response = await fetch('/api/login', {
-                        method: 'POST',
-                        body: JSON.stringify({ name, email }),
-                    });
-                    const data = await response.json();
-                    if (!response.ok) throw new Error(data.message);
+            redirectPath: null,
 
-                    set({ user: data.user, isLoading: false });
-                } catch (err: unknown) {
-                    let errorMessage = 'An error occurred';
-                    if (err instanceof Error) {
-                        errorMessage = err.message;
-                    }
-                    set({ error: errorMessage, isLoading: false });
+            authUser: async () => {
+                set({ isLoading: true });
+
+                try {
+                    const auth = new AuthService();
+                    const user = await auth.authUser();
+
+                    set({
+                        user,
+                        isAuthenticated: true,
+                    });
+                } catch (error) {
+                    console.error('Auth error:', error);
+                    return { error: (error as Error).message };
+                } finally {
+                    set({ isLoading: false });
                 }
             },
-            logout: () => set({ user: null }),
+
+            login: async (whatsapp: string, password: string) => {
+                set({ isLoading: true });
+
+                try {
+                    const auth = new AuthService();
+                    const user = await auth.login(whatsapp, password);
+
+                    set({
+                        user,
+                        isAuthenticated: true,
+                    });
+                    return { error: false };
+                } catch (error) {
+                    console.error('Login error:', error);
+                    return { error: (error as Error).message };
+                } finally {
+                    set({ isLoading: false });
+                }
+            },
+
+            register: async (data: RegisterVendor) => {
+                set({ isLoading: true });
+
+                try {
+                    const auth = new AuthService();
+                    const user = await auth.register(data);
+
+                    set({
+                        user,
+                        isAuthenticated: true,
+                    });
+                    return { error: false };
+                } catch (error) {
+                    return { error: (error as Error).message };
+                } finally {
+                    set({ isLoading: false });
+                }
+            },
+
+            update: async (data: UpdateUser) => {
+                set({ isLoading: true });
+
+                try {
+                    const auth = new AuthService();
+                    const user = await auth.updateMyProfile(data);
+
+                    set({ user });
+                    return { error: false };
+                } catch (error) {
+                    return { error: (error as Error).message };
+                } finally {
+                    set({ isLoading: false });
+                }
+            },
+
+            updatePassword: async (data: UpdateUser) => {
+                set({ isLoading: true });
+
+                try {
+                    const auth = new AuthService();
+                    const user = await auth.updateMyProfile(data);
+
+                    set({ user });
+                    return { error: false };
+                } catch (error) {
+                    return { error: (error as Error).message };
+                } finally {
+                    set({ isLoading: false });
+                }
+            },
+
+            logout: () => {
+                localStorage.removeItem('authToken');
+                set({
+                    user: null,
+                    isAuthenticated: false,
+                    redirectPath: null,
+                });
+            },
+
+            setRedirectPath: (path: string | null) => {
+                set({ redirectPath: path });
+            },
+
+            checkAuth: () => {
+                const token = localStorage.getItem('authToken');
+                if (token) {
+                    // In a real app, you'd validate the token with the server
+                    // For now, we'll assume it's valid if it exists
+                    set({ isAuthenticated: true });
+                }
+            },
         }),
         {
-            name: 'auth-storage',
-            storage: createJSONStorage(() => sessionStorage),
+            name: 'vendor-auth',
+            partialize: (state) => ({
+                user: state.user,
+                isAuthenticated: state.isAuthenticated,
+            }),
         }
     )
 );
