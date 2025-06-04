@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
                 destination: '/dashboard/products',
                 permanent: true, // HTTP 308 (permanent redirect)
             },
+            {
+                source: '/agent-dashboard',
+                destination: '/agent-dashboard/profile',
+                permanent: true, // HTTP 308 (permanent redirect)
+            },
             // Optional: Add other redirects here
         ];
     },
