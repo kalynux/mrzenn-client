@@ -3,7 +3,7 @@ import { backAction } from '../constants/api.constant';
 import HttpService from './http.service';
 import { DeliveryInfo } from './types/delivery';
 import { SendParams } from './types/http';
-import { Product } from './types/products';
+import { ProductType } from './types/products';
 
 export class DeliveryService extends HttpService {
     constructor() {

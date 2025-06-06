@@ -1,149 +1,230 @@
-"use client"
+'use client';
 
-import { EditFormData } from "../edit-product-form"
-import styles from "./edit-sections.module.css"
+import { useState } from 'react';
+import styles from './edit-sections.module.css';
+import { AuthService } from '../../services/auth.service';
+import { AgentType } from '../../services/types/auth';
+import { africanCountries, cameroonRegions } from '../../constants/countries.constant';
+import { UpdateProductFormDataType, UpdateProductType } from '../../services/types/products';
+import DeliveryAgentModal from "../delivery-agent-modal";
 
 interface EditLocationInfoProps {
-  country: string
-  region: string[]
-  onChange: (field: keyof EditFormData, value: any) => void
-  errors: Record<string, string>
+    formData: UpdateProductFormDataType;
+    onChange: (field: keyof UpdateProductFormDataType, value: any) => void;
+    errors: Record<string, string>;
 }
 
-// List of regions in Cameroon
-const cameroonRegions = [
-  "Adamawa",
-  "Centre",
-  "East",
-  "Far North",
-  "Littoral",
-  "North",
-  "Northwest",
-  "South",
-  "Southwest",
-  "West",
-]
+export default function EditLocationInfo({ formData, onChange, errors }: EditLocationInfoProps) {
+    const [showAgentModal, setShowAgentModal] = useState(false);
+    const [agentSearchCode, setAgentSearchCode] = useState('');
+    const [agentSearchError, setAgentSearchError] = useState('');
+    const [searching, setSearching] = useState<boolean>(false);
 
-// List of African countries (for display only)
-const africanCountries = [
-  "Algeria",
-  "Angola",
-  "Benin",
-  "Botswana",
-  "Burkina Faso",
-  "Burundi",
-  "Cabo Verde",
-  "Cameroon",
-  "Central African Republic",
-  "Chad",
-  "Comoros",
-  "Congo",
-  "Côte d'Ivoire",
-  "Djibouti",
-  "Egypt",
-  "Equatorial Guinea",
-  "Eritrea",
-  "Eswatini",
-  "Ethiopia",
-  "Gabon",
-  "Gambia",
-  "Ghana",
-  "Guinea",
-  "Guinea-Bissau",
-  "Kenya",
-  "Lesotho",
-  "Liberia",
-  "Libya",
-  "Madagascar",
-  "Malawi",
-  "Mali",
-  "Mauritania",
-  "Mauritius",
-  "Morocco",
-  "Mozambique",
-  "Namibia",
-  "Niger",
-  "Nigeria",
-  "Rwanda",
-  "Sao Tome and Principe",
-  "Senegal",
-  "Seychelles",
-  "Sierra Leone",
-  "Somalia",
-  "South Africa",
-  "South Sudan",
-  "Sudan",
-  "Tanzania",
-  "Togo",
-  "Tunisia",
-  "Uganda",
-  "Zambia",
-  "Zimbabwe",
-]
+    // Handle region selection
+    const handleRegionChange = (selectedRegion: string) => {
+        const currentRegions = [...(formData.region || [])];
+        const index = currentRegions.indexOf(selectedRegion);
 
-export default function EditLocationInfo({ country, region, onChange, errors }: EditLocationInfoProps) {
-  // Handle region selection
-  const handleRegionChange = (selectedRegion: string) => {
-    const currentRegions = [...region]
-    const index = currentRegions.indexOf(selectedRegion)
+        if (index === -1) {
+            // Add the region if it's not already selected
+            onChange('region', [...currentRegions, selectedRegion]);
+        } else {
+            // Remove the region if it's already selected
+            currentRegions.splice(index, 1);
+            onChange('region', currentRegions);
+        }
+    };
 
-    if (index === -1) {
-      // Add the region if it's not already selected
-      onChange("region", [...currentRegions, selectedRegion])
-    } else {
-      // Remove the region if it's already selected
-      currentRegions.splice(index, 1)
-      onChange("region", currentRegions)
-    }
-  }
+    // Handle delivery agent search
+    const handleAgentSearch = async () => {
+        try {
+            setSearching(true);
+            setAgentSearchError('');
+            if (!agentSearchCode.trim()) {
+                setShowAgentModal(true);
+                return;
+            }
 
-  return (
-    <div className={styles.formSection}>
-      <h2 className={styles.sectionTitle}>Location Information</h2>
+            if (agentSearchCode.trim().length < 6 || agentSearchCode.trim().length > 6) {
+                setAgentSearchError('An agent code has 6 character');
+                return;
+            }
 
-      <div className={styles.formGroup}>
-        <label htmlFor="country" className={styles.label}>
-          Country <span className={styles.required}>*</span>
-        </label>
-        <select
-          id="country"
-          className={styles.select}
-          value={country}
-          onChange={(e) => onChange("country", e.target.value)}
-          disabled
-        >
-          {africanCountries.map((c) => (
-            <option key={c} value={c}>
-              {c}
-            </option>
-          ))}
-        </select>
-        <p className={styles.helpText}>Currently, only Cameroon is supported</p>
-      </div>
+            const authService = new AuthService();
+            const agentData = await authService.getAgentByCode(agentSearchCode.trim());
 
-      <div className={styles.formGroup}>
-        <label className={styles.label}>
-          Regions <span className={styles.required}>*</span>
-        </label>
-        <div className={`${styles.checkboxGrid} ${errors.region ? styles.inputError : ""}`}>
-          {cameroonRegions.map((r) => (
-            <div key={r} className={styles.checkboxGroup}>
-              <input
-                type="checkbox"
-                id={`region-${r}`}
-                checked={region.includes(r)}
-                onChange={() => handleRegionChange(r)}
-                className={styles.checkbox}
-              />
-              <label htmlFor={`region-${r}`} className={styles.checkboxLabel}>
-                {r}
-              </label>
+            if (agentData) {
+                onChange('deliveryAgentId', agentData._id);
+                onChange('deliveryAgentName', agentData.name);
+                onChange('deliveryAgentRegion', agentData.region);
+                setAgentSearchCode('');
+            } else {
+                setAgentSearchError(
+                    'Delivery agent not found. Try another code or select from the list.'
+                );
+            }
+        } catch (error) {
+            setAgentSearchError(
+                (error as Error).message || 'Failed to get the agent. Please try again later'
+            );
+        } finally {
+            setSearching(false);
+        }
+    };
+
+    // Handle delivery agent selection from modal
+    const handleAgentSelect = (agentId: string, agent: AgentType) => {
+        onChange('deliveryAgentId', agentId);
+        onChange('deliveryAgentName', agent.name);
+        onChange('deliveryAgentRegion', agent.region);
+        setShowAgentModal(false);
+        setAgentSearchError('');
+    };
+
+    return (
+        <div className={styles.formSection}>
+            <h2 className={styles.sectionTitle}>Location Information</h2>
+
+            <div className={styles.formGroup}>
+                <label htmlFor="country" className={styles.label}>
+                    Country <span className={styles.required}>*</span>
+                </label>
+                <select
+                    id="country"
+                    className={styles.select}
+                    value={formData.country}
+                    onChange={(e) => onChange('country', e.target.value)}
+                    disabled
+                >
+                    {/* {africanCountries.map((c) => (
+                        <option key={c} value={c}>
+                            {c}
+                        </option>
+                    ))} */}
+                </select>
+                <p className={styles.helpText}>Currently, only Cameroon is supported</p>
             </div>
-          ))}
+
+            <div className={styles.formGroup}>
+                <label className={styles.label}>
+                    Regions <span className={styles.required}>*</span>
+                </label>
+                <div className={`${styles.checkboxGrid} ${errors.region ? styles.inputError : ''}`}>
+                    {cameroonRegions.map((r) => (
+                        <div key={r} className={styles.checkboxGroup}>
+                            <input
+                                type="checkbox"
+                                id={`region-${r}`}
+                                checked={[...(formData.region || [])].includes(r)}
+                                onChange={() => handleRegionChange(r)}
+                                className={styles.checkbox}
+                            />
+                            <label htmlFor={`region-${r}`} className={styles.checkboxLabel}>
+                                {r}
+                            </label>
+                        </div>
+                    ))}
+                </div>
+                {errors.region && <span className={styles.errorText}>{errors.region}</span>}
+                <p className={styles.helpText}>
+                    Select all regions where this product is available
+                </p>
+            </div>
+
+            {[...(formData.deliveryMethods || [])].includes('pickup') && (
+                <div className={styles.formGroup}>
+                    <label htmlFor="pickupAddress" className={styles.label}>
+                        Pickup Address <span className={styles.required}>*</span>
+                    </label>
+                    <textarea
+                        id="pickupAddress"
+                        className={`${styles.textarea} ${
+                            errors.pickupAddress ? styles.inputError : ''
+                        }`}
+                        value={formData.pickupAddress}
+                        onChange={(e) => onChange('pickupAddress', e.target.value)}
+                        placeholder="Enter the address where customers can pick up the product"
+                        rows={3}
+                    ></textarea>
+                    {errors.pickupAddress && (
+                        <span className={styles.errorText}>{errors.pickupAddress}</span>
+                    )}
+                </div>
+            )}
+
+            {[...(formData.deliveryMethods || [])].includes('home_delivery') && (
+                <div className={styles.formGroup}>
+                    <label htmlFor="deliveryAgentId" className={styles.label}>
+                        Delivery Agent <span className={styles.required}>*</span>
+                    </label>
+                    <div className={styles.inputGroup}>
+                        <input
+                            type="text"
+                            id="deliveryAgentId"
+                            className={`${styles.input} ${
+                                errors.deliveryAgentId ? styles.inputError : ''
+                            }`}
+                            value={agentSearchCode}
+                            onChange={(e) => setAgentSearchCode(e.target.value)}
+                            placeholder="Enter delivery agent code"
+                        />
+                        <button
+                            type="button"
+                            className={styles.searchButton}
+                            onClick={handleAgentSearch}
+                        >
+                            {agentSearchCode.trim() ? 'Search' : 'Select Agent'}
+                        </button>
+                    </div>
+                    {agentSearchError && (
+                        <span className={styles.errorText}>{agentSearchError}</span>
+                    )}
+                    {errors.deliveryAgentId && (
+                        <span className={styles.errorText}>{errors.deliveryAgentId}</span>
+                    )}
+
+                    {formData.deliveryAgentId && (
+                        <div className={styles.selectedAgent}>
+                            <div className={styles.agentInfo}>
+                                <span className={styles.agentId}>{formData.deliveryAgentName}</span>
+                                <span className={styles.agentName}>
+                                    {formData.deliveryAgentRegion ? formData.deliveryAgentRegion.join(' | ') : ''}
+                                </span>
+                            </div>
+                            <button
+                                type="button"
+                                className={styles.removeAgentButton}
+                                onClick={() => {
+                                    onChange('deliveryAgentId', '');
+                                    onChange('deliveryAgentName', '');
+                                }}
+                            >
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <path
+                                        d="M18 6L6 18M6 6l12 12"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                </svg>
+                            </button>
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {/* Delivery Agent Selection Modal */}
+            {showAgentModal && (
+                <DeliveryAgentModal
+                    onSelect={handleAgentSelect}
+                    onClose={() => setShowAgentModal(false)}
+                />
+            )}
         </div>
-        {errors.region && <span className={styles.errorText}>{errors.region}</span>}
-        <p className={styles.helpText}>Select all regions where this product is available</p>
-      </div>
-    </div>
-  )
+    );
 }

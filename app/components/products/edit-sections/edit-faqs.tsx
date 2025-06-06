@@ -1,6 +1,8 @@
 'use client';
 
-import { EditFormData } from '../edit-product-form';
+import { useState } from 'react';
+import { UserPlanLimitType } from '../../services/types/plans';
+import { ProductFormDataType, UpdateProductFormDataType, UpdateProductType } from '../../services/types/products';
 import styles from './edit-sections.module.css';
 
 interface FAQ {
@@ -10,16 +12,23 @@ interface FAQ {
 }
 
 interface EditFaqsProps {
-    faqs: FAQ[];
-    onChange: (field: keyof EditFormData, value: any) => void;
+    formData: UpdateProductFormDataType;
+    onChange: (field: keyof UpdateProductFormDataType, value: any) => void;
     errors: Record<string, string>;
+    planLimit: UserPlanLimitType;
 }
 
-export default function EditFaqs({ faqs, onChange, errors }: EditFaqsProps) {
+export default function EditFaqs({ formData, onChange, errors, planLimit }: EditFaqsProps) {
+    const [hasError, setHasError] = useState<string | null>(null);
+
     // Handle updating a FAQ
     const handleFaqChange = (index: number, field: 'question' | 'answer', value: string) => {
-        const updatedFaqs = [...faqs];
-        updatedFaqs[index][field] = value;
+        setHasError(null);
+        const updatedFaqs = [...(formData.faqs || [])];
+        updatedFaqs[index] = {
+            ...updatedFaqs[index],
+            [field]: value,
+        };
         onChange('faqs', updatedFaqs);
     };
 
@@ -30,12 +39,12 @@ export default function EditFaqs({ faqs, onChange, errors }: EditFaqsProps) {
             answer: '',
             id: Math.random().toString(36).substring(2, 9),
         };
-        onChange('faqs', [...faqs, newFaq]);
+        onChange('faqs', [...(formData.faqs || []), newFaq]);
     };
 
     // Remove a FAQ
     const handleRemoveFaq = (index: number) => {
-        const updatedFaqs = [...faqs];
+        const updatedFaqs = [...(formData.faqs || [])];
         updatedFaqs.splice(index, 1);
         onChange('faqs', updatedFaqs);
     };
@@ -48,8 +57,8 @@ export default function EditFaqs({ faqs, onChange, errors }: EditFaqsProps) {
                 better.
             </p>
 
-            {faqs.map((faq, index) => (
-                <div key={faq.id || index} className={styles.faqItem}>
+            {formData.faqs && formData.faqs.map((faq, index) => (
+                <div key={faq._id || index} className={styles.faqItem}>
                     <div className={styles.faqHeader}>
                         <h3 className={styles.faqNumber}>FAQ #{index + 1}</h3>
                         <button

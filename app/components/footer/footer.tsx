@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { useLanguage } from "../language-provider"
 import styles from "./footer.module.css"
 
@@ -69,16 +70,16 @@ export default function Footer() {
             <h3>Quick Links</h3>
             <ul>
               <li>
-                <a href="#home">Home</a>
+                <Link href="/#home">Home</Link>
               </li>
               <li>
-                <a href="#features">Features</a>
+                <Link href="/#features">Features</Link>
               </li>
               <li>
-                <a href="#pricing">Pricing</a>
+                <Link href="/#pricing">Pricing</Link>
               </li>
               <li>
-                <a href="#contact">Contact</a>
+                <Link href="/#contact">Contact</Link>
               </li>
             </ul>
           </div>
@@ -87,16 +88,16 @@ export default function Footer() {
             <h3>Resources</h3>
             <ul>
               <li>
-                <a href="#">Blog</a>
+                <Link href="#">Blog</Link>
               </li>
               <li>
-                <a href="#">Documentation</a>
+                <Link href="#">Documentation</Link>
               </li>
               <li>
-                <a href="#">API</a>
+                <Link href="#">API</Link>
               </li>
               <li>
-                <a href="#">Support</a>
+                <Link href="#">Support</Link>
               </li>
             </ul>
           </div> */}

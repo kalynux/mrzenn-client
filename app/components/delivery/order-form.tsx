@@ -4,7 +4,7 @@ import type React from 'react';
 
 import { useState } from 'react';
 import styles from './order-form.module.css';
-import { Product } from '../services/types/products';
+import { ProductType } from '../services/types/products';
 import utils from '../services/utils.service';
 import { useLanguage } from '../language-provider';
 import { DeliveryFormData, DeliveryInfo } from '../services/types/delivery';
@@ -13,7 +13,7 @@ import SuccessPopup from './success-popup';
 import ErrorPopup from './error-popup';
 
 interface OrderFormProps {
-    product: Product;
+    product: ProductType;
     initialData: {
         code: string;
         tel: string;
@@ -36,8 +36,8 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
     const { language } = useLanguage();
     const [formData, setFormData] = useState<DeliveryFormData>({
         name: initialData.name || '',
-        whatsapp: initialData.tel || '',
-        phone: initialData.tel,
+        whatsapp: initialData.tel.includes('+') ? initialData.tel : `+${initialData.tel}` || '',
+        phone: initialData.tel.includes('+') ? initialData.tel : `+${initialData.tel}`  || '',
         address: '',
         quantity: 1,
         deliveryType: 'standard',
@@ -99,7 +99,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
     const calculateTotal = () => {
         const productTotal = Number(product.price) * formData.quantity;
         const deliveryFee =
-            product.deliveryAgentId && !product.hasDeliveryFee
+            product.deliveryAgentId && typeof product.deliveryAgentId !== 'string' && !product.hasDeliveryFee
                 ? product.deliveryAgentId.delivery_fee[formData.deliveryType]
                 : 0;
         return productTotal + deliveryFee;
@@ -118,10 +118,12 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
         try {
             const preparedData: DeliveryInfo = {
                 productId: product._id,
-                vendorId: product.vendorId._id,
-                deliveryAgentId: product.deliveryAgentId?._id || '',
+                vendorId: typeof product.vendorId === 'string' ? product.vendorId : product.vendorId._id,
+                deliveryAgentId: typeof product.deliveryAgentId === 'string'
+                    ? product.deliveryAgentId
+                    : product.deliveryAgentId?._id || '',
                 userInfo: { ...formData, lang: language },
-                whatsapp: initialData.tel || formData.whatsapp,
+                whatsapp: initialData.tel.includes('+') ? initialData.tel : `+${initialData.tel}` || formData.whatsapp,
             };
 
             if (!preparedData.userInfo.phone?.length) delete preparedData.userInfo.phone;
@@ -301,18 +303,22 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                             >
                                 <option value="standard">
                                     Standard Delivery (
-                                    {utils.formatCurrency(
-                                        product.deliveryAgentId?.delivery_fee.standard,
-                                        language
-                                    )}
+                                    {typeof product.deliveryAgentId !== 'string'
+                                        ? utils.formatCurrency(
+                                              product.deliveryAgentId?.delivery_fee.standard,
+                                              language
+                                          )
+                                        : ''}
                                     )
                                 </option>
                                 <option value="express">
                                     Express Delivery (
-                                    {utils.formatCurrency(
-                                        product.deliveryAgentId?.delivery_fee.express,
-                                        language
-                                    )}
+                                    {typeof product.deliveryAgentId !== 'string'
+                                        ? utils.formatCurrency(
+                                              product.deliveryAgentId?.delivery_fee.express,
+                                              language
+                                          )
+                                        : ''}
                                     )
                                 </option>
                             </select>
@@ -352,12 +358,14 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                             <span>
                                 {product.hasDeliveryFee
                                     ? 'FREE'
-                                    : utils.formatCurrency(
+                                    : typeof product.deliveryAgentId !== 'string'
+                                    ? utils.formatCurrency(
                                           product.deliveryAgentId.delivery_fee[
                                               formData.deliveryType
                                           ],
                                           language
-                                      )}
+                                      )
+                                    : ''}
                             </span>
                         </div>
                     )}
@@ -383,7 +391,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
             <SuccessPopup
                 isOpen={submissionState === 'success'}
                 onClose={handleCloseSuccessPopup}
-                whatsappNumber={formData.whatsapp}
+                whatsapp={formData.whatsapp}
                 orderDetails={orderResult || { orderCode: '', productName: '', total: 0 }}
             />
 

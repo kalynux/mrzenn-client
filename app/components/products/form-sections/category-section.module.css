@@ -1,0 +1,307 @@
+.categorySection {
+  margin-bottom: 2rem;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sectionDescription {
+  font-size: 0.875rem;
+  color: var(--text-color);
+  opacity: 0.8;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.customToggle {
+  margin-bottom: 1.5rem;
+}
+
+.toggleButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--background-color);
+  border: 1px dashed var(--border-color);
+  border-radius: 8px;
+  color: var(--text-color);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  justify-content: center;
+}
+
+.toggleButton:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background-color: rgba(37, 211, 102, 0.05);
+}
+
+/* .toggleButton.active {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+} */
+
+.toggleButton svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s ease;
+}
+
+.toggleButton.active svg {
+  transform: rotate(45deg);
+}
+
+.customCategoryContainer {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background-color: rgba(37, 211, 102, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(37, 211, 102, 0.2);
+}
+
+.customInputGroup {
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+.customInput {
+  width: 100%;
+  padding: 0.75rem;
+  padding-right: 3rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--card-background);
+  color: var(--text-color);
+  font-size: 0.875rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.customInput:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.2);
+}
+
+.customInput::placeholder {
+  color: var(--text-color);
+  opacity: 0.5;
+}
+
+.inputError {
+  border-color: #e53935;
+}
+
+.inputError:focus {
+  box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.2);
+}
+
+.characterCount {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: var(--text-color);
+  opacity: 0.6;
+  background-color: var(--card-background);
+  padding: 0 0.25rem;
+}
+
+.customInputHelp {
+  font-size: 0.75rem;
+  color: var(--text-color);
+  opacity: 0.7;
+  margin-top: 0.25rem;
+}
+
+.categoriesContainer {
+  margin-bottom: 1.5rem;
+}
+
+.categoriesTitle {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.categoriesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.75rem;
+}
+
+.categoryChip {
+  padding: 0.75rem 1rem;
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  color: var(--text-color);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.categoryChip:hover {
+  border-color: var(--primary-color);
+  background-color: rgba(37, 211, 102, 0.1);
+  color: var(--primary-color);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.2);
+}
+
+.categoryChip.selected {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(37, 211, 102, 0.3);
+}
+
+.selectedCategory {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: rgba(37, 211, 102, 0.1);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(37, 211, 102, 0.3);
+}
+
+.selectedCategoryLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.selectedCategoryValue {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.clearButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
+  border-radius: 50%;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.clearButton:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.clearButton svg {
+  width: 12px;
+  height: 12px;
+}
+
+.errorText {
+  display: block;
+  color: #e53935;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.helpText {
+  font-size: 0.75rem;
+  color: var(--text-color);
+  opacity: 0.7;
+  line-height: 1.4;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background-color: rgba(0, 0, 0, 0.03);
+  border-radius: 6px;
+  border-left: 3px solid var(--primary-color);
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .helpText {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .customCategoryContainer {
+  background-color: rgba(37, 211, 102, 0.1);
+}
+
+[data-theme="dark"] .selectedCategory {
+  background-color: rgba(37, 211, 102, 0.15);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .categoriesGrid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 0.5rem;
+  }
+
+  .categoryChip {
+    padding: 0.625rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .selectedCategory {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .selectedCategoryValue {
+    align-self: stretch;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 576px) {
+  .categoriesGrid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 0.375rem;
+  }
+
+  .categoryChip {
+    padding: 0.5rem 0.625rem;
+    font-size: 0.75rem;
+  }
+
+  .customInput {
+    padding: 0.625rem;
+    padding-right: 2.5rem;
+    font-size: 0.8125rem;
+  }
+
+  .characterCount {
+    right: 0.625rem;
+    font-size: 0.6875rem;
+  }
+}

@@ -27,7 +27,8 @@
   display: flex;
   align-items: center;
   flex: 1;
-  min-width: 0; /* Allows text to truncate properly */
+  min-width: 0;
+  /* Allows text to truncate properly */
 }
 
 .userAvatar {
@@ -46,7 +47,8 @@
 }
 
 .userDetails {
-  min-width: 0; /* Allows text to truncate properly */
+  min-width: 0;
+  /* Allows text to truncate properly */
 }
 
 .userName {
@@ -128,7 +130,7 @@
 }
 
 .dropdownToggle.expanded svg {
-  transform: rotate(180deg);
+  transform: rotate(360deg);
 }
 
 .conversationContent {
@@ -163,7 +165,7 @@
 
 @keyframes spin {
   to {
-    transform: rotate(360deg);
+    transform: rotate(180deg);
   }
 }
 

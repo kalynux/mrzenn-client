@@ -1,267 +1,427 @@
-"use client"
+'use client';
 
-import { useState, useEffect, type FormEvent } from "react"
-import { useRouter } from "next/navigation"
-import BasicInfoSection from "./form-sections/basic-info-section"
-import DeliverySection from "./form-sections/delivery-section"
-import LocationSection from "./form-sections/location-section"
-import FaqSection from "./form-sections/faq-section"
-import SuccessScreen from "./success-screen"
-import styles from "./add-product-form.module.css"
-
-// Define the product data structure
-export interface ProductFormData {
-  name: string
-  price: string
-  image: File | null
-  imagePreview: string
-  gallery: File[]
-  galleryPreviews: string[]
-  description: string
-  isAvailable: boolean
-  hasDeliveryFee: boolean
-  deliveryMethods: string[]
-  paymentOptions: string[]
-  country: string
-  region: string[]
-  pickupAddress: string
-  deliveryAgentId: string
-  deliveryAgentName: string
-  faqs: { question: string; answer: string }[]
-}
+import { useState, useEffect, type FormEvent, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
+import BasicInfoSection from './form-sections/basic-info-section';
+import DeliverySection from './form-sections/delivery-section';
+import LocationSection from './form-sections/location-section';
+import FaqSection from './form-sections/faq-section';
+import CategorySection from './form-sections/category-section';
+import SuccessScreen from './success-screen';
+import styles from './add-product-form.module.css';
+import { useUserPlanStore } from '@/app/store/useUserPlan';
+import { MyPlanType, UserPlanLimitType } from '../services/types/plans';
+import { ProductFormDataType, ProductType } from '../services/types/products';
+import { ProductService } from '../services/product.service';
 
 // Define the initial form state
-const initialFormData: ProductFormData = {
-  name: "",
-  price: "",
-  image: null,
-  imagePreview: "",
-  gallery: [],
-  galleryPreviews: [],
-  description: "",
-  isAvailable: false,
-  hasDeliveryFee: false,
-  deliveryMethods: [],
-  paymentOptions: ["cash_payment"],
-  country: "Cameroon",
-  region: [],
-  pickupAddress: "",
-  deliveryAgentId: "",
-  deliveryAgentName: "",
-  faqs: [{ question: "", answer: "" }],
+const initialFormData: ProductFormDataType = {
+    name: '',
+    price: 0,
+    image: null,
+    imagePreview: '',
+    gallery: [],
+    galleryPreviews: [],
+    description: '',
+    category: '',
+    isAvailable: false,
+    hasDeliveryFee: false,
+    deliveryMethods: [],
+    paymentOptions: ['cash_payment'],
+    country: 'Cameroon',
+    region: [],
+    pickupAddress: '',
+    deliveryAgentId: '',
+    deliveryAgentName: '',
+    deliveryAgentRegion: [],
+    faqs: [{ question: '', answer: '' }],
+};
+
+export interface FAQError {
+    index: number;
+    message: string;
 }
 
 export default function AddProductForm() {
-  const router = useRouter()
-  const [formData, setFormData] = useState<ProductFormData>(initialFormData)
-  const [errors, setErrors] = useState<Record<string, string>>({})
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [currentStep, setCurrentStep] = useState(1)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [productCode, setProductCode] = useState("")
+    const router = useRouter();
+    const [formDataState, setFormDataState] = useState<ProductFormDataType>(initialFormData);
+    const [errors, setErrors] = useState<Record<string, string>>({});
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [currentStep, setCurrentStep] = useState(1);
+    const [isSubmitted, setIsSubmitted] = useState(false);
+    const [savedProduct, setSavedProduct] = useState<ProductType>();
+    const [userPlanLimit, setUserPlanLimit] = useState<UserPlanLimitType>({
+        maxGalleryImages: 12,
+        maxFaqs: 10,
+        maxProducts: 25,
+    });
+    const { getPlan } = useUserPlanStore();
 
-  // Check if all required fields are filled to determine if the product is available
-  useEffect(() => {
-    const requiredFieldsFilled =
-      formData.name.trim() !== "" &&
-      formData.image !== null &&
-      formData.description.trim() !== "" &&
-      formData.deliveryMethods.length > 0 &&
-      formData.region.length > 0 &&
-      (formData.deliveryMethods.includes("pickup") ? formData.pickupAddress.trim() !== "" : true) &&
-      (formData.deliveryMethods.includes("home_delivery") ? formData.deliveryAgentId.trim() !== "" : true)
+    const fetchUserPlan = useCallback(async () => {
+        const userPlan = await getPlan();
+        if ('error' in userPlan) {
+            console.error('Failed to fetch plan:', userPlan.error);
+        } else {
+            setUserPlanLimit({
+                maxGalleryImages: Number(userPlan.planId.options.imagesPerProduct),
+                maxFaqs: Number(userPlan.planId.options.faqs),
+                maxProducts: Number(userPlan.planId.options.products),
+            });
+        }
+    }, [getPlan]);
 
-    setFormData((prev) => ({
-      ...prev,
-      isAvailable: requiredFieldsFilled,
-    }))
-  }, [
-    formData.name,
-    formData.image,
-    formData.description,
-    formData.deliveryMethods,
-    formData.region,
-    formData.pickupAddress,
-    formData.deliveryAgentId,
-  ])
+    // Check if all required fields are filled to determine if the product is available
+    useEffect(() => {
+        const requiredFieldsFilled =
+            formDataState.name.trim() !== '' &&
+            formDataState.image !== null &&
+            formDataState.description.trim() !== '' &&
+            formDataState.deliveryMethods.length > 0 &&
+            formDataState.region.length > 0 &&
+            formDataState.category.trim() !== '' &&
+            (formDataState.deliveryMethods.includes('pickup')
+                ? formDataState.pickupAddress.trim() !== ''
+                : true) &&
+            (formDataState.deliveryMethods.includes('home_delivery')
+                ? formDataState.deliveryAgentId.trim() !== ''
+                : true);
 
-  // Handle form field changes
-  const handleChange = (
-    field: keyof ProductFormData,
-    value: string | boolean | string[] | File | File[] | { question: string; answer: string }[],
-  ) => {
-    setFormData((prev) => ({
-      ...prev,
-      [field]: value,
-    }))
+        setFormDataState((prev) => ({
+            ...prev,
+            isAvailable: requiredFieldsFilled,
+        }));
+        fetchUserPlan();
+    }, [
+        fetchUserPlan,
+        formDataState.name,
+        formDataState.image,
+        formDataState.description,
+        formDataState.deliveryMethods,
+        formDataState.region,
+        formDataState.pickupAddress,
+        formDataState.deliveryAgentId,
+        formDataState.category,
+    ]);
 
-    // Clear error for this field when user makes a change
-    if (errors[field]) {
-      setErrors((prev) => ({
-        ...prev,
-        [field]: "",
-      }))
+    // Handle form field changes
+    const handleChange = (
+        field: keyof ProductFormDataType,
+        value: string | boolean | string[] | File | File[] | { question: string; answer: string }[]
+    ) => {
+        setFormDataState((prev) => ({
+            ...prev,
+            [field]: value,
+        }));
+
+        // Clear error for this field when user makes a change
+        if (errors[field]) {
+            setErrors((prev) => ({
+                ...prev,
+                [field]: '',
+            }));
+        }
+    };
+
+    // Validate the form based on the current step
+    const validateStep = (step: number): boolean => {
+        const newErrors: Record<string, string> = {};
+
+        if (step === 1) {
+            // Validate basic info
+            if (!formDataState.name.trim()) {
+                newErrors.name = 'Product name is required';
+            }
+
+            if (formDataState.price < 9) {
+                newErrors.price = 'Please enter a valid price. (Should not be less than 10)';
+            }
+
+            if (!formDataState.image) {
+                newErrors.image = 'Main product image is required';
+            }
+
+            if (!formDataState.description.trim()) {
+                newErrors.description = 'Product description is required';
+            } else if (formDataState.description.length < 10) {
+                newErrors.description =
+                    'Product description is too short, should be atleast 10 characters';
+            }
+        } else if (step === 2) {
+            // Validate delivery and payment
+            if (formDataState.deliveryMethods.length === 0) {
+                newErrors.deliveryMethods = 'At least one delivery method must be selected';
+            }
+        } else if (step === 3) {
+            // Validate location
+            if (formDataState.region.length === 0) {
+                newErrors.region = 'At least one region must be selected';
+            }
+
+            if (
+                formDataState.deliveryMethods.includes('pickup') &&
+                !formDataState.pickupAddress.trim()
+            ) {
+                newErrors.pickupAddress = 'Pickup address is required when pickup is selected';
+            } else if (
+                formDataState.deliveryMethods.includes('pickup') &&
+                formDataState.pickupAddress.length < 10
+            ) {
+                newErrors.pickupAddress =
+                    'Pickup address is too short, should be atleast 10 characters';
+            }
+
+            if (
+                formDataState.deliveryMethods.includes('home_delivery') &&
+                !formDataState.deliveryAgentId.trim()
+            ) {
+                newErrors.deliveryAgentId =
+                    'Delivery agent is required when home delivery is selected';
+            }
+        } else if (step === 4) {
+            // Validate FAQs
+            const errors: FAQError[] = [];
+            const oneEmptyFaq =
+                formDataState.faqs.length === 1 &&
+                !formDataState.faqs[0].question &&
+                !formDataState.faqs[0].answer;
+            if (!oneEmptyFaq) {
+                formDataState.faqs.forEach((faq, index) => {
+                    const hasQuestion = !!faq.question?.trim();
+                    const hasAnswer = !!faq.answer?.trim();
+
+                    // Case: Question without answer
+                    if (hasQuestion && !hasAnswer) {
+                        errors.push({
+                            index,
+                            message: 'Answer is required when a question exists',
+                        });
+                    }
+                    // Case: Answer without question
+                    else if (!hasQuestion && hasAnswer) {
+                        errors.push({
+                            index,
+                            message: 'Question is required when an answer exists',
+                        });
+                    }
+                    // Case: Neither question nor answer (only allowed for first item if it's the only item)
+                    else if (!hasQuestion && !hasAnswer) {
+                        errors.push({
+                            index,
+                            message: 'FAQ must have either both question and answer or neither',
+                        });
+                    } else if (faq.question.length < 3) {
+                        errors.push({
+                            index,
+                            message: 'Question is too short, should be atleast 3 characters',
+                        });
+                    } else if (faq.answer.length < 3) {
+                        errors.push({
+                            index,
+                            message: 'Answer is too short, should be atleast 3 characters',
+                        });
+                    }
+                });
+            } else {
+                // clear the faq
+                setFormDataState((prev) => ({
+                    ...prev,
+                    faqs: [],
+                }));
+            }
+            if (errors.length > 0) {
+                newErrors.faqs = errors.map((e) => `FAQ #${e.index + 1}: ${e.message}`).join(' | ');
+            }
+        } else if (step === 5) {
+            // Validate category
+            if (!formDataState.category.trim()) {
+                newErrors.category = 'Product category is required';
+            }
+        }
+
+        setErrors(newErrors);
+        return Object.keys(newErrors).length === 0;
+    };
+
+    // Handle next step
+    const handleNextStep = () => {
+        if (validateStep(currentStep)) {
+            setCurrentStep((prev) => prev + 1);
+            window.scrollTo(0, 0);
+        }
+    };
+
+    // Handle previous step
+    const handlePrevStep = () => {
+        setCurrentStep((prev) => prev - 1);
+        window.scrollTo(0, 0);
+    };
+
+    // Handle form submission
+    const handleSubmit = async (e: FormEvent) => {
+        e.preventDefault();
+
+        if (!validateStep(currentStep)) {
+            return;
+        }
+
+        setIsSubmitting(true);
+
+        try {
+            const productService = new ProductService();
+            const product = await productService.addProduct(formDataState);
+
+            setSavedProduct(product);
+
+            // Show success screen
+            setIsSubmitted(true);
+        } catch (error) {
+            setErrors({
+                submit: (error as Error).message || 'Failed to add product. Please try again.',
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
+    // If the product was successfully submitted, show the success screen
+    if (isSubmitted) {
+        return (
+            <SuccessScreen
+                productCode={savedProduct?.product_code}
+                productName={formDataState.name}
+                onViewDetails={() => router.push(`/dashboard/products/${savedProduct?._id}`)}
+            />
+        );
     }
-  }
 
-  // Validate the form based on the current step
-  const validateStep = (step: number): boolean => {
-    const newErrors: Record<string, string> = {}
-
-    if (step === 1) {
-      // Validate basic info
-      if (!formData.name.trim()) {
-        newErrors.name = "Product name is required"
-      }
-
-      if (!formData.image) {
-        newErrors.image = "Main product image is required"
-      }
-
-      if (!formData.description.trim()) {
-        newErrors.description = "Product description is required"
-      }
-    } else if (step === 2) {
-      // Validate delivery and payment
-      if (formData.deliveryMethods.length === 0) {
-        newErrors.deliveryMethods = "At least one delivery method must be selected"
-      }
-    } else if (step === 3) {
-      // Validate location
-      if (formData.region.length === 0) {
-        newErrors.region = "At least one region must be selected"
-      }
-
-      if (formData.deliveryMethods.includes("pickup") && !formData.pickupAddress.trim()) {
-        newErrors.pickupAddress = "Pickup address is required when pickup is selected"
-      }
-
-      if (formData.deliveryMethods.includes("home_delivery") && !formData.deliveryAgentId.trim()) {
-        newErrors.deliveryAgentId = "Delivery agent is required when home delivery is selected"
-      }
-    }
-
-    setErrors(newErrors)
-    return Object.keys(newErrors).length === 0
-  }
-
-  // Handle next step
-  const handleNextStep = () => {
-    if (validateStep(currentStep)) {
-      setCurrentStep((prev) => prev + 1)
-      window.scrollTo(0, 0)
-    }
-  }
-
-  // Handle previous step
-  const handlePrevStep = () => {
-    setCurrentStep((prev) => prev - 1)
-    window.scrollTo(0, 0)
-  }
-
-  // Handle form submission
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-
-    if (!validateStep(currentStep)) {
-      return
-    }
-
-    setIsSubmitting(true)
-
-    try {
-      // In a real app, this would be an API call to save the product
-      // For demo purposes, we'll simulate a delay and success
-      await new Promise((resolve) => setTimeout(resolve, 1500))
-
-      // Generate a random product code
-      const randomCode = Math.random().toString(36).substring(2, 8).toUpperCase()
-      setProductCode(`PROD-${randomCode}`)
-
-      // Show success screen
-      setIsSubmitted(true)
-    } catch (error) {
-      console.error("Error submitting product:", error)
-      setErrors({
-        submit: "Failed to add product. Please try again.",
-      })
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
-  // If the product was successfully submitted, show the success screen
-  if (isSubmitted) {
     return (
-      <SuccessScreen
-        productCode={productCode}
-        productName={formData.name}
-        productPrice={formData.price}
-        onViewDetails={() => router.push(`/dashboard/products/${productCode}`)}
-      />
-    )
-  }
+        <div className={styles.addProductContainer}>
+            <div className={styles.header}>
+                <div className={styles.title}>Add New Product</div>
+                <span className={styles.subtitle}>
+                    Fill in the details to add a new product to your inventory
+                </span>
+            </div>
 
-  return (
-    <div className={styles.addProductContainer}>
-      <div className={styles.header}>
-        <h1 className={styles.title}>Add New Product</h1>
-        <p className={styles.subtitle}>Fill in the details to add a new product to your inventory</p>
-      </div>
+            <div className={styles.formProgress}>
+                <div className={styles.progressSteps}>
+                    <div
+                        className={`${styles.progressStep} ${
+                            currentStep >= 1 ? styles.active : ''
+                        }`}
+                    >
+                        <div className={styles.stepNumber}>1</div>
+                        <span className={styles.stepLabel}>Basic Info</span>
+                    </div>
+                    <div className={styles.progressLine}></div>
+                    <div
+                        className={`${styles.progressStep} ${
+                            currentStep >= 2 ? styles.active : ''
+                        }`}
+                    >
+                        <div className={styles.stepNumber}>2</div>
+                        <span className={styles.stepLabel}>Delivery & Payment</span>
+                    </div>
+                    <div className={styles.progressLine}></div>
+                    <div
+                        className={`${styles.progressStep} ${
+                            currentStep >= 3 ? styles.active : ''
+                        }`}
+                    >
+                        <div className={styles.stepNumber}>3</div>
+                        <span className={styles.stepLabel}>Location</span>
+                    </div>
+                    <div className={styles.progressLine}></div>
+                    <div
+                        className={`${styles.progressStep} ${
+                            currentStep >= 4 ? styles.active : ''
+                        }`}
+                    >
+                        <div className={styles.stepNumber}>4</div>
+                        <span className={styles.stepLabel}>Additional Info</span>
+                    </div>
+                </div>
+            </div>
 
-      <div className={styles.formProgress}>
-        <div className={styles.progressSteps}>
-          <div className={`${styles.progressStep} ${currentStep >= 1 ? styles.active : ""}`}>
-            <div className={styles.stepNumber}>1</div>
-            <span className={styles.stepLabel}>Basic Info</span>
-          </div>
-          <div className={styles.progressLine}></div>
-          <div className={`${styles.progressStep} ${currentStep >= 2 ? styles.active : ""}`}>
-            <div className={styles.stepNumber}>2</div>
-            <span className={styles.stepLabel}>Delivery & Payment</span>
-          </div>
-          <div className={styles.progressLine}></div>
-          <div className={`${styles.progressStep} ${currentStep >= 3 ? styles.active : ""}`}>
-            <div className={styles.stepNumber}>3</div>
-            <span className={styles.stepLabel}>Location</span>
-          </div>
-          <div className={styles.progressLine}></div>
-          <div className={`${styles.progressStep} ${currentStep >= 4 ? styles.active : ""}`}>
-            <div className={styles.stepNumber}>4</div>
-            <span className={styles.stepLabel}>Additional Info</span>
-          </div>
+            <form className={styles.form} onSubmit={handleSubmit}>
+                {currentStep === 1 && (
+                    <BasicInfoSection
+                        planLimit={userPlanLimit}
+                        formData={formDataState}
+                        onChange={handleChange}
+                        errors={errors}
+                    />
+                )}
+
+                {currentStep === 2 && (
+                    <DeliverySection
+                        planLimit={userPlanLimit}
+                        formData={formDataState}
+                        onChange={handleChange}
+                        errors={errors}
+                    />
+                )}
+
+                {currentStep === 3 && (
+                    <LocationSection
+                        planLimit={userPlanLimit}
+                        formData={formDataState}
+                        onChange={handleChange}
+                        errors={errors}
+                    />
+                )}
+
+                {currentStep === 4 && (
+                    <FaqSection
+                        planLimit={userPlanLimit}
+                        formData={formDataState}
+                        onChange={handleChange}
+                        errors={errors}
+                    />
+                )}
+
+                {currentStep === 5 && (
+                    <CategorySection
+                        planLimit={userPlanLimit}
+                        formData={formDataState}
+                        onChange={handleChange}
+                        errors={errors}
+                    />
+                )}
+
+                {errors.submit && <div className={styles.errorMessage}>{errors.submit}</div>}
+
+                <div className={styles.formActions}>
+                    {currentStep <= 5 ? (
+                        <button
+                            type="button"
+                            className={styles.nextButton}
+                            onClick={handleNextStep}
+                        >
+                            {currentStep === 5 ? 'Upload Product' : 'Next'}
+                        </button>
+                    ) : (
+                        <button
+                            type="submit"
+                            className={styles.submitButton}
+                            disabled={isSubmitting}
+                        >
+                            {isSubmitting ? 'Adding Product...' : 'Upload Product'}
+                        </button>
+                    )}
+
+                    {currentStep > 1 && (
+                        <button
+                            type="button"
+                            className={styles.backButton}
+                            onClick={handlePrevStep}
+                            disabled={isSubmitting}
+                        >
+                            Back
+                        </button>
+                    )}
+                </div>
+            </form>
         </div>
-      </div>
-
-      <form className={styles.form} onSubmit={handleSubmit}>
-        {currentStep === 1 && <BasicInfoSection formData={formData} onChange={handleChange} errors={errors} />}
-
-        {currentStep === 2 && <DeliverySection formData={formData} onChange={handleChange} errors={errors} />}
-
-        {currentStep === 3 && <LocationSection formData={formData} onChange={handleChange} errors={errors} />}
-
-        {currentStep === 4 && <FaqSection formData={formData} onChange={handleChange} errors={errors} />}
-
-        {errors.submit && <div className={styles.errorMessage}>{errors.submit}</div>}
-
-        <div className={styles.formActions}>
-          {currentStep <= 4 ? (
-            <button type="button" className={styles.nextButton} onClick={handleNextStep}>
-              Next
-            </button>
-          ) : (
-            <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
-              {isSubmitting ? "Adding Product..." : "Add Product"}
-            </button>
-          )}
-          
-          {currentStep > 1 && (
-            <button type="button" className={styles.backButton} onClick={handlePrevStep} disabled={isSubmitting}>
-              Back
-            </button>
-          )}
-        </div>
-      </form>
-    </div>
-  )
+    );
 }

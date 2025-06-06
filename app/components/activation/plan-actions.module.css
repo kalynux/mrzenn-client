@@ -1,0 +1,96 @@
+.planActions {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.planActions h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0 0 1.5rem 0;
+  color: var(--foreground);
+}
+
+.actionButtons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  /* border: none; */
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  font-size: 0.95rem;
+  border: 2px solid var(--border-color);
+}
+
+.actionButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.actionButton:disabled{
+  cursor: not-allowed;
+  background-color: var(--secondary-text-color);
+}
+
+.buttonIcon {
+  font-size: 1.25rem;
+}
+
+.topUpButton {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+}
+
+.topUpButton:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+}
+
+.renewButton {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+}
+
+.renewButton:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+.changePlanButton {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.changePlanButton:hover {
+  background: var(--secondary-hover);
+}
+
+.actionInfo {
+  padding: 1rem;
+  background: var(--muted);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .actionButton {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .buttonIcon {
+    font-size: 1.125rem;
+  }
+}

@@ -1,5 +1,6 @@
 .pricing {
   background-color: var(--card-background);
+  padding: 4rem 0;
 }
 
 .pricingTitle {
@@ -7,6 +8,7 @@
   font-size: 2.5rem;
   margin-bottom: 1rem;
   color: var(--text-color);
+  font-weight: 700;
 }
 
 .pricingDescription {
@@ -15,81 +17,342 @@
   margin: 0 auto 3rem;
   color: var(--text-color);
   opacity: 0.8;
+  font-size: 1.1rem;
 }
 
-.pricingCard {
-  max-width: 500px;
-  margin: 0 auto;
-  background-color: var(--background-color);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-}
-
-.pricingHeader {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-  color: white;
-  padding: 2rem;
+.loading,
+.error {
   text-align: center;
-  position: relative;
+  padding: 3rem 0;
 }
 
-.pricingIcon {
-  width: 60px;
-  height: 60px;
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color);
+  border-top: 4px solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
   margin: 0 auto 1rem;
 }
 
-.pricingRate {
-  font-size: 2.5rem;
-  font-weight: 700;
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
-.pricingFeatures {
+.retryButton {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+.planWrapper {
+  width: 100%;
   padding: 2rem;
+  display: flex;
+  justify-content: center;
 }
 
-.pricingFeatures ul {
-  list-style: none;
+.plansGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  justify-items: center;
+  /* This centers the cards in their grid cells */
 }
 
-.pricingFeatures li {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--border-color);
+.planCard {
+  background-color: var(--background-color);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  border: 2px solid transparent;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+}
+
+/* .plansGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.planCard {
+  background-color: var(--background-color);
+  border-radius: 15px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  border: 2px solid transparent;
+  max-width: 400px;
+} */
+
+.planCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.featured {
+  border-color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+.featuredBadge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.planHeader {
+  text-align: center;
+  /* margin-bottom: 1.5rem; */
+}
+
+.planName {
+  font-size: 1.5rem;
+  font-weight: 700;
   color: var(--text-color);
+  margin-bottom: 0.5rem;
 }
 
-.pricingFeatures li:last-child {
+.planType {
+  color: var(--primary-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.planPricing {
+  text-align: center;
+  margin-bottom: 2rem;
+  /* position: relative; */
+}
+
+.originalPrice {
+  font-size: 1rem;
+  color: var(--text-color);
+  opacity: 0.6;
+  text-decoration: line-through;
+  margin-bottom: 0.5rem;
+}
+
+.promoBadge {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(38, 30, 255, 0.3);
+  z-index: 1;
+  animation: pulse 2s infinite;
+  white-space: nowrap;
+}
+
+@keyframes pulse {
+  0% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 0 0 0 rgba(45, 30, 255, 0.4);
+  }
+
+  70% {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: 0 0 0 10px rgba(64, 30, 255, 0);
+  }
+
+  100% {
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 0 0 0 rgba(64, 30, 255, 0);
+  }
+}
+
+.currentPrice {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.perConversation {
+  font-size: 0.875rem;
+  color: var(--text-color);
+  opacity: 0.7;
+}
+
+.savings {
+  color: var(--primary-color);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.planDetails {
+  margin-bottom: 2rem;
+}
+
+.planInfo {
+  margin-bottom: 1.5rem;
+}
+
+.infoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.infoItem:last-child {
   border-bottom: none;
 }
 
-.pricingButton {
-  display: block;
-  width: 80%;
-  margin: 0 auto 2rem;
-  background-color: var(--primary-color);
+.infoLabel {
+  color: var(--text-color);
+  opacity: 0.7;
+  font-size: 0.875rem;
+}
+
+.infoValue {
+  color: var(--text-color);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.infoTooltip {
+  position: relative;
+}
+
+.moreInfoDesc {
+  background: var(--background-color);
+  padding: 0.3rem;
+  border-radius: 4px;
+  font-size: small;
+  min-width: 200px;
+  position: absolute;
+  top: 1.3rem;
+  right: 0;
+  box-shadow: 0 2px 3px rgba(85, 85, 85, 0.598);
+}
+
+.planFeatures h4 {
+  color: var(--text-color);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.planFeatures ul {
+  list-style: none;
+  padding: 0;
+}
+
+.planFeatures li {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0;
+  color: var(--text-color);
+  font-size: 0.875rem;
+}
+
+.checkmark {
+  color: var(--success-color, #10b981);
+  font-weight: bold;
+  margin-right: 0.75rem;
+  font-size: 1rem;
+}
+
+.planButton {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
   color: white;
   border: none;
   padding: 1rem;
   font-size: 1rem;
   font-weight: 600;
-  border-radius: 50px;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.3s ease;
 }
 
-.pricingButton:hover {
-  background-color: var(--secondary-color);
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+.planButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
+.planButton:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
 @media (max-width: 768px) {
   .pricingTitle {
     font-size: 2rem;
   }
 
-  .pricingRate {
-    font-size: 2rem;
+  .plansGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .featured {
+    transform: none;
+  }
+
+  .planCard {
+    padding: 1.5rem;
+  }
+
+  .currentPrice {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pricing {
+    padding: 2rem 0;
+  }
+
+  .pricingTitle {
+    font-size: 1.75rem;
+  }
+
+  .planCard {
+    padding: 1rem;
+  }
+
+  .currentPrice {
+    font-size: 1.5rem;
   }
 }

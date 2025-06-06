@@ -26,7 +26,7 @@ export class StorageService {
         }
     };
 
-    static pull = (name: string): string | undefined => {
+    static get = (name: string): string | undefined => {
         if (typeof window !== 'undefined') {
             return localStorage.getItem(name) || undefined;
         }

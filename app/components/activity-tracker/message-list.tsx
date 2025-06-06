@@ -1,21 +1,25 @@
 import Image from 'next/image';
 import styles from './message-list.module.css';
+import { Message, MessageProduct } from '../services/types/activity';
+import utils from '../services/utils.service';
+import { useLanguage } from '../language-provider';
 
 // Types
-interface Message {
-    username: string;
-    whatsapp_number: string;
-    product_code: string;
-    product_image: string;
-    message: string;
-    time: string;
-}
+// interface Message {
+//     username: string;
+//     whatsapp_number: string;
+//     product_code: string;
+//     product_image: string;
+//     message: string;
+//     time: string;
+// }
 
 interface MessageListProps {
-    messages: Message[];
+    product: MessageProduct;
 }
 
-export default function MessageList({ messages }: MessageListProps) {
+export default function MessageList({ product }: MessageListProps) {
+    const { language } = useLanguage();
     // Format the timestamp for display
     const formatTime = (isoString: string): string => {
         const date = new Date(isoString);
@@ -38,7 +42,7 @@ export default function MessageList({ messages }: MessageListProps) {
         const groups: { [key: string]: Message[] } = {};
 
         messages.forEach((message) => {
-            const date = new Date(message.time).toDateString();
+            const date = message.createdAt;
             if (!groups[date]) {
                 groups[date] = [];
             }
@@ -51,14 +55,14 @@ export default function MessageList({ messages }: MessageListProps) {
         }));
     };
 
-    const groupedMessages = groupMessagesByDate(messages);
+    const groupedMessages = groupMessagesByDate(product.messages);
 
     return (
         <div className={styles.messageList}>
             <div className={styles.productInfo}>
                 <div className={styles.productImageContainer}>
                     <Image
-                        src={messages[0]?.product_image || '/placeholder.svg?height=100&width=100'}
+                        src={product.product.image[0] || '/placeholder.svg?height=100&width=100'}
                         alt="Product"
                         className={styles.productImage}
                         width={100}
@@ -67,33 +71,40 @@ export default function MessageList({ messages }: MessageListProps) {
                 </div>
                 <div className={styles.productDetails}>
                     <h4 className={styles.productCode}>
-                        {messages[0]?.product_code || 'Unknown Product'}
+                        {product.product.name || 'Unknown Product'}
                     </h4>
-                    <p className={styles.productDescription}>Conversation about this product</p>
+                    <p className={styles.productDescription}>
+                        Price: {utils.formatCurrency(Number(product.product.price), language)}
+                    </p>
                 </div>
             </div>
 
             {groupedMessages.map((group, groupIndex) => (
                 <div key={groupIndex} className={styles.messageGroup}>
                     <div className={styles.dateHeader}>
-                        <span>{formatDate(new Date(group.date).toISOString())}</span>
+                        <span>{formatDate(group.date)}</span>
                     </div>
 
                     {group.messages.map((message, messageIndex) => {
-                        // Determine if this is a bot message or user message
-                        // For demo purposes, we'll alternate based on index
-                        // const isBot = messageIndex % 2 === 1
-
                         return (
-                            <div
-                                key={messageIndex}
-                                className={`${styles.messageItem}`}
-                                // className={`${styles.messageItem} ${isBot ? styles.botMessage : styles.userMessage}`}
-                            >
+                            <div key={messageIndex} className={`${styles.messageItem}`}>
                                 <div className={styles.messageContent}>
-                                    <p className={styles.messageText}>{message.message}</p>
+                                    <p className={`${styles.messageText} ${styles.userMessage}`}>
+                                        {message.user}{' '}
+                                        {message.bot.toLowerCase() == 'bot generated'
+                                            ? `● Bot Response`
+                                            : ''}
+                                    </p>
+                                    {message.bot.toLowerCase() != 'bot generated' && (
+                                        <p
+                                            style={{ whiteSpace: 'pre-wrap' }}
+                                            className={`${styles.messageText} ${styles.botMessage}`}
+                                        >
+                                            {message.bot}
+                                        </p>
+                                    )}
                                     <span className={styles.messageTime}>
-                                        {formatTime(message.time)}
+                                        {formatTime(message.createdAt)}
                                     </span>
                                 </div>
                             </div>

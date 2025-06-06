@@ -5,14 +5,19 @@ import Header from './components/header/header';
 import Hero from './components/hero/hero';
 import Pricing from './components/pricing/pricing';
 
-export default function Home() {
+interface HomePageProps {
+    searchParams: Promise<{ planId?: string }>;
+}
+
+export default async function Home({ searchParams }: HomePageProps) {
+    const { planId } = await searchParams;
     return (
         <>
             <Header />
             <Hero />
             <Features />
             <EnhancedFeatures />
-            <Pricing />
+            <Pricing planId={planId} />
             <Footer />
         </>
     );

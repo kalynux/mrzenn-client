@@ -2,34 +2,34 @@
   width: 100%;
   max-width: 800px;
   margin: 0 auto;
-  padding: 2rem 0;
+  padding: 1rem 0 2rem;
 }
 
 .header {
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
 }
 
 .title {
-  font-size: 2rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  margin-bottom: 0.5rem;
   color: var(--text-color);
 }
 
 .subtitle {
-  font-size: 1rem;
+  font-size: .75rem;
   color: var(--text-color);
   opacity: 0.8;
 }
 
 .formProgress {
-  margin-bottom: 2rem;
+  /* margin-bottom: 2rem; */
 }
 
 .progressSteps {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-bottom: 1rem;
 }
 
 .progressStep {
@@ -131,6 +131,11 @@
   color: var(--text-color);
   font-size: 0.875rem;
   transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+}
+
+.textarea {
+  min-height: 70px;
 }
 
 .input:focus,
@@ -350,6 +355,9 @@
   cursor: pointer;
   transition: background-color 0.2s;
   white-space: nowrap;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .searchButton:hover {
@@ -371,14 +379,14 @@
   flex-direction: column;
 }
 
-.agentId {
-  font-size: 0.75rem;
+.agentName {
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--primary-color);
 }
 
-.agentName {
-  font-size: 0.875rem;
+.agentData {
+  font-size: 0.75rem;
   color: var(--text-color);
 }
 
@@ -407,7 +415,6 @@
 
 .faqItem {
   margin-bottom: 1.5rem;
-  padding: 1rem;
   background-color: rgba(0, 0, 0, 0.03);
   border-radius: 8px;
 }
@@ -455,7 +462,7 @@
   background-color: var(--background-color);
   border: 1px dashed var(--border-color);
   border-radius: 4px;
-  color: var(--text-color);
+  color: var(--primary-color);
   font-size: 0.875rem;
   cursor: pointer;
   transition: all 0.2s;
@@ -527,13 +534,29 @@
   border-radius: 4px;
 }
 
+.loadingSpinner {
+  width: 20px;
+  height: 20px;
+  border: 4px solid rgba(0, 0, 0, 0.5);
+  border-left-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (max-width: 768px) {
   .addProductContainer {
-    padding: 1.5rem 0;
+    padding: .75rem 0 1rem;
   }
 
   .title {
-    font-size: 1.75rem;
+    font-size: 1.2rem;
   }
 
   .form {
@@ -542,7 +565,11 @@
 
   .progressSteps {
     overflow-x: auto;
-    padding-bottom: 1rem;
+    padding-bottom: .5rem;
+  }
+
+  .progressLine {
+    margin-bottom: .5rem;
   }
 
   .stepLabel {
@@ -563,11 +590,11 @@
 
 @media (max-width: 576px) {
   .addProductContainer {
-    padding: 1rem 0;
+    padding: .3rem 0 .75rem;
   }
 
   .title {
-    font-size: 1.5rem;
+    font-size: 1rem;
   }
 
   .form {

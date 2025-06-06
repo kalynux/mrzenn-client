@@ -4,27 +4,10 @@ import { useState, useEffect, useCallback } from 'react';
 import ProductSummary from './product-summary';
 import OrderForm from './order-form';
 import styles from './delivery-form.module.css';
-import { Product } from '../services/types/products';
+import { ProductType } from '../services/types/products';
 import { ProductService } from '../services/product.service';
 import { Language } from '@/app/types/language';
 import { useLanguage } from '../language-provider';
-
-// interface Product {
-//     _id: string;
-//     name: string;
-//     image: string;
-//     code: string;
-//     price: number;
-//     deliveryAgent: {
-//         _id: string;
-//         name: string;
-//         delivery_fee: number;
-//     };
-//     vendor: {
-//         _id: string;
-//         name: string;
-//     };
-// }
 
 interface DeliveryFormProps {
     productId: string;
@@ -38,11 +21,9 @@ interface DeliveryFormProps {
 
 export default function DeliveryForm({ productId, initialData }: DeliveryFormProps) {
     const { setLanguage, language } = useLanguage();
-    const [product, setProduct] = useState<Product | null>(null);
+    const [product, setProduct] = useState<ProductType | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
-
-    if (initialData.lang) setLanguage(initialData.lang);
 
     const fetchProduct = useCallback(async () => {
         try {

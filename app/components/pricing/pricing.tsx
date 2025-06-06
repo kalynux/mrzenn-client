@@ -1,10 +1,83 @@
 'use client';
 
+import { useState, useEffect, useCallback } from 'react';
 import { useLanguage } from '../language-provider';
+import PaymentModal from './payment-modal';
 import styles from './pricing.module.css';
+import { PlanType } from '../services/types/plans';
+import { PlanService } from '../services/plans.service';
+import utils from '../services/utils.service';
+import { useAuthStore } from '@/app/store/useAuthStore';
+import { useRouter } from 'next/navigation';
 
-export default function Pricing() {
+interface PricingPageProps {
+    planId?: string;
+}
+
+export default function Pricing({ planId }: PricingPageProps) {
+    const router = useRouter();
     const { t } = useLanguage();
+    const [plans, setPlans] = useState<PlanType[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+    const [selectedPlan, setSelectedPlan] = useState<PlanType | null>(null);
+    const [showPaymentModal, setShowPaymentModal] = useState(false);
+    const { language } = useLanguage();
+    const { user, isAuthenticated, setRedirectPath } = useAuthStore();
+
+    const fetchPlans = useCallback(async () => {
+        try {
+            setLoading(true);
+            setError(null);
+            const planService = new PlanService();
+            const planData = await planService.getPlans();
+            console.log({ planData });
+            setPlans(planData);
+            console.log({ planId });
+            if (planId) {
+                setSelectedPlan(planData.filter((plan) => plan._id === planId)[0]);
+                setShowPaymentModal(true);
+            }
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'An error occurred');
+        } finally {
+            setLoading(false);
+            console.log(selectedPlan);
+        }
+    }, [planId, selectedPlan]);
+
+    const handleStartTrial = (plan: PlanType) => {
+        if (user && isAuthenticated) {
+            setSelectedPlan(plan);
+            setShowPaymentModal(true);
+        } else {
+            console.log({ plan });
+            const planId = plan?._id ?? '';
+            const params = new URLSearchParams({ planId }).toString();
+            setRedirectPath(`/?${params}`);
+            router.push('/connect');
+        }
+    };
+
+    const handleCloseModal = () => {
+        setShowPaymentModal(false);
+        setSelectedPlan(null);
+        router.push('/dashboard');
+    };
+
+    const formatDuration = (duration: number) => {
+        if (duration === 0) return 'Unlimited';
+        return `${duration} days`;
+    };
+
+    const formatConversationLimit = (limit: number) => {
+        if (limit === -1) return 'Unlimited';
+        return `${limit} conversations`;
+    };
+
+    useEffect(() => {
+        fetchPlans();
+    }, [fetchPlans]);
 
     return (
         <section id="pricing" className={`section ${styles.pricing}`}>
@@ -12,29 +85,184 @@ export default function Pricing() {
                 <h2 className={styles.pricingTitle}>{t('pricing.title')}</h2>
                 <p className={styles.pricingDescription}>{t('pricing.description')}</p>
 
-                <div className={styles.pricingCard}>
-                    <div className={styles.pricingHeader}>
-                        <div className={styles.pricingIcon}>
-                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20ZM12.31 11.14C10.54 10.69 9.97 10.2 9.97 9.47C9.97 8.63 10.76 8.04 12.07 8.04C13.45 8.04 13.97 8.7 14.01 9.68H15.72C15.67 8.34 14.85 7.11 13.23 6.71V5H10.9V6.69C9.39 7.01 8.18 7.99 8.18 9.5C8.18 11.29 9.67 12.19 11.84 12.71C13.79 13.17 14.18 13.86 14.18 14.58C14.18 15.11 13.79 15.97 12.08 15.97C10.48 15.97 9.85 15.25 9.76 14.33H8.04C8.14 16.03 9.4 16.99 10.9 17.3V19H13.24V17.33C14.76 17.04 15.96 16.17 15.97 14.56C15.96 12.36 14.07 11.6 12.31 11.14Z"
-                                    fill="currentColor"
-                                />
-                            </svg>
+                {loading ? (
+                    <section id="pricing" className={`section ${styles.pricing}`}>
+                        <div className="container">
+                            <div className={styles.loading}>
+                                <div className={styles.spinner}></div>
+                                <p>Loading plans...</p>
+                            </div>
                         </div>
-                        <div className={styles.pricingRate}>{t('pricing.rate')}</div>
+                    </section>
+                ) : error ? (
+                    <section id="pricing" className={`section ${styles.pricing}`}>
+                        <div className="container">
+                            <div className={styles.error}>
+                                <p>Error loading plans: {error}</p>
+                                <button onClick={fetchPlans} className={styles.retryButton}>
+                                    Retry
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+                ) : (
+                    <div className={styles.planWrapper}>
+                        <div className={styles.plansGrid}>
+                            {plans.map((plan) => (
+                                <div
+                                    key={plan._id}
+                                    className={`${styles.planCard} ${
+                                        plan.name === 'Zenn-Auto' ? styles.featured : ''
+                                    }`}
+                                >
+                                    {/* {plan.name === 'Zenn-Auto' && (
+                                        <div className={styles.featuredBadge}>Most Popular</div>
+                                    )} */}
+                                    <div className={styles.planHeader}>
+                                        <h3 className={styles.planName}>{plan.name}</h3>
+                                        {/* <div className={styles.planType}>{plan.type.replace('_', ' ')}</div> */}
+                                    </div>
+                                    <div className={styles.planPricing}>
+                                        {plan.promotion ? (
+                                            <>
+                                                <div className={styles.promoBadge}>Promotion</div>
+                                                <div className={styles.currentPrice}>
+                                                    {utils.formatCurrency(
+                                                        plan.promotion_price,
+                                                        language
+                                                    )}
+                                                    {plan.name === 'Zenn-Auto' && (
+                                                        <span className={styles.perConversation}>
+                                                            /conversation
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <span className={styles.originalPrice}>
+                                                    {utils.formatCurrency(
+                                                        plan.actual_price,
+                                                        language
+                                                    )}
+                                                </span>{' '}
+                                                ●{' '}
+                                                <span className={styles.savings}>
+                                                    Save{' '}
+                                                    {utils.formatCurrency(
+                                                        plan.actual_price - plan.promotion_price,
+                                                        language
+                                                    )}
+                                                </span>
+                                            </>
+                                        ) : (
+                                            <div className={styles.currentPrice}>
+                                                {utils.formatCurrency(plan.actual_price, language)}
+                                                {plan.name === 'Zenn-Auto' && (
+                                                    <span className={styles.perConversation}>
+                                                        /conversation
+                                                    </span>
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+                                    <div className={styles.planDetails}>
+                                        <div className={styles.planInfo}>
+                                            <div className={styles.infoItem}>
+                                                <span className={styles.infoLabel}>Duration:</span>
+                                                <span className={styles.infoValue}>
+                                                    {formatDuration(plan.duration)}
+                                                </span>
+                                            </div>
+                                            <div className={styles.infoItem}>
+                                                <span className={styles.infoLabel}>
+                                                    Conversations:
+                                                </span>
+                                                <span className={styles.infoValue}>
+                                                    {formatConversationLimit(
+                                                        plan.conversation_limit
+                                                    )}
+                                                </span>
+                                            </div>
+                                            {Object.keys(plan.interaction).length &&
+                                                Object.keys(plan.interaction).map((key) => (
+                                                    <div key={key} className={styles.infoItem}>
+                                                        <span className={styles.infoLabel}>
+                                                            Interation:
+                                                        </span>
+                                                        <span
+                                                            style={{
+                                                                display: 'flex',
+                                                                justifyContent: 'center',
+                                                                alignItems: 'center',
+                                                            }}
+                                                        >
+                                                            <details className={styles.infoTooltip}>
+                                                                <summary
+                                                                    aria-label="More info"
+                                                                    style={{
+                                                                        cursor: 'pointer',
+                                                                        listStyle: 'none',
+                                                                    }}
+                                                                >
+                                                                    ℹ️
+                                                                </summary>
+                                                                <p className={styles.moreInfoDesc}>
+                                                                    Applied for an automated message
+                                                                    send to a delivery agent when a
+                                                                    customer places an home delivery
+                                                                    order.
+                                                                </p>
+                                                            </details>
+                                                            <span className={styles.infoValue}>
+                                                                {utils.formatCurrency(
+                                                                    plan.interaction?.[key] ?? 0,
+                                                                    language
+                                                                )}{' '}
+                                                                / {key}
+                                                            </span>
+                                                        </span>
+                                                    </div>
+                                                ))}
+                                        </div>
+                                        <div className={styles.planFeatures}>
+                                            <h4>Features:</h4>
+                                            <ul>
+                                                {plan.features.map((feature, index) => (
+                                                    <li key={index}>
+                                                        <span className={styles.checkmark}>✓</span>
+                                                        {feature
+                                                            .replace(
+                                                                '[products]',
+                                                                String(plan.options.products)
+                                                            )
+                                                            .replace(
+                                                                '[imagesPerProduct]',
+                                                                String(plan.options.imagesPerProduct)
+                                                            )
+                                                            .replace(
+                                                                '[faqs]',
+                                                                String(plan.options.faqs)
+                                                            )}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <button
+                                        className={styles.planButton}
+                                        onClick={() => handleStartTrial(plan)}
+                                    >
+                                        {plan.name === 'Zenn-Auto'
+                                            ? 'Start Pay-as-you-go'
+                                            : 'Start Free Trial'}
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
                     </div>
-                    <div className={styles.pricingFeatures}>
-                        <ul>
-                            <li>{t('features.list.unlimited_messages')}</li>
-                            <li>{t('features.list.automated_responses')}</li>
-                            <li>{t('features.list.multilingual_support')}</li>
-                            <li>{t('features.list.in_whatsapp_chat')}</li>
-                            <li>{t('features.list.free_trial')}</li>
-                        </ul>
-                    </div>
-                    <button className={styles.pricingButton}>{t('pricing.button')}</button>
-                </div>
+                )}
+
+                {showPaymentModal && selectedPlan && (
+                    <PaymentModal plan={selectedPlan} onClose={handleCloseModal} />
+                )}
             </div>
         </section>
     );

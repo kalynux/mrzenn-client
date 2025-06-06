@@ -1,100 +1,81 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ProfileForm from './profile-form';
 import PasswordForm from './password-form';
 import ProfileHeader from './profile-header';
 import styles from './vendor-profile.module.css';
-
-// Define the vendor profile data structure
-export interface VendorProfileData {
-    name: string;
-    primaryPhone: string;
-    whatsappNumber: string;
-    email: string;
-    role: string;
-    address: string;
-    isActive: boolean;
-    profileImage?: string;
-}
+import { useAuthStore } from '@/app/store/useAuthStore';
+import { UpdatePassword, UpdateUser } from '../services/types/auth';
 
 export default function VendorProfile() {
-    // Initial profile data (in a real app, this would come from an API)
-    const [profileData, setProfileData] = useState<VendorProfileData>({
-        name: 'John Doe',
-        primaryPhone: '+1234567890',
-        whatsappNumber: '+1234567890',
-        email: 'john.doe@example.com',
-        role: 'Store Owner',
-        address: '123 Main Street, City, Country',
-        isActive: true,
-        profileImage: '/placeholder.svg?height=200&width=200',
-    });
-
-    const [isLoading, setIsLoading] = useState(false);
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const { user, update, updatePassword, isLoading } = useAuthStore();
 
     // Handle profile update
-    const handleProfileUpdate = async (updatedData: VendorProfileData) => {
-        setIsLoading(true);
+    const handleProfileUpdate = async (updatedData: UpdateUser) => {
+        // setIsLoading(true);
         setSuccessMessage(null);
         setErrorMessage(null);
 
-        try {
-            // In a real app, this would be an API call
-            await new Promise((resolve) => setTimeout(resolve, 1000));
+        const { error } = await update(updatedData);
 
-            // Update the profile data
-            setProfileData(updatedData);
+        if (!error) {
             setSuccessMessage('Profile updated successfully');
-        } catch (error) {
-            console.error('Error updating profile:', error);
-            setErrorMessage('Failed to update profile. Please try again.');
-        } finally {
-            setIsLoading(false);
+        } else {
+            setErrorMessage(
+                typeof error === 'string' && error
+                    ? error
+                    : 'Failed to update profile. Please try again.'
+            );
         }
     };
 
     // Handle password update
-    const handlePasswordUpdate = async (currentPassword: string, newPassword: string) => {
-        setIsLoading(true);
+    const handlePasswordUpdate = async (data: UpdatePassword) => {
+        // setIsLoading(true);
         setSuccessMessage(null);
         setErrorMessage(null);
 
-        try {
-            // In a real app, this would be an API call to verify and update the password
-            await new Promise((resolve) => setTimeout(resolve, 1000));
+        // setIsLoading(true);
+        setSuccessMessage(null);
+        setErrorMessage(null);
 
-            // Simulate password validation
-            if (currentPassword === 'wrongpassword' || newPassword) {
-                throw new Error('Current password is incorrect');
-            }
+        const { error } = await updatePassword(data);
 
+        if (!error) {
             setSuccessMessage('Password updated successfully');
-        } catch (error) {
-            console.error('Error updating password:', error);
-            setErrorMessage((error as Error).message || 'Failed to update password. Please try again.');
-        } finally {
-            setIsLoading(false);
+        } else {
+            setErrorMessage(
+                typeof error === 'string' && error
+                    ? error
+                    : 'Failed to update password. Please try again.'
+            );
         }
+        return { error };
     };
 
-    // Clear messages after 5 seconds
-    if (successMessage || errorMessage) {
-        setTimeout(() => {
-            setSuccessMessage(null);
-            setErrorMessage(null);
-        }, 5000);
-    }
+    useEffect(() => {
+        if (successMessage || errorMessage) {
+            const timer = setTimeout(() => {
+                setSuccessMessage(null);
+                setErrorMessage(null);
+            }, 5000);
+            return () => clearTimeout(timer);
+        }
+    }, [successMessage, errorMessage]);
+
+    console.log({ user });
+    if (!user) return null; // should have been redirected
 
     return (
         <div className={styles.profileContainer}>
             <ProfileHeader
-                name={profileData.name}
-                role={profileData.role}
-                isActive={profileData.isActive}
-                profileImage={profileData.profileImage}
+                name={user.name}
+                role={user.role}
+                isActive={user.isActive}
+                profileImage={user.logo?.[0]}
             />
 
             {successMessage && (
@@ -113,7 +94,7 @@ export default function VendorProfile() {
                 <section className={styles.profileSection}>
                     <h2 className={styles.sectionTitle}>Profile Information</h2>
                     <ProfileForm
-                        profileData={profileData}
+                        profileData={user}
                         onSubmit={handleProfileUpdate}
                         isLoading={isLoading}
                     />
