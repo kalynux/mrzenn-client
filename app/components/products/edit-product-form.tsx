@@ -2,7 +2,7 @@
 
 import type React from 'react';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 // import { ProductData } from '@/app/dashboard/products/[id]/edit/page';
 import EditBasicInfo from './edit-sections/edit-basic-info';
@@ -16,6 +16,9 @@ import {
     UpdateProductFormDataType,
     UpdateProductType,
 } from '../services/types/products';
+import { UserPlanLimitType } from '../services/types/plans';
+import { useUserPlanStore } from '@/app/store/useUserPlan';
+import { ProductService } from '../services/product.service';
 
 // Define the form data structure for editing
 // export interface UpdateProductType {
@@ -57,30 +60,18 @@ interface EditProductFormProps {
 export default function EditProductForm({ product, onSuccess }: EditProductFormProps) {
     // Initialize form data from product
     const initialFormData: UpdateProductFormDataType = {
+        productId: product._id,
         name: product.name,
         price: Number(product.price),
         description: product.description,
         isAvailable: product.isAvailable,
         hasDeliveryFee: product.hasDeliveryFee,
-        currentImage: product.image[0],
-        imagePreview: '',
-        currentGallery: product.gallery || [],
-        galleryPreviews: [],
+        image: null,
+        imagePreview: product.image[0],
+        gallery: [],
+        galleryPreviews: product.gallery,
         category: '',
-        // delivery: {
-        //     pickup: product.delivery_methods.pickup,
-        //     pickupAddress: product.delivery_methods.pickup_address || '',
-        //     homeDelivery: product.delivery_methods.home_delivery,
-        //     deliveryAgentId: product.delivery_methods.delivery_agent?.id || '',
-        //     deliveryAgentName: product.delivery_methods.delivery_agent?.name || '',
-        // },
         deliveryMethods: product.deliveryMethods,
-
-        // payment: {
-        //     cash: product.payment_options.cash,
-        //     bankTransfer: product.payment_options.bank_transfer,
-        //     mobileMoney: product.payment_options.mobile_money,
-        // },
         paymentOptions: product.paymentOptions,
         country: product.country,
         region: product.region,
@@ -90,11 +81,13 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
             typeof product.deliveryAgentId === 'string'
                 ? product.deliveryAgentId
                 : product.deliveryAgentId?._id || '',
-        deliveryAgentRegion: [],
-        deliveryAgentName: '',
+        deliveryAgentRegion:
+            typeof product.deliveryAgentId === 'string'
+                ? []
+                : product.deliveryAgentId?.region || [],
+        deliveryAgentName:
+            typeof product.deliveryAgentId === 'string' ? '' : product.deliveryAgentId?.name || '',
     };
-
-    const initUpdateState = { productId: product._id };
 
     const [formData, setFormData] = useState<UpdateProductFormDataType>(initialFormData);
     const [errors, setErrors] = useState<Record<string, string>>({});
@@ -102,17 +95,30 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [hasChanges, setHasChanges] = useState(false);
     const [successMessage, setSuccessMessage] = useState('');
+    const [userPlanLimit, setUserPlanLimit] = useState<UserPlanLimitType>({
+        maxGalleryImages: 12,
+        maxFaqs: 10,
+        maxProducts: 25,
+    });
 
-    // Track if form data has changed
-    const [formChangedData, setFormChangedData] = useState<UpdateProductType>(initUpdateState);
+    const { getPlan } = useUserPlanStore();
+
+    const fetchUserPlan = useCallback(async () => {
+        const userPlan = await getPlan();
+        if ('error' in userPlan) {
+            console.error('Failed to fetch plan:', userPlan.error);
+        } else {
+            setUserPlanLimit({
+                maxGalleryImages: Number(userPlan.planId.options.imagesPerProduct),
+                maxFaqs: Number(userPlan.planId.options.faqs),
+                maxProducts: Number(userPlan.planId.options.products),
+            });
+        }
+    }, [getPlan]);
 
     useEffect(() => {
-        const { image, gallery, ...data } = formChangedData;
-        const hasFormChanged = JSON.stringify(data) !== JSON.stringify(initUpdateState);
-        const hasNewImages =
-            formChangedData.image !== null || (formChangedData.gallery?.length ?? 0) > 0;
-        setHasChanges(hasFormChanged || hasNewImages);
-    }, [formChangedData]);
+        fetchUserPlan();
+    }, [fetchUserPlan]);
 
     // useEffect(() => {
     //     setFormChangedData({
@@ -166,16 +172,29 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
     // };
 
     const handleChange = (
-        field: keyof UpdateProductType,
+        field: keyof UpdateProductFormDataType,
         value: string | boolean | string[] | File | File[] | { question: string; answer: string }[]
     ) => {
-        setFormChangedData((prev) => ({
+        setHasChanges(true);
+        setFormData((prev) => ({
             ...prev,
             [field]: value,
         }));
 
         // Clear error for this field when user makes a change
-        if (errors[field]) {
+        if (field === 'faqs') {
+            setErrors((prev) => {
+                const newErrors = { ...prev };
+                Object.keys(newErrors).forEach((key) => {
+                    if (key.startsWith(`faqs`)) {
+                        delete newErrors[key];
+                    }
+                });
+
+                console.log({ newErrors });
+                return newErrors;
+            });
+        } else if (errors[field]) {
             setErrors((prev) => ({
                 ...prev,
                 [field]: '',
@@ -183,99 +202,80 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
         }
     };
 
-    // Handle nested field changes
-    // const handleNestedChange = (parent: 'delivery' | 'payment', field: string, value: any) => {
-    //     setFormData((prev) => ({
-    //         ...prev,
-    //         [parent]: {
-    //             ...prev[parent],
-    //             [field]: value,
-    //         },
-    //     }));
-
-    //     // Clear error for this field
-    //     const errorKey = `${parent}.${field}`;
-    //     if (errors[errorKey]) {
-    //         setErrors((prev) => ({
-    //             ...prev,
-    //             [errorKey]: '',
-    //         }));
-    //     }
-    // };
-
     // Validate the form based on the current step
     const validateStep = (step: number): boolean => {
         const newErrors: Record<string, string> = {};
 
         if (step === 1) {
             // Validate basic info
-            if (!formData.name.trim()) {
+            if (!(formData.name || '').trim()) {
                 newErrors.name = 'Product name is required';
             }
 
-            if (formData.price < 9) {
+            if ((formData.price || 0) < 9) {
                 newErrors.price = 'Please enter a valid price. (Should not be less than 10)';
             }
 
-            if (!formData.image) {
+            if (!formData.imagePreview && !formData.image) {
                 newErrors.image = 'Main product image is required';
             }
 
-            if (!formData.description.trim()) {
+            if (!(formData.description || '').trim()) {
                 newErrors.description = 'Product description is required';
-            } else if (formData.description.length < 10) {
+            } else if ((formData.description?.length || 0) < 10) {
                 newErrors.description =
                     'Product description is too short, should be atleast 10 characters';
             }
         } else if (step === 2) {
             // Validate delivery and payment
-            if (formData.deliveryMethods.length === 0) {
+            if ((formData.deliveryMethods?.length || 0) === 0) {
                 newErrors.deliveryMethods = 'At least one delivery method must be selected';
             }
         } else if (step === 3) {
             // Validate location
-            if (formData.region.length === 0) {
+            if ((formData.region?.length || 0) === 0) {
                 newErrors.region = 'At least one region must be selected';
             }
 
             if (
-                formData.deliveryMethods.includes('pickup') &&
-                !formData.pickupAddress.trim()
+                (formData.deliveryMethods?.includes('pickup') || false) &&
+                !(formData.pickupAddress || '').trim()
             ) {
                 newErrors.pickupAddress = 'Pickup address is required when pickup is selected';
             } else if (
-                formData.deliveryMethods.includes('pickup') &&
-                formData.pickupAddress.length < 10
+                (formData.deliveryMethods?.includes('pickup') || false) &&
+                (formData.pickupAddress?.length || 0) < 10
             ) {
                 newErrors.pickupAddress =
                     'Pickup address is too short, should be atleast 10 characters';
             }
 
             if (
-                formData.deliveryMethods.includes('home_delivery') &&
-                !formData.deliveryAgentId.trim()
+                (formData.deliveryMethods?.includes('home_delivery') || false) &&
+                !(formData.deliveryAgentId || '').trim()
             ) {
                 newErrors.deliveryAgentId =
                     'Delivery agent is required when home delivery is selected';
             }
         } else if (step === 4) {
             // Validate FAQs
-            formData.faqs.forEach((faq, index) => {
-                if (faq.question.trim() && !faq.answer.trim()) {
+            (formData.faqs || []).forEach((faq, index) => {
+                if ((faq.question || '').trim() && !(faq.answer || '').trim()) {
                     newErrors[`faqs[${index}].answer`] =
                         'Answer is required when question is provided';
                 }
-                if (!faq.question.trim() && faq.answer.trim()) {
+                if (!(faq.question || '').trim() && (faq.answer || '').trim()) {
                     newErrors[`faqs[${index}].question`] =
                         'Question is required when answer is provided';
                 }
             });
         } else if (step === 5) {
             // Validate category
-            if (!formData.category.trim()) {
-                newErrors.category = 'Product category is required';
-            }
+            // if (!(formData.category || '').trim()) {
+            //     newErrors.category = 'Product category is required';
+            // }
         }
+        console.log({ newErrors });
 
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
@@ -306,9 +306,8 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
         setIsSubmitting(true);
 
         try {
-            // In a real app, this would be an API call to update the product
-            // For demo purposes, we'll simulate a delay and success
-            await new Promise((resolve) => setTimeout(resolve, 1500));
+            const productService = new ProductService();
+            await productService.updateProduct(formData);
 
             // Show success message
             setSuccessMessage('Product updated successfully!');
@@ -340,7 +339,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                 <div className={styles.breadcrumbs}>
                     <Link href="/dashboard/products">Products</Link>
                     <span className={styles.breadcrumbSeparator}>/</span>
-                    <Link href={`/dashboard/products/${product.id}`}>{product.name}</Link>
+                    <Link href={`/dashboard/products/${product._id}`}>{product.name}</Link>
                     <span className={styles.breadcrumbSeparator}>/</span>
                     <span className={styles.currentPage}>Edit</span>
                 </div>
@@ -415,29 +414,33 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
 
             <form className={styles.form} onSubmit={handleSubmit}>
                 {currentStep === 1 && (
-                    <EditBasicInfo formData={formData} onChange={handleChange} errors={errors} />
+                    <EditBasicInfo
+                        formData={formData}
+                        onChange={handleChange}
+                        errors={errors}
+                        planLimit={userPlanLimit}
+                    />
                 )}
 
                 {currentStep === 2 && (
                     <EditDeliveryOptions
-                        delivery={formData.delivery}
-                        payment={formData.payment}
+                        formData={formData}
                         onChange={handleChange}
                         errors={errors}
                     />
                 )}
 
                 {currentStep === 3 && (
-                    <EditLocationInfo
-                        country={formData.country}
-                        region={formData.region}
-                        onChange={handleChange}
-                        errors={errors}
-                    />
+                    <EditLocationInfo formData={formData} onChange={handleChange} errors={errors} />
                 )}
 
                 {currentStep === 4 && (
-                    <EditFaqs faqs={formData.faqs} onChange={handleChange} errors={errors} />
+                    <EditFaqs
+                        formData={formData}
+                        onChange={handleChange}
+                        errors={errors}
+                        planLimit={userPlanLimit}
+                    />
                 )}
 
                 {errors.submit && <div className={styles.errorMessage}>{errors.submit}</div>}
@@ -474,11 +477,16 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                 </div>
             </form>
 
-            <div className={styles.cancelButtonContainer}>
-                <Link href={`/dashboard/products/${product.id}`} className={styles.cancelButton}>
-                    Cancel
-                </Link>
-            </div>
+            {!isSubmitting && (
+                <div className={styles.cancelButtonContainer}>
+                    <Link
+                        href={`/dashboard/products/${product._id}`}
+                        className={styles.cancelButton}
+                    >
+                        Cancel
+                    </Link>
+                </div>
+            )}
         </div>
     );
 }

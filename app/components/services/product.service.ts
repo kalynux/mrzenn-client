@@ -2,7 +2,7 @@
 import { backAction } from '../constants/api.constant';
 import HttpService from './http.service';
 import { SendParams } from './types/http';
-import { ProductFormDataType, ProductType, UpdateProductType } from './types/products';
+import { ProductFormDataType, ProductType, UpdateProductFormDataType, UpdateProductType } from './types/products';
 
 export class ProductService extends HttpService {
     constructor() {
@@ -64,17 +64,16 @@ export class ProductService extends HttpService {
         }
     };
 
-    updateProduct = async (dataToUpdate: UpdateProductType): Promise<ProductType> => {
+    updateProduct = async (dataToUpdate: UpdateProductFormDataType): Promise<ProductType> => {
         try {
-            const formData = new FormData();
-
             const reqData: SendParams = {
                 route: 'PRODUCTS',
                 method: 'PUT',
-                data: dataToUpdate,
+                data: this.convertToFormData(dataToUpdate, backAction.addProduct),
                 backAction: backAction.updateProduct,
             };
 
+            super.bodyType = 'form';
             const { success, data, message } = await super.send(reqData);
             console.log({ success, data, message });
             if (!success) throw new Error(message);
@@ -84,60 +83,38 @@ export class ProductService extends HttpService {
         }
     };
 
-    convertToFormData = (formState: ProductFormDataType, backAction: string): FormData => {
+    convertToFormData = (formState: ProductFormDataType | UpdateProductFormDataType, backAction: string): FormData => {
         const formData = new FormData();
 
         // Append simple fields (strings, numbers, booleans)
-        formData.append('name', formState.name);
-        formData.append('price', formState.price.toString());
-        formData.append('description', formState.description);
-        formData.append('category', formState.category);
-        formData.append('isAvailable', String(formState.isAvailable));
-        formData.append('hasDeliveryFee', String(formState.hasDeliveryFee));
-        formData.append('pickupAddress', formState.pickupAddress);
-        formData.append('deliveryAgentId', formState.deliveryAgentId);
-        formData.append('deliveryAgentName', formState.deliveryAgentName);
-        formData.append('country', formState.country);
+        if ('productId' in formState && formState.productId !== undefined) formData.append('productId', formState.productId);
+        if (formState.name !== undefined) formData.append('name', formState.name);
+        if (formState.price !== undefined) formData.append('price', formState.price.toString());
+        if (formState.description !== undefined) formData.append('description', formState.description);
+        if (formState.category !== undefined) formData.append('category', formState.category);
+        if (formState.isAvailable !== undefined) formData.append('isAvailable', String(formState.isAvailable));
+        if (formState.hasDeliveryFee !== undefined) formData.append('hasDeliveryFee', String(formState.hasDeliveryFee));
+        if (formState.pickupAddress !== undefined) formData.append('pickupAddress', formState.pickupAddress);
+        if (formState.deliveryAgentId !== undefined) formData.append('deliveryAgentId', formState.deliveryAgentId);
+        if (formState.deliveryAgentName !== undefined) formData.append('deliveryAgentName', formState.deliveryAgentName);
+        if (formState.country !== undefined) formData.append('country', formState.country);
         formData.append('deliveryMethods', JSON.stringify(formState.deliveryMethods));
         formData.append('paymentOptions', JSON.stringify(formState.paymentOptions));
         formData.append('region', JSON.stringify(formState.region));
         formData.append('faqs', JSON.stringify(formState.faqs));
-
-        // Append arrays (deliveryMethods, paymentOptions, region)
-        // formState.deliveryMethods.forEach((method, index) => {
-        //     formData.append(`deliveryMethods[${index}]`, method);
-        // });
-        // formState.paymentOptions.forEach((option, index) => {
-        //     formData.append(`paymentOptions[${index}]`, option);
-        // });
-        // formState.region.forEach((region, index) => {
-        //     formData.append(`region[${index}]`, region);
-        // });
+        if ('imagesToRemove' in formState && formState.imagesToRemove !== undefined) {
+            formData.append('imagesToRemove', JSON.stringify(formState.imagesToRemove));
+        }
 
         // Append image (File object)
         if (formState.image) {
             formData.append('image', formState.image);
         }
-
-        // if (formState.gallery) {
-        //     formData.append('gallery', [...formState.gallery]);
-        // }
-
-        // // Append gallery (multiple Files)
-        // formState.gallery.forEach((file, index) => {
-        //     formData.append(`gallery`, file);
-        // });
         if (formState.gallery && formState.gallery.length > 0) {
             formState.gallery.forEach((file) => {
                 formData.append('gallery', file); // Key remains 'gallery' for all files
             });
         }
-
-        // // Append FAQs (array of objects)
-        // formState.faqs.forEach((faq, index) => {
-        //     formData.append(`faqs[${index}].question`, faq.question);
-        //     formData.append(`faqs[${index}].answer`, faq.answer);
-        // });
 
         if (backAction) {
             formData.append('backAction', backAction);

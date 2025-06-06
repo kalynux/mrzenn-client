@@ -67,7 +67,9 @@ export interface UpdateProductType {
     name?: string;
     price?: string;
     image?: File | null;
+    imagePreview?: string;
     gallery?: File[];
+    galleryPreviews?: string[];
     description?: string;
     isAvailable?: boolean;
     hasDeliveryFee?: boolean;
@@ -78,7 +80,9 @@ export interface UpdateProductType {
     pickupAddress?: string;
     faqs?: FAQ[];
     deliveryAgentId?: DeliveryAgent | string;
-    imageToReplace?: ImageToReplace[];
+    deliveryAgentName?: string;
+    deliveryAgentRegion?: string[];
+    imagesToRemove?: string[];
 }
 
 export interface ProductFormDataType {
@@ -104,23 +108,27 @@ export interface ProductFormDataType {
 }
 
 export interface UpdateProductFormDataType {
-    name: string;
-    price: number;
-    currentImage: string;
-    imagePreview: string;
-    currentGallery: string[];
-    galleryPreviews: string[];
-    description: string;
-    category: string;
-    isAvailable: boolean;
-    hasDeliveryFee: boolean;
-    deliveryMethods: string[];
-    paymentOptions: string[];
-    country: string;
-    region: string[];
-    pickupAddress: string;
-    deliveryAgentId: string;
-    deliveryAgentName: string;
-    deliveryAgentRegion: string[];
-    faqs: FAQ[];
+    productId: string;
+    name?: string;
+    price?: number;
+    image?: File | null;
+    // currentImage?: string;
+    imagePreview?: string;
+    // currentGallery?: string[];
+    gallery?: File[];
+    galleryPreviews?: string[];
+    description?: string;
+    category?: string;
+    isAvailable?: boolean;
+    hasDeliveryFee?: boolean;
+    deliveryMethods?: string[];
+    paymentOptions?: string[];
+    country?: string;
+    region?: string[];
+    pickupAddress?: string;
+    deliveryAgentId?: string;
+    deliveryAgentName?: string;
+    deliveryAgentRegion?: string[];
+    faqs?: FAQ[];
+    imagesToRemove?: string[];
 }

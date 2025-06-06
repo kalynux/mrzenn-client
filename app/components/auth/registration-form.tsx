@@ -9,7 +9,6 @@ import { useRouter } from 'next/navigation';
 import styles from './registration-form.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import utils from '../services/utils.service';
-useAuthStore;
 
 export default function RegistrationForm() {
     const router = useRouter();

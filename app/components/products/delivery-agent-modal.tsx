@@ -36,7 +36,7 @@ export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentM
         } finally {
             setIsLoading(false);
         }
-    }, []);
+    }, [deliveryAgents]);
 
     useEffect(() => {
         fetchDeliveryAgent();

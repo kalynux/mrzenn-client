@@ -54,6 +54,7 @@ export default function EditProductPage() {
     const fetchProductDetails = useCallback(async () => {
         setError(null);
         try {
+            if (!productId) throw new Error('Failed to get the product ID. Please make sure the url is correct and try again');
             const productService = new ProductService();
             const productData = await productService.getProductById(productId);
             setProduct(productData);
@@ -65,17 +66,11 @@ export default function EditProductPage() {
         } finally {
             setIsLoading(false);
         }
-    }, []);
+    }, [productId]);
 
     useEffect(() => {
-        if (productId) {
-            fetchProductDetails();
-        } else {
-            setError(
-                'Failed to get the product ID. Please make sure the url is correct and try again'
-            );
-        }
-    }, [productId]);
+        fetchProductDetails();
+    }, [fetchProductDetails]);
 
     if (isLoading) {
         return (

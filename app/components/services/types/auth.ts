@@ -39,10 +39,10 @@ export interface AuthState {
     isAuthenticated: boolean;
     isLoading: boolean;
     redirectPath: string | null;
-    login: (whatsapp: string, password: string) => Promise<{ error: boolean | string } | void>;
-    register: (data: RegisterUser) => Promise<{ error: boolean | string } | void>;
-    update: (data: UpdateUser) => Promise<{ error: boolean | string } | void>;
-    updatePassword: (data: UpdatePassword) => Promise<{ error: boolean | string } | void>;
+    login: (whatsapp: string, password: string) => Promise<{ error: boolean | string }>;
+    register: (data: RegisterUser) => Promise<{ error: boolean | string }>;
+    update: (data: UpdateUser) => Promise<{ error: boolean | string }>;
+    updatePassword: (data: UpdatePassword) => Promise<{ error: boolean | string }>;
     logout: () => void;
     setRedirectPath: (path: string | null) => void;
     // checkAuth: () => void;

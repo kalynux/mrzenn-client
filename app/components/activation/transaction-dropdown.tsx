@@ -127,7 +127,7 @@ export default function TransactionDropdown({ userPlanId }: TransactionDropdownP
                             <line x1="12" y1="17" x2="12" y2="21"></line>
                         </svg>
                         <h3>No transactions found</h3>
-                        <p>You haven't made any payments for this plan yet.</p>
+                        <p>You haven&apos;t made any payments for this plan yet.</p>
                     </div>
                 )}
 

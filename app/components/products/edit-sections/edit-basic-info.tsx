@@ -2,64 +2,164 @@
 
 import type React from 'react';
 
-import { useRef, useState } from 'react';
+import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import WhatsAppRichEditor from '../whatsapp-rich-editor';
 import styles from './edit-sections.module.css';
-import { UpdateProductType } from '../edit-product-form';
+// import { UpdateProductType } from '../edit-product-form';
 import Image from 'next/image';
+import { UpdateProductFormDataType, UpdateProductType } from '../../services/types/products';
+import { UserPlanLimitType } from '../../services/types/plans';
 
 interface EditBasicInfoProps {
-    formData: {
-        name: string;
-        price: string;
-        description: string;
-        isAvailable: boolean;
-        hasDeliveryFee: boolean;
-        image: File | null;
-        currentImage: string;
-        galleryImages: File[];
-        currentGalleryImages: string[];
-    };
-    onChange: (field: keyof UpdateProductType, value: any) => void;
+    formData: UpdateProductFormDataType;
+    onChange: (field: keyof UpdateProductFormDataType, value: any) => void;
     errors: Record<string, string>;
+    planLimit: UserPlanLimitType;
 }
 
-export default function EditBasicInfo({ formData, onChange, errors }: EditBasicInfoProps) {
-    const [removedGalleryImages, setRemovedGalleryImages] = useState<string[]>([]);
+export default function EditBasicInfo({
+    formData,
+    onChange,
+    errors,
+    planLimit,
+}: EditBasicInfoProps) {
     const mainImageInputRef = useRef<HTMLInputElement>(null);
     const galleryInputRef = useRef<HTMLInputElement>(null);
+    const [internError, setInternError] = useState<string | null>(null);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    // const [galleryPreviews, setGalleryPreviews] = useState<string[]>([
+    //     ...formData.currentGallery,
+    //     ...(formChangedData.galleryPreviews || []),
+    // ]);
+
+    const maxLenthUploadable =
+        planLimit.maxGalleryImages - [...(formData.galleryPreviews || [])].length;
 
     // Handle main image upload
     const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
         const files = e.target.files;
         if (files && files.length > 0) {
-            onChange('image', files[0]);
+            const file = files[0];
+            onChange('image', file);
+
+            // Create preview URL
+            const reader = new FileReader();
+            reader.onload = () => {
+                onChange('imagePreview', reader.result as string);
+            };
+            reader.readAsDataURL(file);
         }
     };
+
+    // useEffect(() => {
+    //     return () => {
+    //         galleryPreviews.forEach((preview) => {
+    //             URL.revokeObjectURL(preview);
+    //         });
+    //     };
+    // }, [galleryPreviews]);
 
     // Handle gallery images upload
-    const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    // const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    //     const files = e.target.files;
+    //     if (files && files.length > 0) {
+    //         const newFiles = Array.from(files);
+    //         onChange('gallery', [...(formChangedData.gallery || []), ...newFiles]);
+    //     }
+    // };
+
+    // // Handle removing a gallery image
+    // const handleRemoveGalleryImage = (index: number) => {
+    //     const updatedGallery = [...(formChangedData.gallery || [])];
+    //     updatedGallery.splice(index, 1);
+    //     onChange('gallery', updatedGallery);
+    // };
+
+    // // Handle removing a current gallery image
+    // const handleRemoveCurrentGalleryImage = (index: number) => {
+    //     const fullGallery = [...formData.currentGallery, ...(formChangedData.gallery || [])];
+    //     const updatedGallery = [...formData.currentGallery];
+    //     const removedImage = updatedGallery[index];
+    //     updatedGallery.splice(index, 1);
+    //     const imageAtIndex = updatedGallery[index];
+    //     if (imageAtIndex && typeof imageAtIndex !== 'string') {
+    //         onChange('imageToReplace', { index, removedImage });
+    //     }
+    //     setRemovedGalleryImages([...removedGalleryImages, removedImage]);
+    // };
+
+    // Handle gallery images upload
+    const handleGalleryUpload = (e: ChangeEvent<HTMLInputElement>) => {
+        setInternError(null);
+        setIsLoading(true);
         const files = e.target.files;
         if (files && files.length > 0) {
-            const newFiles = Array.from(files);
-            onChange('galleryImages', [...formData.galleryImages, ...newFiles]);
+            const isMax = files.length <= maxLenthUploadable;
+            if (isMax) {
+                const newFiles = Array.from(files);
+                const updatedGallery = [...(formData.gallery || []), ...newFiles];
+                onChange('gallery', updatedGallery);
+
+                // Create preview URLs
+                const newPreviews: string[] = [];
+                newFiles.forEach((file) => {
+                    const objectUrl = URL.createObjectURL(file);
+                    newPreviews.push(objectUrl);
+                    if (newPreviews.length === newFiles.length) {
+                        onChange('galleryPreviews', [
+                            ...(formData.galleryPreviews || []),
+                            ...newPreviews,
+                        ]);
+                    }
+                });
+            } else {
+                setInternError(
+                    `You have ${maxLenthUploadable} image(s) left to upload out of ${planLimit.maxGalleryImages}`
+                );
+            }
         }
+        setTimeout(() => {
+            setIsLoading(false);
+        }, 0);
     };
 
-    // Handle removing a gallery image
     const handleRemoveGalleryImage = (index: number) => {
-        const updatedGallery = [...formData.galleryImages];
-        updatedGallery.splice(index, 1);
-        onChange('galleryImages', updatedGallery);
-    };
+        setInternError(null);
+        setIsLoading(true);
+        const updatedPreviews = [...(formData.galleryPreviews || [])];
+        updatedPreviews.splice(index, 1);
 
-    // Handle removing a current gallery image
-    const handleRemoveCurrentGalleryImage = (index: number) => {
-        const updatedGallery = [...formData.currentGalleryImages];
-        const removedImage = updatedGallery[index];
-        updatedGallery.splice(index, 1);
-        onChange('currentGalleryImages', updatedGallery);
-        setRemovedGalleryImages([...removedGalleryImages, removedImage]);
+        // record the image to be delete if old or just delete if new
+        console.log('theIndex', index);
+        console.log('galleryPreview', formData.galleryPreviews);
+        if (formData.galleryPreviews && formData.galleryPreviews[index].includes('firebase')) {
+            // old image is been deleted
+            onChange('imagesToRemove', [
+                ...(formData.imagesToRemove || []),
+                formData.galleryPreviews[index],
+            ]);
+        } else {
+            const remainigImages = formData.gallery?.filter(
+                (_, i) =>
+                    i !==
+                    index -
+                        [...(formData.galleryPreviews || [])].filter((file) =>
+                            file.includes('firebase')
+                        ).length
+            );
+
+            console.log(
+                'lengthOfURLIMAGEs',
+                [...(formData.galleryPreviews || [])].filter((file) => file.includes('firebase'))
+                    .length
+            );
+            onChange('gallery', remainigImages);
+        }
+        onChange('galleryPreviews', updatedPreviews);
+
+        setTimeout(() => {
+            setIsLoading(false);
+        }, 0);
     };
 
     return (
@@ -102,11 +202,7 @@ export default function EditBasicInfo({ formData, onChange, errors }: EditBasicI
                 <label className={styles.label}>Main Product Image</label>
                 <div className={styles.currentImageContainer}>
                     <Image
-                        src={
-                            formData.image
-                                ? URL.createObjectURL(formData.image)
-                                : formData.currentImage
-                        }
+                        src={formData.imagePreview || ''}
                         alt="Current product image"
                         className={styles.currentImage}
                         width={100}
@@ -120,7 +216,7 @@ export default function EditBasicInfo({ formData, onChange, errors }: EditBasicI
                         >
                             Change Image
                         </button>
-                        {formData.image && (
+                        {/* {formChangedData.image && (
                             <button
                                 type="button"
                                 className={styles.cancelButton}
@@ -128,7 +224,7 @@ export default function EditBasicInfo({ formData, onChange, errors }: EditBasicI
                             >
                                 Cancel
                             </button>
-                        )}
+                        )} */}
                     </div>
                 </div>
                 <input
@@ -141,42 +237,109 @@ export default function EditBasicInfo({ formData, onChange, errors }: EditBasicI
             </div>
 
             <div className={styles.formGroup}>
-                <label className={styles.label}>Gallery Images</label>
+                <label className={styles.label}>
+                    Gallery Images {isLoading && '| Loading images...'}
+                </label>
+                {/* {!!maxLenthUploadable && (
+                    <div
+                        className={styles.galleryUpload}
+                        onClick={() => galleryInputRef.current?.click()}
+                    >
+                        <div className={styles.uploadPlaceholder}>
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                            <span>Click to add more product images</span>
+                        </div>
+                        <input
+                            type="file"
+                            ref={galleryInputRef}
+                            className={styles.fileInput}
+                            onChange={handleGalleryUpload}
+                            accept="image/*"
+                            multiple
+                        />
+                    </div>
+                )} */}
+
+                {/* {formData.galleryPreviews.length > 0 && (
+                    <div className={styles.galleryPreviewGrid}>
+                        {formData.galleryPreviews.map((preview, index) => (
+                            <div key={index} className={styles.galleryPreviewItem}>
+                                <Image
+                                    src={preview || '/placeholder.svg'}
+                                    alt={`Gallery ${index + 1}`}
+                                    className={styles.galleryPreviewImage}
+                                    width={100}
+                                    height={100}
+                                />
+                                <button
+                                    type="button"
+                                    className={styles.removeGalleryButton}
+                                    onClick={() => handleRemoveGalleryImage(index)}
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M18 6L6 18M6 6l12 12"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+                                    </svg>
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+                )} */}
+                {internError && <span className={styles.errorText}>{internError}</span>}
+
                 <div className={styles.galleryContainer}>
                     {/* Current gallery images */}
-                    {formData.currentGalleryImages.map((image, index) => (
-                        <div key={`current-${index}`} className={styles.galleryItem}>
-                            <Image
-                                width={100}
-                                height={100}
-                                src={image || '/placeholder.svg'}
-                                alt={`Gallery ${index + 1}`}
-                                className={styles.galleryImage}
-                            />
-                            <button
-                                type="button"
-                                className={styles.removeGalleryButton}
-                                onClick={() => handleRemoveCurrentGalleryImage(index)}
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
+                    {formData.galleryPreviews &&
+                        formData.galleryPreviews.map((image, index) => (
+                            <div key={`current-${index}`} className={styles.galleryItem}>
+                                <Image
+                                    width={100}
+                                    height={100}
+                                    src={image || '/placeholder.svg'}
+                                    alt={`Gallery ${index + 1}`}
+                                    className={styles.galleryImage}
+                                />
+                                <button
+                                    type="button"
+                                    className={styles.removeGalleryButton}
+                                    onClick={() => handleRemoveGalleryImage(index)}
                                 >
-                                    <path
-                                        d="M18 6L6 18M6 6l12 12"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </button>
-                        </div>
-                    ))}
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M18 6L6 18M6 6l12 12"
+                                            stroke="currentColor"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                        />
+                                    </svg>
+                                </button>
+                            </div>
+                        ))}
 
                     {/* New gallery images */}
-                    {formData.galleryImages.map((image, index) => (
+                    {/* {formData.galleryImages.map((image, index) => (
                         <div key={`new-${index}`} className={styles.galleryItem}>
                             <Image
                                 src={URL.createObjectURL(image) || '/placeholder.svg'}
@@ -206,23 +369,25 @@ export default function EditBasicInfo({ formData, onChange, errors }: EditBasicI
                                 </svg>
                             </button>
                         </div>
-                    ))}
+                    ))} */}
 
-                    <div
-                        className={styles.addGalleryImage}
-                        onClick={() => galleryInputRef.current?.click()}
-                    >
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M12 5v14M5 12h14"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </svg>
-                        <span>Add Image</span>
-                    </div>
+                    {!!maxLenthUploadable && !isLoading && (
+                        <div
+                            className={styles.addGalleryImage}
+                            onClick={() => galleryInputRef.current?.click()}
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 5v14M5 12h14"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                            <span>Add Image</span>
+                        </div>
+                    )}
                 </div>
                 <input
                     type="file"
@@ -239,7 +404,7 @@ export default function EditBasicInfo({ formData, onChange, errors }: EditBasicI
                     Product Description <span className={styles.required}>*</span>
                 </label>
                 <WhatsAppRichEditor
-                    value={formData.description}
+                    value={formData.description || ''}
                     onChange={(value) => onChange('description', value)}
                     placeholder="Enter detailed product description with WhatsApp formatting"
                     error={!!errors.description}
