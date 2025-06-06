@@ -54,7 +54,7 @@ export default function AgentHomeDashboard() {
     <div className={styles.dashboard}>
       <div className={styles.header}>
         <h1 className={styles.title}>Dashboard Overview</h1>
-        <p className={styles.subtitle}>Welcome back! Here's your delivery performance summary.</p>
+        <p className={styles.subtitle}>Welcome back! Here&apos;s your delivery performance summary.</p>
       </div>
 
       <div className={styles.statsGrid}>

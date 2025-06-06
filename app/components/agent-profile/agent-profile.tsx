@@ -9,7 +9,7 @@ import DeliveryFeesForm from './delivery-fees-form';
 import SettingsForm from './settings-form';
 import PasswordForm from './password-form';
 import styles from './agent-profile.module.css';
-import { AuthService } from "../services/auth.service";
+import { AuthService } from '../services/auth.service';
 
 interface AgentData {
     name: string;
@@ -37,7 +37,7 @@ const mockData: AgentData = {
     language: 'en',
     agent_code: 'AG1001',
     region: ['North America', 'Europe'],
-    logo: ['https://example.com/logos/agent1001.png'],
+    logo: [],
     bio: 'Experienced agent with 10 years in the industry, specializing in international shipments.',
     primaryPhone: '+1 555-123-4567',
     whatsapp: '+1 555-123-4567',
@@ -67,7 +67,7 @@ export default function AgentProfile({ token, tel }: AgentProfileProps) {
 
     const fetchAgentData = async () => {
         try {
-            const authService = new AuthService()
+            const authService = new AuthService();
             // const response = await fetch('/api/agent/profile');
             // if (response.ok) {
             //     const data = await response.json();
