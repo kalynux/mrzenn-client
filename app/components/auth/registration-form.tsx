@@ -12,7 +12,7 @@ import utils from '../services/utils.service';
 
 export default function RegistrationForm() {
     const router = useRouter();
-    const { register, isLoading, redirectPath } = useAuthStore();
+    const { register, isLoading, redirectPath, role } = useAuthStore();
     const [formData, setFormData] = useState({
         name: '',
         primaryPhone: '',
@@ -77,6 +77,14 @@ export default function RegistrationForm() {
             address: formData.address,
             password: formData.password,
             agreeToTerms: formData.agreeToTerms,
+            ...(role === 'DELIVERY_AGENT'
+                ? {
+                      region: [],
+                      delivery_fee: {
+                          standard: 1000,
+                      },
+                  }
+                : {}),
         });
 
         if (!result || !result.error) {

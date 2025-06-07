@@ -7,15 +7,15 @@ import ProfileHeader from './profile-header';
 import styles from './vendor-profile.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import { UpdatePassword, UpdateUser } from '../services/types/auth';
+import Link from 'next/link';
 
 export default function VendorProfile() {
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const { user, update, updatePassword, isLoading } = useAuthStore();
+    const { user, update, updatePassword, isLoading, logout } = useAuthStore();
 
     // Handle profile update
     const handleProfileUpdate = async (updatedData: UpdateUser) => {
-        // setIsLoading(true);
         setSuccessMessage(null);
         setErrorMessage(null);
 
@@ -34,11 +34,6 @@ export default function VendorProfile() {
 
     // Handle password update
     const handlePasswordUpdate = async (data: UpdatePassword) => {
-        // setIsLoading(true);
-        setSuccessMessage(null);
-        setErrorMessage(null);
-
-        // setIsLoading(true);
         setSuccessMessage(null);
         setErrorMessage(null);
 
@@ -67,7 +62,24 @@ export default function VendorProfile() {
     }, [successMessage, errorMessage]);
 
     console.log({ user });
-    if (!user) return null; // should have been redirected
+    if (!user || user.role !== 'VENDOR') {
+        return (
+            <div onClick={logout} className="redirectContainer">
+                <Link
+                    href={{
+                        pathname: '/connect',
+                        query: {
+                            redirect: '/dashboard',
+                            role: 'VENDOR',
+                        },
+                    }}
+                    className="redirectBtn"
+                >
+                    Connect to Dashboard
+                </Link>
+            </div>
+        );
+    } // should have been redirected
 
     return (
         <div className={styles.profileContainer}>

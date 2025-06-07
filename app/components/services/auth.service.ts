@@ -1,7 +1,7 @@
 import { backAction } from '../constants/api.constant';
 import HttpService from './http.service';
 import { StorageService } from './storage.service';
-import { AgentType, RegisterUser, UpdateUser, User } from './types/auth';
+import { AgentType, RegisterUser, RoleType, UpdateUser, User } from './types/auth';
 // import { InfoToUpdate, User, UserRegistration } from './types/auth';
 import { SendParams } from './types/http';
 
@@ -39,12 +39,12 @@ export class AuthService extends HttpService {
         }
     };
 
-    login = async (whatsapp: string, password: string): Promise<User> => {
+    login = async (whatsapp: string, password: string, role?: RoleType | null): Promise<User> => {
         try {
             const reqData: SendParams = {
                 route: 'AUTH',
                 method: 'POST',
-                data: { whatsapp, password },
+                data: { whatsapp, password, ...(role ? { role } : {}) },
                 backAction: backAction.login,
             };
 
@@ -57,12 +57,12 @@ export class AuthService extends HttpService {
         }
     };
 
-    register = async (userData: RegisterUser): Promise<User> => {
+    register = async (userData: RegisterUser, role?: RoleType | null): Promise<User> => {
         try {
             const reqData: SendParams = {
                 route: 'AUTH',
                 method: 'POST',
-                data: userData,
+                data: { ...userData, ...(role ? { role } : {}) },
                 backAction: backAction.register,
             };
 
@@ -75,12 +75,12 @@ export class AuthService extends HttpService {
         }
     };
 
-    updateMyProfile = async (userData: UpdateUser): Promise<User> => {
+    updateMyProfile = async (userData: UpdateUser, role?: RoleType | null): Promise<User> => {
         try {
             const reqData: SendParams = {
                 route: 'USER',
                 method: 'POST',
-                data: { ...userData },
+                data: { ...userData, ...(role ? { role } : {}) },
                 backAction: backAction.updateMyProfile,
             };
 
@@ -144,6 +144,23 @@ export class AuthService extends HttpService {
         } catch (error) {
             console.error('Error getting user:', error);
             throw new Error('Failed to get user');
+        }
+    };
+
+    logout = async (): Promise<string> => {
+        try {
+            const reqData: SendParams = {
+                route: 'AUTH',
+                method: 'POST',
+                backAction: backAction.logout,
+            };
+
+            const { success, data, message } = await super.send(reqData);
+            if (!success) throw new Error(message);
+            console.log(data);
+            return data;
+        } catch (error) {
+            throw error;
         }
     };
 }

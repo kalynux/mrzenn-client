@@ -1,7 +1,14 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { AuthService } from '../components/services/auth.service';
-import { AuthState, RegisterVendor, UpdateUser } from '../components/services/types/auth';
+import {
+    AuthState,
+    RegisterUser,
+    RegisterVendor,
+    RoleType,
+    UpdateUser,
+} from '../components/services/types/auth';
+import { StorageService } from '../components/services/storage.service';
 
 export const useAuthStore = create<AuthState>()(
     persist(
@@ -10,6 +17,7 @@ export const useAuthStore = create<AuthState>()(
             isAuthenticated: false,
             isLoading: false,
             redirectPath: null,
+            role: null,
 
             authUser: async () => {
                 set({ isLoading: true });
@@ -35,7 +43,7 @@ export const useAuthStore = create<AuthState>()(
 
                 try {
                     const auth = new AuthService();
-                    const user = await auth.login(whatsapp, password);
+                    const user = await auth.login(whatsapp, password, get().role);
 
                     set({
                         user,
@@ -50,12 +58,12 @@ export const useAuthStore = create<AuthState>()(
                 }
             },
 
-            register: async (data: RegisterVendor) => {
+            register: async (data: RegisterUser) => {
                 set({ isLoading: true });
 
                 try {
                     const auth = new AuthService();
-                    const user = await auth.register(data);
+                    const user = await auth.register(data, get().role);
 
                     set({
                         user,
@@ -74,7 +82,7 @@ export const useAuthStore = create<AuthState>()(
 
                 try {
                     const auth = new AuthService();
-                    const user = await auth.updateMyProfile(data);
+                    const user = await auth.updateMyProfile(data, get().role);
 
                     set({ user });
                     return { error: false };
@@ -90,7 +98,7 @@ export const useAuthStore = create<AuthState>()(
 
                 try {
                     const auth = new AuthService();
-                    const user = await auth.updateMyProfile(data);
+                    const user = await auth.updateMyProfile(data, get().role);
 
                     set({ user });
                     return { error: false };
@@ -101,17 +109,34 @@ export const useAuthStore = create<AuthState>()(
                 }
             },
 
-            logout: () => {
-                localStorage.removeItem('authToken');
-                set({
-                    user: null,
-                    isAuthenticated: false,
-                    redirectPath: null,
-                });
+            logout: async () => {
+                set({ isLoading: true });
+
+                try {
+                    const auth = new AuthService();
+                    await auth.logout();
+
+                    StorageService.removeToken();
+                    set({
+                        user: null,
+                        isAuthenticated: false,
+                        redirectPath: null,
+                        role: null,
+                    });
+                    return { error: false };
+                } catch (error) {
+                    return { error: (error as Error).message };
+                } finally {
+                    set({ isLoading: false });
+                }
             },
 
             setRedirectPath: (path: string | null) => {
                 set({ redirectPath: path });
+            },
+
+            setRole: (role: RoleType | null) => {
+                set({ role: role });
             },
 
             checkAuth: () => {

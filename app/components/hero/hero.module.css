@@ -116,6 +116,14 @@
   height: 100px;
 }
 
+.cta_container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 10px;
+}
+
 @media (max-width: 992px) {
   .heroTitle {
     font-size: 2.5rem;
@@ -148,6 +156,10 @@
   .phone {
     width: 180px;
     height: 320px;
+  }
+
+  .cta_container {
+    justify-content: center;
   }
 }
 

@@ -14,7 +14,7 @@ export default function AgentDashboardLayout({ children }: { children: React.Rea
     return (
         <ThemeProvider>
             <div className={styles.dashboardContainer}>
-                <AgentSidebar />
+                {/* <AgentSidebar /> */}
                 <div className={styles.mainContent}>
                     <AgentHeader />
                     <main className={styles.content}>{children}</main>

@@ -1,11 +1,17 @@
 export type User = Vendor | DeliveryAgent;
-export type RegisterUser = RegisterVendor | RegisterDeliveryAgent;
+export type RegisterUser = RegisterVendor | DeliveryAgent;
 export type UpdateUser = Partial<RegisterUser> | UpdatePassword;
+export type RoleType = 'DELIVERY_AGENT' | 'VENDOR';
 
 export interface UpdatePassword {
     password: string;
     newPassword: string;
     confirmPassword?: string;
+}
+
+export interface DeliveryFeeType {
+    standard: number;
+    express: number;
 }
 
 export interface DeliveryAgent {
@@ -16,9 +22,15 @@ export interface DeliveryAgent {
     role: 'DELIVERY_AGENT';
     email?: string;
     language: 'en' | 'fr';
+    agent_code: string;
     address: string;
     isActive: boolean;
+    isVerify: boolean;
+    isPublic: boolean;
+    delivery_fee: DeliveryFeeType;
     logo?: string[];
+    region: string[];
+    bio?: string;
 }
 
 export interface Vendor {
@@ -39,25 +51,29 @@ export interface AuthState {
     isAuthenticated: boolean;
     isLoading: boolean;
     redirectPath: string | null;
+    role: RoleType | null;
     login: (whatsapp: string, password: string) => Promise<{ error: boolean | string }>;
     register: (data: RegisterUser) => Promise<{ error: boolean | string }>;
     update: (data: UpdateUser) => Promise<{ error: boolean | string }>;
     updatePassword: (data: UpdatePassword) => Promise<{ error: boolean | string }>;
-    logout: () => void;
+    logout: () => Promise<{ error: boolean | string }>;
     setRedirectPath: (path: string | null) => void;
+    setRole: (role: RoleType | null) => void;
     // checkAuth: () => void;
     authUser: () => void;
 }
 
 export interface RegisterDeliveryAgent {
     name: string;
-    primaryPhone: string;
     whatsapp: string;
+    primaryPhone: string;
     email?: string;
     language: 'en' | 'fr';
     address: string;
     password: string;
     agreeToTerms: boolean;
+    region: string[];
+    delivery_fee: DeliveryFeeType;
 }
 
 export interface RegisterVendor {
@@ -77,10 +93,7 @@ export interface AgentType {
     language: 'en' | 'fr';
     region: string[];
     isVerify: boolean;
-    delivery_fee: {
-        standard: number;
-        express: number;
-    };
+    delivery_fee: DeliveryFeeType;
     logo?: string[];
     isActive: boolean;
 }

@@ -6,39 +6,54 @@ import { useState } from 'react';
 import { User, Camera, CheckCircle, XCircle, Eye, EyeOff } from 'lucide-react';
 import styles from './profile-header.module.css';
 import Image from 'next/image';
+import { DeliveryAgent } from '../services/types/auth';
+import { useAuthStore } from '@/app/store/useAuthStore';
 
-interface AgentData {
-    name: string;
-    agent_code: string;
-    isVerify: boolean;
-    isActive: boolean;
-    isPublic: boolean;
-    logo: string[];
-}
+// interface AgentData {
+//     name: string;
+//     agent_code: string;
+//     isVerify: boolean;
+//     isActive: boolean;
+//     isPublic: boolean;
+//     logo: string[];
+// }
 
-interface ProfileHeaderProps {
-    agentData: AgentData;
-}
+// interface ProfileHeaderProps {
+//     agentData: DeliveryAgent;
+// }
 
-export default function ProfileHeader({ agentData }: ProfileHeaderProps) {
+export default function ProfileHeader() {
+    const { user, isLoading } = useAuthStore();
     const [imageError, setImageError] = useState(false);
 
-    const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
-        const file = event.target.files?.[0];
-        if (file) {
-            // Handle image upload logic here
-            console.log('Image upload:', file);
-        }
-    };
+    // const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    //     const file = event.target.files?.[0];
+    //     if (file) {
+    //         // Handle image upload logic here
+    //         console.log('Image upload:', file);
+    //     }
+    // };
+
+    if (isLoading) {
+        return (
+            <div className={styles.loading}>
+                <div className={styles.spinner}></div>
+                <p>Loading profile...</p>
+            </div>
+        );
+    }
+
+    console.log({ user });
+    if (!user) return null;
 
     return (
         <div className={styles.profileHeader}>
             <div className={styles.avatarSection}>
                 <div className={styles.avatarContainer}>
-                    {agentData.logo && agentData.logo.length > 0 && !imageError ? (
+                    {user.logo && user.logo.length > 0 && !imageError ? (
                         <Image
-                            src={agentData.logo[0] || '/placeholder.svg'}
-                            alt={agentData.name}
+                            src={user.logo[0] || '/placeholder.svg'}
+                            alt={user.name}
                             className={styles.avatar}
                             width={100}
                             height={100}
@@ -50,7 +65,7 @@ export default function ProfileHeader({ agentData }: ProfileHeaderProps) {
                         </div>
                     )}
 
-                    <label className={styles.avatarUpload}>
+                    {/* <label className={styles.avatarUpload}>
                         <Camera size={16} />
                         <input
                             type="file"
@@ -58,49 +73,53 @@ export default function ProfileHeader({ agentData }: ProfileHeaderProps) {
                             onChange={handleImageUpload}
                             className={styles.fileInput}
                         />
-                    </label>
+                    </label> */}
                 </div>
             </div>
 
             <div className={styles.profileInfo}>
                 <div className={styles.nameSection}>
-                    <h1 className={styles.agentName}>{agentData.name}</h1>
-                    <span className={styles.agentCode}>{agentData.agent_code}</span>
+                    <h1 className={styles.agentName}>{user.name}</h1>
+                    <span className={styles.agentCode}>{(user as DeliveryAgent).agent_code}</span>
                 </div>
 
                 <div className={styles.statusSection}>
+                    {(user as DeliveryAgent).isVerify && (
+                        <div
+                            className={`${styles.statusBadge} ${
+                                (user as DeliveryAgent).isVerify
+                                    ? styles.verified
+                                    : styles.unverified
+                            }`}
+                        >
+                            {(user as DeliveryAgent).isVerify ? (
+                                <>
+                                    <CheckCircle size={16} />
+                                    Verified
+                                </>
+                            ) : (
+                                <>
+                                    <XCircle size={16} />
+                                    Unverified
+                                </>
+                            )}
+                        </div>
+                    )}
+
                     <div
                         className={`${styles.statusBadge} ${
-                            agentData.isVerify ? styles.verified : styles.unverified
+                            user.isActive ? styles.active : styles.inactive
                         }`}
                     >
-                        {agentData.isVerify ? (
-                            <>
-                                <CheckCircle size={16} />
-                                Verified
-                            </>
-                        ) : (
-                            <>
-                                <XCircle size={16} />
-                                Unverified
-                            </>
-                        )}
+                        {user.isActive ? 'Active' : 'Inactive'}
                     </div>
 
                     <div
                         className={`${styles.statusBadge} ${
-                            agentData.isActive ? styles.active : styles.inactive
+                            (user as DeliveryAgent).isPublic ? styles.public : styles.private
                         }`}
                     >
-                        {agentData.isActive ? 'Active' : 'Inactive'}
-                    </div>
-
-                    <div
-                        className={`${styles.statusBadge} ${
-                            agentData.isPublic ? styles.public : styles.private
-                        }`}
-                    >
-                        {agentData.isPublic ? (
+                        {(user as DeliveryAgent).isPublic ? (
                             <>
                                 <Eye size={16} />
                                 Public

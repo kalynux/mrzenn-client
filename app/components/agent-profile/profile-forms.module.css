@@ -64,6 +64,8 @@
   color: var(--foreground);
   font-size: 0.875rem;
   transition: all 0.2s ease;
+  resize: vertical;
+  width: 100%;
 }
 
 .input:focus,
@@ -78,7 +80,7 @@
 .select:disabled,
 .textarea:disabled {
   background: var(--muted);
-  color: var(--muted-foreground);
+  color: var(--text-color);
   cursor: not-allowed;
 }
 
@@ -259,15 +261,15 @@
   border-radius: 50%;
 }
 
-.toggle input:checked + .toggleSlider {
+.toggle input:checked+.toggleSlider {
   background-color: var(--primary);
 }
 
-.toggle input:checked + .toggleSlider:before {
+.toggle input:checked+.toggleSlider:before {
   transform: translateX(1.5rem);
 }
 
-.toggle input:disabled + .toggleSlider {
+.toggle input:disabled+.toggleSlider {
   cursor: not-allowed;
   opacity: 0.5;
 }
@@ -283,7 +285,7 @@
   right: 0.75rem;
   background: none;
   border: none;
-  color: var(--muted-foreground);
+  color: var(--secondary-foreground);
   cursor: pointer;
   padding: 0.25rem;
   border-radius: 0.25rem;
@@ -302,11 +304,18 @@
 
 .errorMessage {
   padding: 0.75rem;
-  background: var(--destructive-bg, #fecaca);
-  color: var(--destructive-text, #991b1b);
+  background: var(--error-background, #fecaca);
+  color: var(--error-color, #991b1b);
   border-radius: 0.5rem;
   font-size: 0.875rem;
-  border: 1px solid var(--destructive);
+  border: 1px solid var(--error-border);
+}
+
+.errorText {
+  display: block;
+  color: var(--error-color);
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
 }
 
 .formActions {
@@ -336,8 +345,8 @@
 }
 
 .editButton {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--primary-color);
+  color: var(--background-color);
 }
 
 .editButton:hover {

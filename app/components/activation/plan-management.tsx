@@ -95,7 +95,7 @@ export default function PlanManagement() {
         return (
             <div className={styles.errorContainer}>
                 <div className={styles.errorIcon}>⚠️</div>
-                <h3>Error Loading Product</h3>
+                <h3>Error Loading Plan</h3>
                 <p>{error}</p>
                 <button onClick={fetchUserPlan} className={styles.retryButton}>
                     Try Again

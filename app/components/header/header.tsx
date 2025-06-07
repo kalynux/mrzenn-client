@@ -20,23 +20,26 @@ export default function Header() {
             <div className={`container ${styles.headerContainer}`}>
                 <div className={styles.logo}>
                     <span className={styles.logoText}>
-                        <Link href={'/'}>MrZenn Bot</Link>
+                        <Link href={'/#home'}>MrZenn Bot</Link>
                     </span>
                 </div>
 
                 <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}>
                     <ul className={styles.navList}>
                         <li className={styles.navItem}>
-                            <a href="#home">{t('nav.home')}</a>
+                            <Link href="/dashboard">Vendor</Link>
                         </li>
                         <li className={styles.navItem}>
-                            <a href="#features">{t('nav.features')}</a>
+                            <Link href="/agent-dashboard">Agent</Link>
                         </li>
                         <li className={styles.navItem}>
-                            <a href="#pricing">{t('nav.pricing')}</a>
+                            <Link href="/#features">{t('nav.features')}</Link>
                         </li>
                         <li className={styles.navItem}>
-                            <a href="#contact">{t('nav.contact')}</a>
+                            <Link href="/#pricing">{t('nav.pricing')}</Link>
+                        </li>
+                        <li className={styles.navItem}>
+                            <Link href="/help">{t('nav.help')}</Link>
                         </li>
                     </ul>
 

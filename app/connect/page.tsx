@@ -9,12 +9,13 @@ import styles from './connect.module.css';
 import { useAuthStore } from '../store/useAuthStore';
 import { ThemeProvider } from '../components/theme-provider';
 import AuthContainer from '../components/auth/auth-container';
-import Link from "next/link";
+import Link from 'next/link';
+import { RoleType } from '../components/services/types/auth';
 
 export default function ConnectPage() {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const { isAuthenticated, setRedirectPath, authUser, user } = useAuthStore();
+    const { isAuthenticated, setRedirectPath, setRole, authUser, user } = useAuthStore();
     const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
@@ -22,17 +23,22 @@ export default function ConnectPage() {
 
         // Check if user was redirected from a protected route
         const redirect = searchParams.get('redirect');
+        const role = searchParams.get('role');
         if (redirect) {
             setRedirectPath(redirect);
         }
 
+        if (role) {
+            setRole(role as RoleType);
+        }
+
         setIsLoading(false);
-    }, [authUser, searchParams, setRedirectPath]);
+    }, [authUser, searchParams, setRedirectPath, setRole]);
 
     useEffect(() => {
         if (isAuthenticated && user) {
             const redirectPath = useAuthStore.getState().redirectPath;
-            // router.push(redirectPath || '/dashboard');
+            router.push(redirectPath || '/dashboard');
         }
     }, [isAuthenticated, router, user]);
 
@@ -53,7 +59,9 @@ export default function ConnectPage() {
             <div className={styles.connectPage}>
                 <div className={styles.container}>
                     <div className={styles.header}>
-                        <Link href='/'><h1 className={styles.title}>MrZenn Bot</h1></Link>
+                        <Link href="/">
+                            <h1 className={styles.title}>MrZenn Bot</h1>
+                        </Link>
                         <p className={styles.subtitle}>Connect to your vendor dashboard</p>
                     </div>
                     <AuthContainer />

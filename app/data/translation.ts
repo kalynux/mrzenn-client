@@ -17,6 +17,10 @@ export const translations: Translations = {
         en: 'Contact',
         fr: 'Contact',
     },
+    'nav.help': {
+        en: 'Help',
+        fr: 'Aide',
+    },
     'hero.title': {
         en: 'Revolutionize Your Business with WhatsApp Bot',
         fr: 'Révolutionnez Votre Entreprise avec le Bot WhatsApp',

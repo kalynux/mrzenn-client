@@ -1,141 +1,167 @@
-"use client"
+'use client';
 
-import type React from "react"
+import type React from 'react';
 
-import { useState } from "react"
-import { ChevronDown, ChevronUp, Save, X, Plus, Minus } from "lucide-react"
-import styles from "./profile-forms.module.css"
+import { useState } from 'react';
+import { ChevronDown, ChevronUp, Save, X, Plus, Minus } from 'lucide-react';
+import styles from './profile-forms.module.css';
+import { DeliveryAgent, RegisterDeliveryAgent, UpdateUser } from '../services/types/auth';
+import { useAuthStore } from '@/app/store/useAuthStore';
 
-interface ProfessionalInfoData {
-  region: string[]
-  bio: string
-}
+// interface ProfessionalInfoData {
+//   region: string[]
+//   bio: string
+// }
 
 interface ProfessionalInfoFormProps {
-  data: ProfessionalInfoData
-  onUpdate: (updates: Partial<ProfessionalInfoData>) => void
-  isActive: boolean
-  onToggle: () => void
+    data: DeliveryAgent
+    // onUpdate: (updates: Partial<DeliveryAgent>) => void
+    isActive: boolean;
+    onToggle: () => void;
 }
 
-export default function ProfessionalInfoForm({ data, onUpdate, isActive, onToggle }: ProfessionalInfoFormProps) {
-  const [formData, setFormData] = useState(data)
-  const [isEditing, setIsEditing] = useState(false)
-  const [loading, setLoading] = useState(false)
+export default function ProfessionalInfoForm({ data, isActive, onToggle }: ProfessionalInfoFormProps) {
+    const [isEditing, setIsEditing] = useState(false);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
+    const { update, isLoading } = useAuthStore();
+    const [formData, setFormData] = useState<DeliveryAgent>(data);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setErrorMessage(null);
 
-    try {
-      const response = await fetch("/api/agent/profile", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ professionalInfo: formData }),
-      })
+        const { error } = await update(formData);
 
-      if (response.ok) {
-        onUpdate(formData)
-        setIsEditing(false)
-      }
-    } catch (error) {
-      console.error("Error updating professional info:", error)
-    } finally {
-      setLoading(false)
-    }
-  }
+        if (error) {
+            setErrorMessage(
+                typeof error === 'string' && error
+                    ? error
+                    : 'Failed to update profile. Please try again.'
+            );
+        } else {
+            setIsEditing(false);
+        }
+    };
 
-  const handleCancel = () => {
-    setFormData(data)
-    setIsEditing(false)
-  }
+    const handleCancel = () => {
+        setFormData(data);
+        setIsEditing(false);
+    };
 
-  const addRegion = () => {
-    setFormData({ ...formData, region: [...formData.region, ""] })
-  }
+    const addRegion = () => {
+        if (formData.region.every((region) => region.trim().length > 0)) {
+            setFormData({ ...formData, region: [...(formData.region || []), ''] });
+        } else {
+            setErrorMessage('You can not add more empty region field');
+        }
+    };
 
-  const removeRegion = (index: number) => {
-    const newRegions = formData.region.filter((_, i) => i !== index)
-    setFormData({ ...formData, region: newRegions })
-  }
+    const removeRegion = (index: number) => {
+        const newRegions = (formData.region || []).filter((_, i) => i !== index);
+        setFormData({ ...formData, region: newRegions });
+    };
 
-  const updateRegion = (index: number, value: string) => {
-    const newRegions = [...formData.region]
-    newRegions[index] = value
-    setFormData({ ...formData, region: newRegions })
-  }
+    const updateRegion = (index: number, value: string) => {
+        const newRegions = [...formData.region];
+        newRegions[index] = value;
+        setFormData({ ...formData, region: newRegions });
+    };
 
-  return (
-    <div className={styles.formSection}>
-      <div className={styles.sectionHeader} onClick={onToggle}>
-        <h3 className={styles.sectionTitle}>Professional Information</h3>
-        {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-      </div>
-
-      {isActive && (
-        <div className={styles.sectionContent}>
-          <form onSubmit={handleSubmit} className={styles.form}>
-            <div className={styles.formGroup}>
-              <label className={styles.label}>Service Regions *</label>
-              {formData.region.map((region, index) => (
-                <div key={index} className={styles.regionInput}>
-                  <input
-                    type="text"
-                    value={region}
-                    onChange={(e) => updateRegion(index, e.target.value)}
-                    disabled={!isEditing}
-                    required
-                    className={styles.input}
-                    placeholder="Enter region name"
-                  />
-                  {isEditing && formData.region.length > 1 && (
-                    <button type="button" onClick={() => removeRegion(index)} className={styles.removeButton}>
-                      <Minus size={16} />
-                    </button>
-                  )}
+    return (
+        <div className={styles.formSection}>
+            <div className={styles.sectionHeader} onClick={onToggle}>
+                <h3 className={styles.sectionTitle}>Professional Information</h3>
+                {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+            </div>
+{errorMessage && (
+                <div className={styles.errorMessage}>
+                    <span>{errorMessage}</span>
                 </div>
-              ))}
-              {isEditing && (
-                <button type="button" onClick={addRegion} className={styles.addButton}>
-                  <Plus size={16} />
-                  Add Region
-                </button>
-              )}
-            </div>
+            )}
+            {isActive && (
+                <div className={styles.sectionContent}>
+                    <form onSubmit={handleSubmit} className={styles.form}>
+                        <div className={styles.formGroup}>
+                            <label className={styles.label}>Service Regions *</label>
+                            {formData.region.map((region, index) => (
+                                <div key={index} className={styles.regionInput}>
+                                    <input
+                                        type="text"
+                                        value={region}
+                                        onChange={(e) => updateRegion(index, e.target.value)}
+                                        disabled={!isEditing}
+                                        required
+                                        className={styles.input}
+                                        placeholder="Enter region name"
+                                    />
+                                    {isEditing && formData.region.length > 1 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => removeRegion(index)}
+                                            className={styles.removeButton}
+                                        >
+                                            <Minus size={16} />
+                                        </button>
+                                    )}
+                                </div>
+                            ))}
+                            {isEditing && (
+                                <button
+                                    type="button"
+                                    onClick={addRegion}
+                                    className={styles.addButton}
+                                >
+                                    <Plus size={16} />
+                                    Add Region
+                                </button>
+                            )}
+                        </div>
 
-            <div className={styles.formGroup}>
-              <label className={styles.label}>Bio</label>
-              <textarea
-                value={formData.bio}
-                onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                disabled={!isEditing}
-                rows={4}
-                className={styles.textarea}
-                placeholder="Tell us about yourself and your delivery experience..."
-              />
-            </div>
+                        <div className={styles.formGroup}>
+                            <label className={styles.label}>Bio</label>
+                            <textarea
+                                value={formData.bio}
+                                onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+                                disabled={!isEditing}
+                                rows={4}
+                                className={styles.textarea}
+                                placeholder="Tell us about yourself and your delivery experience..."
+                            />
+                        </div>
 
-            <div className={styles.formActions}>
-              {!isEditing ? (
-                <button type="button" onClick={() => setIsEditing(true)} className={styles.editButton}>
-                  Edit Professional Info
-                </button>
-              ) : (
-                <div className={styles.actionButtons}>
-                  <button type="submit" disabled={loading} className={styles.saveButton}>
-                    <Save size={16} />
-                    {loading ? "Saving..." : "Save Changes"}
-                  </button>
-                  <button type="button" onClick={handleCancel} className={styles.cancelButton}>
-                    <X size={16} />
-                    Cancel
-                  </button>
+                        <div className={styles.formActions}>
+                            {!isEditing ? (
+                                <button
+                                    type="button"
+                                    onClick={() => setIsEditing(true)}
+                                    className={styles.editButton}
+                                >
+                                    Edit Professional Info
+                                </button>
+                            ) : (
+                                <div className={styles.actionButtons}>
+                                    <button
+                                        type="submit"
+                                        disabled={isLoading}
+                                        className={styles.saveButton}
+                                    >
+                                        <Save size={16} />
+                                        {isLoading ? 'Saving...' : 'Save Changes'}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={handleCancel}
+                                        className={styles.cancelButton}
+                                    >
+                                        <X size={16} />
+                                        Cancel
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </form>
                 </div>
-              )}
-            </div>
-          </form>
+            )}
         </div>
-      )}
-    </div>
-  )
+    );
 }

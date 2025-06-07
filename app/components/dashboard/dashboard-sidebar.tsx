@@ -4,15 +4,22 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './dashboard-sidebar.module.css';
+import { useAuthStore } from '@/app/store/useAuthStore';
 
 export default function DashboardSidebar() {
     const pathname = usePathname();
     const [isCollapsed, setIsCollapsed] = useState(false);
     const sidebarRef = useRef<HTMLDivElement>(null);
     const [mediaQuery, setMediaQuery] = useState<MediaQueryList | null>(null);
+    const { logout } = useAuthStore();
 
     const toggleSidebar = () => {
         setIsCollapsed(!isCollapsed);
+    };
+
+    const onLogout = async () => {
+        await logout();
+        if (mediaQuery && mediaQuery.matches) toggleSidebar();
     };
 
     const isActive = (path: string) => {
@@ -80,16 +87,6 @@ export default function DashboardSidebar() {
                             strokeLinejoin="round"
                         />
                     </svg>
-
-                    {/* <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d={isCollapsed ? 'M13 12l-5-5v10l5-5z' : 'M11 12l5-5v10l-5-5z'}
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg> */}
                 </button>
             </div>
 
@@ -153,15 +150,6 @@ export default function DashboardSidebar() {
                                 isActive('/dashboard/activation') ? styles.active : ''
                             }`}
                         >
-                            {/* <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M22 12h-4l-3 9L9 3l-3 9H2"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </svg> */}
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path
                                     d="M12 3L3 12L12 21L21 12L12 3Z"
@@ -210,11 +198,8 @@ export default function DashboardSidebar() {
                 </ul>
             </nav>
 
-            <div
-                onClick={mediaQuery && mediaQuery.matches ? toggleSidebar : () => {}}
-                className={styles.sidebarFooter}
-            >
-                <Link href="/dashboard/help" className={styles.helpLink}>
+            <div onClick={onLogout} className={styles.sidebarFooter}>
+                <Link href={'/'} className={styles.helpLink}>
                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
                             d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"
@@ -224,14 +209,14 @@ export default function DashboardSidebar() {
                             strokeLinejoin="round"
                         />
                         <path
-                            d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"
+                            d="M16 17l3-3-3-3M9 12h10M12 9l-3-3H6v12h3l3-3"
                             stroke="currentColor"
                             strokeWidth="2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                         />
                     </svg>
-                    {!isCollapsed && <span>Help & Support</span>}
+                    {!isCollapsed && <span>Logout</span>}
                 </Link>
             </div>
         </aside>

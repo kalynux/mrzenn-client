@@ -147,9 +147,9 @@ export default function HelpSupport() {
                     </div>
                 </div>
 
-                <div className={styles.formSection}>
+                {/* <div className={styles.formSection}>
                     <RequestForm commands={commands} />
-                </div>
+                </div> */}
             </div>
         </div>
     );

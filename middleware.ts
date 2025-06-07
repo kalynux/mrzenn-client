@@ -5,7 +5,7 @@ export function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl;
 
     // Check if the route is protected
-    const protectedRoutes = ['/dashboard'];
+    const protectedRoutes = ['/dashboard', '/agent-dashboard'];
     const isProtectedRoute = protectedRoutes.some((route) => pathname.startsWith(route));
 
     if (isProtectedRoute) {
@@ -18,6 +18,10 @@ export function middleware(request: NextRequest) {
             // Redirect to connect page with the original URL as redirect parameter
             const connectUrl = new URL('/connect', request.url);
             connectUrl.searchParams.set('redirect', pathname);
+            connectUrl.searchParams.set(
+                'role',
+                pathname.startsWith('/agent') ? 'DELIVERY_AGENT' : 'VENDOR'
+            );
             return NextResponse.redirect(connectUrl);
         }
     }
@@ -26,5 +30,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ['/dashboard/:path*'],
+    matcher: ['/dashboard/:path*', '/agent-dashboard/:path*'],
 };

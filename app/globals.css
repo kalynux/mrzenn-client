@@ -126,6 +126,34 @@ button {
   padding: 4rem 0;
 }
 
+.redirectContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.redirectBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  width: fit-content;
+}
+
+.redirectBtn:hover {
+  background-color: var(--secondary-color);
+}
+
 @media (max-width: 768px) {
   .section {
     padding: 2rem 0;

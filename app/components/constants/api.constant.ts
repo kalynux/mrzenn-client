@@ -29,6 +29,7 @@ export const backAction = {
     login: 'login',
     register: 'register',
     authUser: 'authUser',
+    logout: 'logout',
 };
 
 export const endPoint = {
@@ -36,6 +37,7 @@ export const endPoint = {
         register: '/register',
         login: '/login',
         authUser: '/auth-user',
+        logout: '/logout',
         social: {
             google: '/social/google',
             facebook: '/social/facebook',

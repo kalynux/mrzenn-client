@@ -9,7 +9,9 @@ import DeliveryFeesForm from './delivery-fees-form';
 import SettingsForm from './settings-form';
 import PasswordForm from './password-form';
 import styles from './agent-profile.module.css';
-import { AuthService } from '../services/auth.service';
+import { DeliveryAgent, UpdatePassword, UpdateUser } from '../services/types/auth';
+import { useAuthStore } from '@/app/store/useAuthStore';
+import Link from 'next/link';
 
 interface AgentData {
     name: string;
@@ -57,95 +59,176 @@ interface AgentProfileProps {
 }
 
 export default function AgentProfile({ token, tel }: AgentProfileProps) {
-    const [agentData, setAgentData] = useState<AgentData | null>(null);
-    const [loading, setLoading] = useState(true);
     const [activeSection, setActiveSection] = useState<string | null>(null);
+    const { user, logout, isLoading } = useAuthStore();
+    // const [successMessage, setSuccessMessage] = useState<string | null>(null);
+    // const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-    useEffect(() => {
-        fetchAgentData();
-    }, []);
+    // Handle profile update
+    // const updateAgentData = async (updatedData: UpdateUser) => {
+    //     // setIsLoading(true);
+    //     setSuccessMessage(null);
+    //     setErrorMessage(null);
 
-    const fetchAgentData = async () => {
-        try {
-            const authService = new AuthService();
-            // const response = await fetch('/api/agent/profile');
-            // if (response.ok) {
-            //     const data = await response.json();
-            // }
-            setAgentData(mockData);
-        } catch (error) {
-            console.error('Error fetching agent data:', error);
-        } finally {
-            setLoading(false);
-        }
-    };
+    //     const { error } = await update(updatedData);
 
-    const updateAgentData = (updates: Partial<AgentData>) => {
-        if (agentData) {
-            setAgentData({ ...agentData, ...updates });
-        }
-    };
+    //     if (!error) {
+    //         setSuccessMessage('Profile updated successfully');
+    //     } else {
+    //         setErrorMessage(
+    //             typeof error === 'string' && error
+    //                 ? error
+    //                 : 'Failed to update profile. Please try again.'
+    //         );
+    //     }
+    // };
+
+    // // Handle password update
+    // const handlePasswordUpdate = async (data: UpdatePassword) => {
+    //     // setIsLoading(true);
+    //     setSuccessMessage(null);
+    //     setErrorMessage(null);
+
+    //     // setIsLoading(true);
+    //     setSuccessMessage(null);
+    //     setErrorMessage(null);
+
+    //     const { error } = await updatePassword(data);
+
+    //     if (!error) {
+    //         setSuccessMessage('Password updated successfully');
+    //     } else {
+    //         setErrorMessage(
+    //             typeof error === 'string' && error
+    //                 ? error
+    //                 : 'Failed to update password. Please try again.'
+    //         );
+    //     }
+    //     return { error };
+    // };
+
+    // useEffect(() => {
+    //     if (successMessage || errorMessage) {
+    //         const timer = setTimeout(() => {
+    //             setSuccessMessage(null);
+    //             setErrorMessage(null);
+    //         }, 5000);
+    //         return () => clearTimeout(timer);
+    //     }
+    // }, [successMessage, errorMessage]);
+
+    // console.log({ user });
+    // if (!user) return null;
+
+    // useEffect(() => {
+    //     fetchAgentData();
+    // }, []);
+
+    // const fetchAgentData = async () => {
+    //     try {
+    //         const authService = new AuthService();
+    //         // const response = await fetch('/api/agent/profile');
+    //         // if (response.ok) {
+    //         //     const data = await response.json();
+    //         // }
+    //         setAgentData(mockData);
+    //     } catch (error) {
+    //         console.error('Error fetching agent data:', error);
+    //     } finally {
+    //         setLoading(false);
+    //     }
+    // };
+
+    // const updateAgentData = (updates: Partial<AgentData>) => {
+    //     if (user) {
+    //         setAgentData({ ...user, ...updates });
+    //     }
+    // };
+
+    // useEffect(() => {
+    //     if (!user || user.role !== 'DELIVERY_AGENT') logout();
+    // }, [user]);
 
     const toggleSection = (section: string) => {
         setActiveSection(activeSection === section ? null : section);
     };
 
-    if (loading) {
+    // if (isLoading) {
+    //     return (
+    //         <div className={styles.loading}>
+    //             <div className={styles.spinner}></div>
+    //             <p>Loading profile...</p>
+    //         </div>
+    //     );
+    // }
+
+    console.log({ user });
+    if (!user || user.role !== 'DELIVERY_AGENT') {
         return (
-            <div className={styles.loading}>
-                <div className={styles.spinner}></div>
-                <p>Loading profile...</p>
+            <div onClick={logout} className="redirectContainer">
+                <Link
+                    href={{
+                        pathname: '/connect',
+                        query: {
+                            redirect: '/agent-dashboard',
+                            role: 'DELIVERY_AGENT',
+                        },
+                    }}
+                    className="redirectBtn"
+                >
+                    Connect to Dashboard
+                </Link>
             </div>
         );
     }
 
-    if (!agentData) {
-        return (
-            <div className={styles.error}>
-                <p>Failed to load profile data</p>
-                <button onClick={fetchAgentData} className={styles.retryButton}>
-                    Retry
-                </button>
-            </div>
-        );
-    }
+    // if (!agentData) {
+    //     return (
+    //         <div className={styles.error}>
+    //             <p>Failed to load profile data</p>
+    //             <button onClick={fetchAgentData} className={styles.retryButton}>
+    //                 Retry
+    //             </button>
+    //         </div>
+    //     );
+    // }
 
     return (
         <div className={styles.profileContainer}>
-            <ProfileHeader agentData={agentData} />
+            <ProfileHeader />
 
             <div className={styles.profileSections}>
                 <BasicInfoForm
-                    data={agentData}
-                    onUpdate={updateAgentData}
+                    data={user as DeliveryAgent}
+                    // onUpdate={updateAgentData}
                     isActive={activeSection === 'basic'}
                     onToggle={() => toggleSection('basic')}
                 />
 
                 <ContactInfoForm
-                    data={agentData}
-                    onUpdate={updateAgentData}
+                    data={user as DeliveryAgent}
+                    // onUpdate={updateAgentData}
                     isActive={activeSection === 'contact'}
                     onToggle={() => toggleSection('contact')}
                 />
 
                 <ProfessionalInfoForm
-                    data={agentData}
-                    onUpdate={updateAgentData}
+                    data={user as DeliveryAgent}
+                    // onUpdate={updateAgentData}
                     isActive={activeSection === 'professional'}
                     onToggle={() => toggleSection('professional')}
                 />
 
                 <DeliveryFeesForm
-                    data={agentData}
-                    onUpdate={updateAgentData}
+                    data={user as DeliveryAgent}
+                    // onUpdate={updateAgentData}
                     isActive={activeSection === 'fees'}
                     onToggle={() => toggleSection('fees')}
                 />
 
                 <SettingsForm
-                    data={agentData}
-                    onUpdate={updateAgentData}
+                    data={user as DeliveryAgent}
+                    // onUpdate={updateAgentData}
                     isActive={activeSection === 'settings'}
                     onToggle={() => toggleSection('settings')}
                 />

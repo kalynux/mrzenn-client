@@ -1,4 +1,4 @@
-"use client"
+// "use client"
 
 import { useState, useEffect } from "react"
 import { Package, MapPin, DollarSign, Clock, TrendingUp, Users } from "lucide-react"
