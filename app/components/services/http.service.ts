@@ -88,15 +88,20 @@ class HttpService {
         console.log({ route, method, data, backAction });
         return new Promise(async (resolve, reject) => {
             const url = (this.endPoint[route] as Record<string, string>)[backAction];
+            console.log({ APIRUL: this.apiUrl, endpoint: url });
             if (!!url) {
                 try {
                     const response = await this.axiosInstance.request({
                         url,
                         method,
-                        ...(this.contentType === 'json' ? {data: {
-                             params: data,
-                            ...(backAction ? { backAction } : {}),
-                        }} : {data}),
+                        ...(this.contentType === 'json'
+                            ? {
+                                  data: {
+                                      params: data,
+                                      ...(backAction ? { backAction } : {}),
+                                  },
+                              }
+                            : { data }),
                     });
                     const resData = response.data;
                     const hasError = await this.responseHasError(resData);
