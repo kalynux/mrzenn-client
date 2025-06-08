@@ -18,8 +18,10 @@ export default function DashboardSidebar() {
     };
 
     const onLogout = async () => {
-        await logout();
-        if (mediaQuery && mediaQuery.matches) toggleSidebar();
+        const { error } = await logout();
+        if (!error) {
+            if (mediaQuery && mediaQuery.matches) toggleSidebar();
+        }
     };
 
     const isActive = (path: string) => {
