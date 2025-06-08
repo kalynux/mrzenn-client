@@ -8,8 +8,10 @@ import styles from './vendor-profile.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import { UpdatePassword, UpdateUser } from '../services/types/auth';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function VendorProfile() {
+    const router = useRouter();
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { user, update, updatePassword, isLoading, logout } = useAuthStore();
@@ -51,6 +53,13 @@ export default function VendorProfile() {
         return { error };
     };
 
+    const handleLogout = async () => {
+        if (isLoading) return;
+        const { error } = await logout();
+        if (!error) return router.push('/connect?redirect=/dashboard&role=VENDOR');
+        console.log(error);
+    };
+
     useEffect(() => {
         if (successMessage || errorMessage) {
             const timer = setTimeout(() => {
@@ -61,22 +70,13 @@ export default function VendorProfile() {
         }
     }, [successMessage, errorMessage]);
 
-    console.log({ user });
     if (!user || user.role !== 'VENDOR') {
         return (
-            <div onClick={logout} className="redirectContainer">
-                <Link
-                    href={{
-                        pathname: '/connect',
-                        query: {
-                            redirect: '/dashboard',
-                            role: 'VENDOR',
-                        },
-                    }}
-                    className="redirectBtn"
-                >
-                    Connect to Dashboard
-                </Link>
+            <div onClick={handleLogout} className="redirectContainer">
+                <button className="redirectBtn">
+                    {' '}
+                    {isLoading ? 'Loading' : 'Connect to Dashboard'}
+                </button>
             </div>
         );
     } // should have been redirected

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 // import { useAuthStore } from "@/store/auth-store"
 // import AuthContainer from "@/components/auth/auth-container"
@@ -15,15 +15,15 @@ import { RoleType } from '../components/services/types/auth';
 export default function ConnectPage() {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const { isAuthenticated, setRedirectPath, setRole, authUser, user } = useAuthStore();
+    const { isAuthenticated, setRedirectPath, setRole, authUser, user, redirectPath } =
+        useAuthStore();
     const [isLoading, setIsLoading] = useState(true);
 
-    useEffect(() => {
-        authUser();
-
+    const checkAndSetAuth = useCallback(async () => {
         // Check if user was redirected from a protected route
         const redirect = searchParams.get('redirect');
         const role = searchParams.get('role');
+        console.log({ redirect, role });
         if (redirect) {
             setRedirectPath(redirect);
         }
@@ -32,12 +32,19 @@ export default function ConnectPage() {
             setRole(role as RoleType);
         }
 
+        await authUser();
+
         setIsLoading(false);
     }, [authUser, searchParams, setRedirectPath, setRole]);
 
     useEffect(() => {
+        checkAndSetAuth();
+    }, [checkAndSetAuth]);
+
+    useEffect(() => {
         if (isAuthenticated && user) {
-            const redirectPath = useAuthStore.getState().redirectPath;
+            // const redirectPath = useAuthStore.getState().redirectPath;
+            console.log({ redirectPath });
             router.push(redirectPath || '/dashboard');
         }
     }, [isAuthenticated, router, user]);

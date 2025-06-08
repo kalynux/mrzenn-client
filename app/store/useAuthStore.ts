@@ -30,6 +30,7 @@ export const useAuthStore = create<AuthState>()(
                         user,
                         isAuthenticated: true,
                     });
+                    return { error: false };
                 } catch (error) {
                     console.error('Auth error:', error);
                     return { error: (error as Error).message };
@@ -40,6 +41,7 @@ export const useAuthStore = create<AuthState>()(
 
             login: async (whatsapp: string, password: string) => {
                 set({ isLoading: true });
+                console.log({ role: get().role });
 
                 try {
                     const auth = new AuthService();

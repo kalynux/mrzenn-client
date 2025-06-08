@@ -9,56 +9,13 @@ import DeliveryFeesForm from './delivery-fees-form';
 import SettingsForm from './settings-form';
 import PasswordForm from './password-form';
 import styles from './agent-profile.module.css';
-import { DeliveryAgent, UpdatePassword, UpdateUser } from '../services/types/auth';
+import { DeliveryAgent } from '../services/types/auth';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
-interface AgentData {
-    name: string;
-    email: string;
-    language: 'en' | 'fr';
-    agent_code: string;
-    region: string[];
-    logo: string[];
-    bio: string;
-    primaryPhone: string;
-    whatsapp: string;
-    address: string;
-    isVerify: boolean;
-    isPublic: boolean;
-    isActive: boolean;
-    delivery_fee: {
-        standard: number;
-        express: number;
-    };
-}
-
-const mockData: AgentData = {
-    name: 'John Smith',
-    email: 'john.smith@example.com',
-    language: 'en',
-    agent_code: 'AG1001',
-    region: ['North America', 'Europe'],
-    logo: [],
-    bio: 'Experienced agent with 10 years in the industry, specializing in international shipments.',
-    primaryPhone: '+1 555-123-4567',
-    whatsapp: '+1 555-123-4567',
-    address: '123 Main St, New York, NY 10001, USA',
-    isVerify: false,
-    isPublic: false,
-    isActive: false,
-    delivery_fee: {
-        standard: 15.99,
-        express: 29.99,
-    },
-};
-
-interface AgentProfileProps {
-    token: string;
-    tel: string;
-}
-
-export default function AgentProfile({ token, tel }: AgentProfileProps) {
+export default function AgentProfile() {
+    const router = useRouter();
     const [activeSection, setActiveSection] = useState<string | null>(null);
     const { user, logout, isLoading } = useAuthStore();
     // const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -149,6 +106,13 @@ export default function AgentProfile({ token, tel }: AgentProfileProps) {
     //     if (!user || user.role !== 'DELIVERY_AGENT') logout();
     // }, [user]);
 
+    const handleLogout = async () => {
+        if (isLoading) return;
+        const { error } = await logout();
+        if (!error) return router.push('/connect?redirect=/agent-dashboard&role=DELIVERY_AGENT');
+        console.log(error);
+    };
+
     const toggleSection = (section: string) => {
         setActiveSection(activeSection === section ? null : section);
     };
@@ -164,19 +128,8 @@ export default function AgentProfile({ token, tel }: AgentProfileProps) {
 
     if (!user || user.role !== 'DELIVERY_AGENT') {
         return (
-            <div onClick={logout} className="redirectContainer">
-                <Link
-                    href={{
-                        pathname: '/connect',
-                        query: {
-                            redirect: '/agent-dashboard',
-                            role: 'DELIVERY_AGENT',
-                        },
-                    }}
-                    className="redirectBtn"
-                >
-                    Connect to Dashboard
-                </Link>
+            <div onClick={handleLogout} className="redirectContainer">
+                <button className="redirectBtn">{isLoading ? 'Loading' : 'Connect to Agent Dashboard'}</button>
             </div>
         );
     }

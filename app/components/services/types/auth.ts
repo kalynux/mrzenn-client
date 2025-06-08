@@ -60,7 +60,7 @@ export interface AuthState {
     setRedirectPath: (path: string | null) => void;
     setRole: (role: RoleType | null) => void;
     // checkAuth: () => void;
-    authUser: () => void;
+    authUser: () => Promise<{ error: boolean | string }>;
 }
 
 export interface RegisterDeliveryAgent {
