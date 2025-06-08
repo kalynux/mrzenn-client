@@ -83,7 +83,6 @@ export class PlanService extends HttpService {
                 backAction: backAction.initMobilePayment,
             };
 
-            console.log({ reqData });
             const { success, data, message } = await super.send(reqData);
             console.log({ success, data, message });
             if (!success) throw new Error(message);
@@ -104,7 +103,6 @@ export class PlanService extends HttpService {
                 backAction: backAction.checkPaymentStatus,
             };
 
-            console.log({ reqData });
             const { success, data, message } = await super.send(reqData);
             console.log({ success, data, message });
             if (!success) throw new Error(message);
@@ -123,7 +121,6 @@ export class PlanService extends HttpService {
                 backAction: backAction.getPlanTransactions,
             };
 
-            console.log({ reqData });
             const { success, data, message } = await super.send(reqData);
             console.log({ success, data, message });
             if (!success) throw new Error(message);

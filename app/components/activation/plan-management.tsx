@@ -41,7 +41,6 @@ export default function PlanManagement() {
 
             const planService = new PlanService();
             const planData = await planService.changePlanStatus(userPlanId, newStatus);
-            console.log({ planData });
 
             setUserPlan((prev) => (prev && planData ? { ...prev, status: planData.status } : prev));
         } catch (err) {

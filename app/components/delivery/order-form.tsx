@@ -127,7 +127,6 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
             };
 
             if (!preparedData.userInfo.phone?.length) delete preparedData.userInfo.phone;
-            console.log({ preparedData });
             const deliveryService = new DeliveryService();
 
             const orderData = await deliveryService.addDeliveryInfo(preparedData);
@@ -140,7 +139,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
             setSubmissionState('success');
             setFormDisabled(true);
         } catch (error) {
-            console.error('Error submitting order:', error);
+            console.log('Error submitting order:', error);
             setSubmissionError(
                 error instanceof Error ? error.message : 'An unexpected error occurred'
             );

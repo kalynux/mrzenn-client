@@ -275,7 +275,6 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
             //     newErrors.category = 'Product category is required';
             // }
         }
-        console.log({ newErrors });
 
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;

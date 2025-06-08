@@ -37,7 +37,6 @@ export default function LoginForm() {
 
         // Clear error when user starts typing
         if (errors[name]) {
-            console.log('fsqfsdf');
             setErrors((prev) => ({ ...prev, [name]: '' }));
         }
     };

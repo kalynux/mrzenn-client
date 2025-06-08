@@ -31,9 +31,7 @@ export default function Pricing({ planId }: PricingPageProps) {
             setError(null);
             const planService = new PlanService();
             const planData = await planService.getPlans();
-            console.log({ planData });
             setPlans(planData);
-            console.log({ planId });
             if (planId) {
                 setSelectedPlan(planData.filter((plan) => plan._id === planId)[0]);
                 setShowPaymentModal(true);
@@ -42,7 +40,6 @@ export default function Pricing({ planId }: PricingPageProps) {
             setError(err instanceof Error ? err.message : 'An error occurred');
         } finally {
             setLoading(false);
-            console.log(selectedPlan);
         }
     }, [planId, selectedPlan]);
 
@@ -51,7 +48,6 @@ export default function Pricing({ planId }: PricingPageProps) {
             setSelectedPlan(plan);
             setShowPaymentModal(true);
         } else {
-            console.log({ plan });
             const planId = plan?._id ?? '';
             const params = new URLSearchParams({ planId }).toString();
             setRedirectPath(`/?${params}`);

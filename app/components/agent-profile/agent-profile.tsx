@@ -162,7 +162,6 @@ export default function AgentProfile({ token, tel }: AgentProfileProps) {
     //     );
     // }
 
-    console.log({ user });
     if (!user || user.role !== 'DELIVERY_AGENT') {
         return (
             <div onClick={logout} className="redirectContainer">

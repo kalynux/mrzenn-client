@@ -30,7 +30,6 @@ export default function ProfileHeader() {
     //     const file = event.target.files?.[0];
     //     if (file) {
     //         // Handle image upload logic here
-    //         console.log('Image upload:', file);
     //     }
     // };
 
@@ -43,7 +42,6 @@ export default function ProfileHeader() {
         );
     }
 
-    console.log({ user });
     if (!user) return null;
 
     return (

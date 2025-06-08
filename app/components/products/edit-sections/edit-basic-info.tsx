@@ -130,8 +130,6 @@ export default function EditBasicInfo({
         updatedPreviews.splice(index, 1);
 
         // record the image to be delete if old or just delete if new
-        console.log('theIndex', index);
-        console.log('galleryPreview', formData.galleryPreviews);
         if (formData.galleryPreviews && formData.galleryPreviews[index].includes('firebase')) {
             // old image is been deleted
             onChange('imagesToRemove', [
@@ -148,11 +146,6 @@ export default function EditBasicInfo({
                         ).length
             );
 
-            console.log(
-                'lengthOfURLIMAGEs',
-                [...(formData.galleryPreviews || [])].filter((file) => file.includes('firebase'))
-                    .length
-            );
             onChange('gallery', remainigImages);
         }
         onChange('galleryPreviews', updatedPreviews);

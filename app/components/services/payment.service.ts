@@ -23,7 +23,6 @@ export class PaymentService extends HttpService {
                 backAction: backAction.initMobilePayment,
             };
 
-            console.log({ reqData });
             const { success, data, message } = await super.send(reqData);
             console.log({ success, data, message });
             if (!success) throw new Error(message);
@@ -48,7 +47,6 @@ export class PaymentService extends HttpService {
                 backAction: backAction.checkPaymentStatus,
             };
 
-            console.log({ reqData });
             const { success, data, message } = await super.send(reqData);
             console.log({ success, data, message });
             if (!success) throw new Error(message);
