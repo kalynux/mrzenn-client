@@ -13,6 +13,8 @@ import { useUserPlanStore } from '@/app/store/useUserPlan';
 import { MyPlanType, UserPlanLimitType } from '../services/types/plans';
 import { ProductFormDataType, ProductType } from '../services/types/products';
 import { ProductService } from '../services/product.service';
+import { UploadAnimation } from './utils/upload-animation';
+import utils from '../services/utils.service';
 
 // Define the initial form state
 const initialFormData: ProductFormDataType = {
@@ -265,13 +267,13 @@ export default function AddProductForm() {
         }
 
         setIsSubmitting(true);
-
+console.log({formDataState, cleanFormDataState:  utils.cleanObject(formDataState)})
         try {
             const productService = new ProductService();
-            const product = await productService.addProduct(formDataState);
-
+            const product = await productService.addProduct(
+                utils.cleanObject(formDataState) as ProductFormDataType
+            );
             setSavedProduct(product);
-
             // Show success screen
             setIsSubmitted(true);
         } catch (error) {
@@ -390,6 +392,7 @@ export default function AddProductForm() {
                 )}
 
                 {errors.submit && <div className={styles.errorMessage}>{errors.submit}</div>}
+                {isSubmitting && <UploadAnimation />}
 
                 <div className={styles.formActions}>
                     {currentStep <= 5 ? (

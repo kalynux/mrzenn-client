@@ -52,7 +52,7 @@ export default function LoginForm() {
             return;
         }
 
-        const { error } = await login(formData.whatsapp, formData.password);
+        const { error } = await login(formData.whatsapp.trim(), formData.password);
 
         if (!error) {
             router.push(redirectPath || '/dashboard');

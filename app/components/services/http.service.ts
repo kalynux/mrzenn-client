@@ -10,24 +10,36 @@ class HttpService {
     private readonly apiUrl: string;
     private endPoint: typeof endPoint;
     private contentType: 'json' | 'form';
+    private timeout: number;
 
-    constructor(timeout: number = 30000 * 3, contentType: 'json' | 'form' = 'json') {
+    constructor(timeout: number = 20000, contentType: 'json' | 'form' = 'json') {
+        this.contentType = contentType;
+        this.timeout = timeout;
         this.apiUrl =
             process.env.NODE_ENV === 'production'
                 ? process.env.NEXT_PUBLIC_PROD_SERVER_URL || ''
                 : process.env.NEXT_PUBLIC_SERVER_URL || '';
         this.axiosInstance = axios.create({
             baseURL: this.apiUrl,
-            timeout,
+            timeout: this.timeout,
         });
-
-        this.contentType = contentType;
 
         this.endPoint = endPoint;
 
         this.initializeInterceptors();
     }
 
+    // get axiosInstance(): AxiosInstance {
+    //     return axios.create({
+    //         baseURL: this.apiUrl,
+    //         timeout: this.timeout, // Always reflects current value
+    //     });
+    // }
+
+    set requestDuration(num: number) {
+        this.timeout = num;
+        this.axiosInstance.defaults.timeout = num;
+    }
     set bodyType(type: 'json' | 'form') {
         this.contentType = type;
     }

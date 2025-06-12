@@ -70,8 +70,8 @@ export default function RegistrationForm() {
 
         const result = await register({
             name: formData.name,
-            primaryPhone: formData.primaryPhone,
-            whatsapp: formData.whatsapp,
+            primaryPhone: formData.primaryPhone.trim(),
+            whatsapp: formData.whatsapp.trim(),
             ...(formData.email ? { email: formData.email } : {}),
             language: formData.language,
             address: formData.address,

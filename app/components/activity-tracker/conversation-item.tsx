@@ -100,7 +100,7 @@ export default function ConversationItem({
                     <div className={styles.userDetails}>
                         <h3 className={styles.userName}>{conversation.user?.name}</h3>
                         <p className={styles.lastMessage}>
-                            {conversation.products[conversation.products.length - 1].product.name}
+                            {conversation.products[0].product.name}
                         </p>
                     </div>
                 </div>

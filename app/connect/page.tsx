@@ -43,11 +43,9 @@ export default function ConnectPage() {
 
     useEffect(() => {
         if (isAuthenticated && user) {
-            // const redirectPath = useAuthStore.getState().redirectPath;
-            console.log({ redirectPath });
             router.push(redirectPath || '/dashboard');
         }
-    }, [isAuthenticated, router, user]);
+    }, [isAuthenticated, router, user, redirectPath]);
 
     if (isLoading) {
         return (

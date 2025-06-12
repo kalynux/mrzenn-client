@@ -19,6 +19,8 @@ import {
 import { UserPlanLimitType } from '../services/types/plans';
 import { useUserPlanStore } from '@/app/store/useUserPlan';
 import { ProductService } from '../services/product.service';
+import { UploadAnimation } from './utils/upload-animation';
+import utils from '../services/utils.service';
 
 // Define the form data structure for editing
 // export interface UpdateProductType {
@@ -306,7 +308,9 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
 
         try {
             const productService = new ProductService();
-            await productService.updateProduct(formData);
+            await productService.updateProduct(
+                utils.cleanObject(formData) as UpdateProductFormDataType
+            );
 
             // Show success message
             setSuccessMessage('Product updated successfully!');
@@ -443,6 +447,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                 )}
 
                 {errors.submit && <div className={styles.errorMessage}>{errors.submit}</div>}
+                {isSubmitting && <UploadAnimation />}
 
                 <div className={styles.formActions}>
                     {currentStep <= 4 ? (

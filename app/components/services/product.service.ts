@@ -2,7 +2,12 @@
 import { backAction } from '../constants/api.constant';
 import HttpService from './http.service';
 import { SendParams } from './types/http';
-import { ProductFormDataType, ProductType, UpdateProductFormDataType, UpdateProductType } from './types/products';
+import {
+    ProductFormDataType,
+    ProductType,
+    UpdateProductFormDataType,
+    UpdateProductType,
+} from './types/products';
 
 export class ProductService extends HttpService {
     constructor() {
@@ -18,6 +23,7 @@ export class ProductService extends HttpService {
                 backAction: backAction.addProduct,
             };
 
+            super.requestDuration = 0;
             super.bodyType = 'form';
             const { success, data, message } = await super.send(reqData);
             console.log({ success, data, message });
@@ -83,28 +89,41 @@ export class ProductService extends HttpService {
         }
     };
 
-    convertToFormData = (formState: ProductFormDataType | UpdateProductFormDataType, backAction: string): FormData => {
+    convertToFormData = (
+        formState: ProductFormDataType | UpdateProductFormDataType,
+        backAction: string
+    ): FormData => {
         const formData = new FormData();
 
         // Append simple fields (strings, numbers, booleans)
-        if ('productId' in formState && formState.productId !== undefined) formData.append('productId', formState.productId);
+        if ('productId' in formState && formState.productId !== undefined)
+            formData.append('productId', formState.productId);
         if (formState.name !== undefined) formData.append('name', formState.name);
         if (formState.price !== undefined) formData.append('price', formState.price.toString());
-        if (formState.description !== undefined) formData.append('description', formState.description);
+        if (formState.description !== undefined)
+            formData.append('description', formState.description);
         if (formState.category !== undefined) formData.append('category', formState.category);
-        if (formState.isAvailable !== undefined) formData.append('isAvailable', String(formState.isAvailable));
-        if (formState.hasDeliveryFee !== undefined) formData.append('hasDeliveryFee', String(formState.hasDeliveryFee));
-        if (formState.pickupAddress !== undefined) formData.append('pickupAddress', formState.pickupAddress);
-        if (formState.deliveryAgentId !== undefined) formData.append('deliveryAgentId', formState.deliveryAgentId);
-        if (formState.deliveryAgentName !== undefined) formData.append('deliveryAgentName', formState.deliveryAgentName);
+        if (formState.isAvailable !== undefined)
+            formData.append('isAvailable', String(formState.isAvailable));
+        if (formState.hasDeliveryFee !== undefined)
+            formData.append('hasDeliveryFee', String(formState.hasDeliveryFee));
+        if (formState.pickupAddress !== undefined)
+            formData.append('pickupAddress', formState.pickupAddress);
+        if (formState.deliveryAgentId !== undefined)
+            formData.append('deliveryAgentId', formState.deliveryAgentId);
+        if (formState.deliveryAgentName !== undefined)
+            formData.append('deliveryAgentName', formState.deliveryAgentName);
         if (formState.country !== undefined) formData.append('country', formState.country);
-        formData.append('deliveryMethods', JSON.stringify(formState.deliveryMethods));
-        formData.append('paymentOptions', JSON.stringify(formState.paymentOptions));
-        formData.append('region', JSON.stringify(formState.region));
-        formData.append('faqs', JSON.stringify(formState.faqs));
-        if ('imagesToRemove' in formState && formState.imagesToRemove !== undefined) {
+        if ('deliveryMethods' in formState && formState.deliveryMethods !== undefined)
+            formData.append('deliveryMethods', JSON.stringify(formState.deliveryMethods));
+        if ('paymentOptions' in formState && formState.paymentOptions !== undefined)
+            formData.append('paymentOptions', JSON.stringify(formState.paymentOptions));
+        if ('region' in formState && formState.region !== undefined)
+            formData.append('region', JSON.stringify(formState.region));
+        if ('faqs' in formState && formState.faqs !== undefined)
+            formData.append('faqs', JSON.stringify(formState.faqs));
+        if ('imagesToRemove' in formState && formState.imagesToRemove !== undefined)
             formData.append('imagesToRemove', JSON.stringify(formState.imagesToRemove));
-        }
 
         // Append image (File object)
         if (formState.image) {

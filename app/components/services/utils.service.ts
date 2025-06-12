@@ -32,17 +32,18 @@ class UtilityService {
         return text.length <= length ? text : text.slice(0, length - 3) + '...';
     }
 
-    isEmpty(data: any) {
-        if (data === null || data === undefined) {
-            return true;
-        }
-        if (typeof data === 'string' || Array.isArray(data)) {
-            return !data.length;
-        }
-        if (typeof data === 'object') {
-            return !Object.keys(data).length;
-        }
-        return false; // For other types (number, boolean, etc.)
+    isEmpty(data: any): boolean {
+        if (data == null || data == undefined) return true; // null or undefined
+        if (typeof data === 'string') return data.trim().length === 0;
+        if (Array.isArray(data)) return data.length === 0;
+        if (data instanceof Map || data instanceof Set) return data.size === 0;
+        if (data instanceof File || data instanceof Blob) return false;
+        if (typeof data === 'object') return Object.keys(data).length === 0;
+        return false;
+    }
+
+    cleanObject(obj: Record<string, any>): Record<string, any> {
+        return Object.fromEntries(Object.entries(obj).filter(([_, value]) => !this.isEmpty(value)));
     }
 
     // isValidPhoneNumber = (phone: string): boolean => {

@@ -41,7 +41,7 @@ export default function Pricing({ planId }: PricingPageProps) {
         } finally {
             setLoading(false);
         }
-    }, [planId, selectedPlan]);
+    }, [planId]);
 
     const handleStartTrial = (plan: PlanType) => {
         if (user && isAuthenticated) {
