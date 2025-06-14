@@ -173,4 +173,12 @@ export const translations: Translations = {
         en: 'Process Delivery...',
         fr: 'Traiter la livraison...',
     },
+    'connect_as': {
+        en: 'Connect as',
+        fr: 'Se connecter en tant que',
+    },
+    'vendor': {
+        en: 'Vendor',
+        fr: 'Vendeur',
+    },
 };

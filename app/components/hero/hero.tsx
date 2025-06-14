@@ -13,10 +13,10 @@ export default function Hero() {
                 <div className={styles.heroContent}>
                     <h1 className={styles.heroTitle}>{t('hero.title')}</h1>
                     <p className={styles.heroSubtitle}>{t('hero.subtitle')}</p>
-                    Connect as: 
+                    {t('connect_as')}: 
                     <div className={styles.cta_container}>
                         <button className={styles.heroButton}>
-                            <Link href={'/dashboard'}>Vendor</Link>
+                            <Link href={'/dashboard'}>{t('vendor')}</Link>
                         </button>
                         <button className={styles.heroButton}>
                             <Link href={'/agent-dashboard'}>Agent</Link>
