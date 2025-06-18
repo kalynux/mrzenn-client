@@ -16,7 +16,7 @@ export default function Footer() {
                         <div className={styles.footerLogo}>MrZenn Bot</div>
                         <p>Revolutionize your business with our WhatsApp bot service.</p>
                         <div className={styles.socialIcons}>
-                            <a href="https" aria-label="Whatsapp">
+                            <a href="https://wa.me/237621236023" aria-label="Whatsapp">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     viewBox="0 0 24 24"
@@ -30,7 +30,7 @@ export default function Footer() {
                                     <path d="M21 16v2a4 4 0 0 1-4 4h-5" />
                                 </svg>
                             </a>
-                            <a href="mailto:" aria-label="Email">
+                            <a href="mailto:mrzennbot@gmail.com" aria-label="Email">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     viewBox="0 0 24 24"
