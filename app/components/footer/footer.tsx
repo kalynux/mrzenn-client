@@ -85,8 +85,26 @@ export default function Footer() {
 
                     <div className={styles.footerContact}>
                         <h3>Contact Us</h3>
-                        <p>Email: info@mrzenn.com</p>
-                        <p>Whatsapp: +237 652 705 926</p>
+                        <p>
+                            Email:{' '}
+                            <a
+                                href="mailto:mrzennbot@gmail.com"
+                                rel="external nofollow noopener"
+                                target="_blank"
+                            >
+                                mrzennbot@gmail.com
+                            </a>
+                        </p>
+                        <p>
+                            Whatsapp:{' '}
+                            <a
+                                href="https://wa.me/237621236023"
+                                rel="external nofollow noopener"
+                                target="_blank"
+                            >
+                                +237 621 236 023
+                            </a>
+                        </p>
                     </div>
                 </div>
 

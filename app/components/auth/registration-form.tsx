@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation';
 import styles from './registration-form.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import utils from '../services/utils.service';
+import { appInfo } from "@/app/data/appInfo";
 
 export default function RegistrationForm() {
     const router = useRouter();
@@ -380,8 +381,8 @@ export default function RegistrationForm() {
                     />
                     <span className={styles.checkboxText}>
                         I agree to the{' '}
-                        <a href="#" className={styles.link}>
-                            Terms and Conditions
+                        <a href={appInfo.link + '/privacy'} className={styles.link}>
+                            Privacy Terms
                         </a>{' '}
                         *
                     </span>
