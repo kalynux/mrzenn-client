@@ -42,7 +42,7 @@ export default function MessageList({ product }: MessageListProps) {
         const groups: { [key: string]: Message[] } = {};
 
         messages.forEach((message) => {
-            const date = message.createdAt;
+            const date = new Date(message.createdAt).toISOString().split('T')[0];
             if (!groups[date]) {
                 groups[date] = [];
             }
@@ -82,7 +82,9 @@ export default function MessageList({ product }: MessageListProps) {
             {groupedMessages.map((group, groupIndex) => (
                 <div key={groupIndex} className={styles.messageGroup}>
                     <div className={styles.dateHeader}>
-                        <span>{formatDate(group.date)}</span>
+                        <span>
+                            {formatDate(group.date)} {groupIndex}
+                        </span>
                     </div>
 
                     {group.messages.map((message, messageIndex) => {
