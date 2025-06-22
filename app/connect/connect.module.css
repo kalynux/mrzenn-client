@@ -17,11 +17,26 @@
   border: 1px solid var(--border-color);
 }
 
-.header {
+.headerContainer {
   text-align: center;
   padding: 2rem 2rem 1rem;
   background: var(--background-color);
   border-bottom: 1px solid var(--border-color);
+}
+
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.logo {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
 }
 
 .title {
@@ -58,6 +73,7 @@
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
@@ -73,7 +89,7 @@
     border-radius: 12px;
   }
 
-  .header {
+  .headerContainer {
     padding: 1.5rem 1rem 1rem;
   }
 

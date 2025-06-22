@@ -47,6 +47,7 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
     const handleCancel = () => {
         setFormData(data);
         setIsEditing(false);
+        setErrorMessage(null);
     };
 
     return (

@@ -4,30 +4,6 @@
   gap: 2rem;
 }
 
-.breadcrumbs {
-  display: flex;
-  align-items: center;
-  font-size: 0.875rem;
-  color: var(--text-color);
-  opacity: 0.7;
-  margin-bottom: 0.5rem;
-}
-
-.breadcrumbs a {
-  color: var(--text-color);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.breadcrumbs a:hover {
-  color: var(--primary-color);
-  text-decoration: underline;
-}
-
-.breadcrumbSeparator {
-  margin: 0 0.5rem;
-}
-
 .currentPage {
   font-weight: 500;
   max-width: 200px;
@@ -37,7 +13,16 @@
 }
 
 .productHeader {
-  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.arrowBack{
+  width: 2rem;
+  cursor: pointer;
 }
 
 .productTitleContainer {
@@ -48,10 +33,17 @@
 }
 
 .productTitle {
-  font-size: 1.75rem;
+  /* font-size: 1.75rem;
   font-weight: 700;
   color: var(--text-color);
-  margin: 0;
+  margin: 0; */
+  
+  font-size: 1.25rem;
+  font-weight: 600;
+  /* margin-bottom: 1.5rem; */
+  color: var(--text-color);
+  /* padding-bottom: 0.75rem; */
+  /* border-bottom: 1px solid var(--border-color); */
 }
 
 .statusBadge {
@@ -215,7 +207,7 @@
   }
 
   .productHeader {
-    margin-bottom: 1rem;
+    margin-bottom: .75rem;
   }
 
   .productTitle {

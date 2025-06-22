@@ -5,8 +5,10 @@ import { Bell, Search, Sun, Moon, User, LogOut, Package } from 'lucide-react';
 import { useTheme } from '../theme-provider';
 import styles from './agent-header.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
+import { useRouter } from 'next/navigation';
 
 export default function AgentHeader() {
+    const router = useRouter();
     const [showProfileMenu, setShowProfileMenu] = useState(false);
     const { theme, toggleTheme } = useTheme();
     const { logout } = useAuthStore();
@@ -43,7 +45,10 @@ export default function AgentHeader() {
                     <div className={styles.profileSection}>
                         <button
                             className={styles.profileButton}
-                            onClick={async () => await logout()}
+                            onClick={async () => {
+                                await logout();
+                                router.push('/');
+                            }}
                             aria-label="logout"
                         >
                             <div className={styles.profileAvatar}>

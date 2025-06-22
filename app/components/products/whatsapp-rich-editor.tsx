@@ -186,7 +186,7 @@ export default function WhatsAppRichEditor({
                 ))}
                 <button
                     type="button"
-                    className={`${styles.toolbarButton} ${showPreview ? styles.active : ''}`}
+                    className={`${styles.toolbarButton} ${styles.previewToolbarButton} ${showPreview ? styles.active : ''}`}
                     title="Preview"
                     onClick={() => setShowPreview(!showPreview)}
                 >
@@ -207,6 +207,8 @@ export default function WhatsAppRichEditor({
                     placeholder={placeholder}
                     rows={rows}
                     className={styles.editor}
+                    maxLength={700}
+                    minLength={10}
                 />
             )}
 

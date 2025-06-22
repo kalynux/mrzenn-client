@@ -64,7 +64,9 @@ export default function ProductListing() {
     return (
         <div className={styles.productListing}>
             <div className={styles.header}>
-                <h1 className={styles.title}>Products</h1>
+                <h1 className={styles.title}>
+                    Products {products.length && `(${products.length})`}
+                </h1>
                 <p className={styles.subtitle}>Manage your product listings</p>
                 <Link href="/dashboard/products/add" className={styles.addButton}>
                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

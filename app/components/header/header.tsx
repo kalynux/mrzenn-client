@@ -5,6 +5,8 @@ import { useTheme } from '../theme-provider';
 import { useLanguage } from '../language-provider';
 import styles from './header.module.css';
 import Link from 'next/link';
+import Image from 'next/image';
+import { appInfo } from '@/app/data/appInfo';
 
 export default function Header() {
     const { theme, toggleTheme } = useTheme();
@@ -18,19 +20,21 @@ export default function Header() {
     return (
         <header className={styles.header}>
             <div className={`container ${styles.headerContainer}`}>
-                <div className={styles.logo}>
-                    <span className={styles.logoText}>
-                        <Link href={'/#home'}>MrZenn Bot</Link>
-                    </span>
-                </div>
+                <Link href={'/#home'} className={styles.logoText}>
+                    <Image
+                        src={appInfo.logo}
+                        alt={appInfo.alt}
+                        className={styles.logo}
+                        width={100}
+                        height={100}
+                    />
+                    {appInfo.name}
+                </Link>
 
                 <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}>
                     <ul className={styles.navList}>
                         <li className={styles.navItem}>
-                            <Link href="/dashboard">Vendor</Link>
-                        </li>
-                        <li className={styles.navItem}>
-                            <Link href="/agent-dashboard">Agent</Link>
+                            <Link href="/connect">{t('nav.connect')}</Link>
                         </li>
                         <li className={styles.navItem}>
                             <Link href="/#features">{t('nav.features')}</Link>

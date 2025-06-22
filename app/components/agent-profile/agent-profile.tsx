@@ -108,9 +108,8 @@ export default function AgentProfile() {
 
     const handleLogout = async () => {
         if (isLoading) return;
-        const { error } = await logout();
-        if (!error) return router.push('/connect?redirect=/agent-dashboard&role=DELIVERY_AGENT');
-        console.log(error);
+        await logout();
+        router.push('/connect?redirect=/agent-dashboard&role=DELIVERY_AGENT');
     };
 
     const toggleSection = (section: string) => {
@@ -129,7 +128,9 @@ export default function AgentProfile() {
     if (!user || user.role !== 'DELIVERY_AGENT') {
         return (
             <div onClick={handleLogout} className="redirectContainer">
-                <button className="redirectBtn">{isLoading ? 'Loading' : 'Connect to Agent Dashboard'}</button>
+                <button className="redirectBtn">
+                    {isLoading ? 'Loading' : 'Connect to Agent Dashboard'}
+                </button>
             </div>
         );
     }

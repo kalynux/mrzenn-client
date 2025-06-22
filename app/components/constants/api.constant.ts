@@ -50,7 +50,7 @@ export const endPoint = {
     USER: {
         getMyProfile: '/my/profile',
         updateMyProfile: '/user/update',
-        resetPassword: '/my/reset-password',
+        resetPassword: '/user/reset-password',
         getAgents: '/agents/list',
         getAgentByCode: '/agents/search',
     },

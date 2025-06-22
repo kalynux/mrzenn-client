@@ -46,6 +46,7 @@ export default function ProfessionalInfoForm({ data, isActive, onToggle }: Profe
     const handleCancel = () => {
         setFormData(data);
         setIsEditing(false);
+        setErrorMessage(null);
     };
 
     const addRegion = () => {

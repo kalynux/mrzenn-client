@@ -271,7 +271,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                             max={maxQuantity}
                             value={formData.quantity}
                             onChange={(e) =>
-                                handleInputChange('quantity', Number.parseInt(e.target.value) || 1)
+                                handleInputChange('quantity', Number.parseInt(e.target.value))
                             }
                             className={`${styles.input} ${
                                 errors.quantity ? styles.inputError : ''

@@ -26,7 +26,7 @@ export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentM
 
     const fetchDeliveryAgent = useCallback(async () => {
         try {
-            console.log(deliveryAgents)
+            console.log(deliveryAgents);
             if (!deliveryAgents.length) {
                 const authService = new AuthService();
                 const agents = await authService.getAgents();
@@ -104,8 +104,12 @@ export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentM
                                     <span className={styles.agentName}>{agent.name}</span>
                                     <span className={styles.agentData}>
                                         {agent.language === 'fr' ? 'French' : 'English'} | Standard:{' '}
-                                        {utils.formatCurrency(agent.delivery_fee.standard)} |
-                                        Express: {utils.formatCurrency(agent.delivery_fee.express)}
+                                        {utils.formatCurrency(agent.delivery_fee.standard)}{' '}
+                                        {agent.delivery_fee.express &&
+                                            `|
+                                        Express: ${utils.formatCurrency(
+                                            agent.delivery_fee.express
+                                        )}`}
                                     </span>
                                     <div className={styles.agentRegions}>
                                         {agent.region.map((region) => (

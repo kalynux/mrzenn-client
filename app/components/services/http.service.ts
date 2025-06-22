@@ -4,6 +4,7 @@ import { StorageService } from './storage.service';
 import { SendParams, SendResponse } from './types/http';
 import { endPoint, backAction as reqActions } from '../constants/api.constant';
 import errors from '../constants/response.contant';
+import { appInfo } from '@/app/data/appInfo';
 
 class HttpService {
     private axiosInstance: AxiosInstance;
@@ -12,7 +13,7 @@ class HttpService {
     private contentType: 'json' | 'form';
     private timeout: number;
 
-    constructor(timeout: number = 20000, contentType: 'json' | 'form' = 'json') {
+    constructor(timeout: number = 60000, contentType: 'json' | 'form' = 'json') {
         this.contentType = contentType;
         this.timeout = timeout;
         this.apiUrl =
@@ -166,8 +167,15 @@ class HttpService {
             // const { logout } = useUser();
             // logout();
             // Add this: Notify the AuthContext to update user state
+            console.log('IN HERE')
             if (typeof window !== 'undefined') {
-                window.dispatchEvent(new Event('forceLogout'));
+                const currentPath = window.location.pathname;
+
+                console.log('IN XINDOW')
+                if (!currentPath.includes('/connect')) {
+                    console.log('IN CONNECT')
+                    window.location.replace(appInfo.appLink + '/connect');
+                }
             }
             return true;
         }

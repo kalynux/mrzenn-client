@@ -34,6 +34,7 @@
     font-size: 0.9rem;
 }
 
+.select,
 .input {
     width: 100%;
     padding: 0.75rem;
@@ -45,12 +46,18 @@
     transition: all 0.3s ease;
 }
 
+.option {
+    background: var(--input-background);
+}
+
+.select:focus,
 .input:focus {
     outline: none;
     border-color: var(--primary-color);
     box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
 }
 
+.select:disabled,
 .input:disabled {
     opacity: 0.6;
     cursor: not-allowed;

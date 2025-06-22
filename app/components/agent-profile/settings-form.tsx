@@ -41,6 +41,7 @@ export default function SettingsForm({ data, isActive, onToggle }: SettingsFormP
     const handleCancel = () => {
         setFormData(data);
         setIsEditing(false);
+        setErrorMessage(null);
     };
 
     return (

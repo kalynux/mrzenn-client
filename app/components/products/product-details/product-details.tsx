@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-// import type { ProductType } from '@/app/dashboard/products/[id]/page';
+import { useRouter } from 'next/navigation';
 import ImageGallery from './image-gallery';
 import FormattedDescription from './formatted-description';
 import DeliveryInfo from './delivery-info';
@@ -19,6 +19,7 @@ interface ProductDetailsProps {
 }
 
 export default function ProductDetails({ product }: ProductDetailsProps) {
+    const router = useRouter();
     const [isCopied, setIsCopied] = useState(false);
     const { language } = useLanguage();
 
@@ -32,24 +33,35 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
 
     return (
         <div className={styles.productDetails}>
-            {/* <div className={styles.breadcrumbs}>
-                <Link href="/dashboard/products">Products</Link>
-                <span className={styles.breadcrumbSeparator}>/</span>
-                <span className={styles.currentPage}>{product.name}</span>
-            </div> */}
-
             <div className={styles.productHeader}>
-                <div className={styles.productTitleContainer}>
-                    <h1 className={styles.productTitle}>{product.name}</h1>
-                    <div
-                        className={`${styles.statusBadge} ${
-                            product.isAvailable ? styles.active : styles.inactive
-                        }`}
-                    >
-                        {product.isAvailable ? 'Active' : 'Inactive'}
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className={styles.arrowBack}
+                    onClick={() => router.back()}
+                >
+                    <path
+                        d="m15 18-6-6 6-6"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    />
+                </svg>
+                <div className={styles.headerTitle}>
+                    <div className={styles.productTitleContainer}>
+                        <div className={styles.productTitle}>{product.name}</div>
+                        <div
+                            className={`${styles.statusBadge} ${
+                                product.isAvailable ? styles.active : styles.inactive
+                            }`}
+                        >
+                            {product.isAvailable ? 'Active' : 'Inactive'}
+                        </div>
                     </div>
+                    <div className={styles.productCode}>{product.product_code}</div>
                 </div>
-                <p className={styles.productCode}>{product.product_code}</p>
             </div>
 
             <div className={styles.productContent}>
@@ -62,7 +74,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                         <h2 className={styles.price}>
                             {utils.formatCurrency(Number(product.price), language)}
                         </h2>
-                        {!product.hasDeliveryFee && (
+                        {product.hasDeliveryFee && (
                             <div className={styles.freeDelivery}>
                                 <svg
                                     viewBox="0 0 24 24"
@@ -110,8 +122,8 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                     )}
 
                     <div className={styles.actions}>
-                        <Link
-                            href={`/dashboard/products/${product._id}/edit`}
+                        <div
+                            onClick={() => router.push(`/dashboard/products/${product._id}/edit`)}
                             className={styles.editButton}
                         >
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -131,7 +143,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                 />
                             </svg>
                             Edit Product
-                        </Link>
+                        </div>
                         <button onClick={copyWhatsAppLink} className={styles.shareButton}>
                             {isCopied ? (
                                 '✓ Copied!'

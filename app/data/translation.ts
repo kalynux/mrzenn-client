@@ -5,6 +5,10 @@ export const translations: Translations = {
         en: 'Home',
         fr: 'Accueil',
     },
+    'nav.connect': {
+        en: 'Connect',
+        fr: 'Se connecter',
+    },
     'nav.features': {
         en: 'Features',
         fr: 'Fonctionnalités',

@@ -113,6 +113,7 @@ export default function CategorySection({
                             className={`${styles.customInput} ${
                                 customError ? styles.inputError : ''
                             }`}
+                            minLength={3}
                             maxLength={8}
                         />
                         <div className={styles.characterCount}>{customCategory.length}/8</div>

@@ -4,35 +4,35 @@ import './globals.css';
 import { ThemeProvider } from './components/theme-provider';
 import { LanguageProvider } from './components/language-provider';
 import { appInfo } from './data/appInfo';
+import { Metadata } from 'next';
 
-// export const metadata = {
-//   title: "MrZenn WhatsApp Bot",
-//   description: "Connect with your customers instantly through WhatsApp",
-// }
+export const metadata: Metadata = {
+    title: appInfo.title,
+    description: appInfo.description,
+    openGraph: {
+        title: appInfo.title,
+        description: appInfo.description,
+        url: appInfo.link,
+        type: appInfo.type,
+        images: [
+            {
+                url: appInfo.link + '/favicon.ico',
+                width: 1200,
+                height: 630,
+            },
+        ],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: appInfo.title,
+        description: appInfo.description,
+        images: [appInfo.link + '/favicon.ico'],
+    },
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="en">
-            <Head>
-                {/* Standard Meta Tags */}
-                <title>{appInfo.title}</title>
-                <meta name="description" content={appInfo.description} />
-
-                {/* Open Graph / Facebook Meta Tags */}
-                <meta property="og:title" content={appInfo.title} />
-                <meta property="og:description" content={appInfo.description} />
-                <meta property="og:url" content={appInfo.link} />
-                <meta property="og:type" content={appInfo.type} />
-                <meta property="og:image" content={appInfo.link + '/favicon.ico'} />
-                <meta property="og:image:width" content="1200" />
-                <meta property="og:image:height" content="630" />
-
-                {/* Twitter Meta Tags */}
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:title" content={appInfo.title} />
-                <meta name="twitter:description" content={appInfo.description} />
-                <meta name="twitter:image" content={appInfo.link + '/favicon.ico'} />
-            </Head>
             <body>
                 <ThemeProvider>
                     <LanguageProvider>

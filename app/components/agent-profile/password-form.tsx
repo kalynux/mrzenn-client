@@ -20,6 +20,7 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
         newPassword: '',
         confirmPassword: '',
     });
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const [showPasswords, setShowPasswords] = useState({
         current: false,
         new: false,
@@ -30,6 +31,7 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
 
     // Handle form input changes
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+        setErrorMessage(null);
         const { name, value } = e.target;
         setFormData({
             ...formData,
@@ -48,6 +50,7 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setErrors({});
+        setErrorMessage(null);
 
         const validation = utils.validateUpdatePasswordForm({
             password: formData.password,
@@ -61,7 +64,14 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
         }
         const { error } = await updatePassword(formData);
 
-        if (!error) {
+        if (error) {
+            setErrorMessage(
+                typeof error === 'string' && error
+                    ? error
+                    : 'Failed to update profile. Please try again.'
+            );
+        } else {
+            setIsEditing(false);
             setFormData({
                 password: '',
                 newPassword: '',
@@ -74,6 +84,7 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
         setFormData({ password: '', newPassword: '', confirmPassword: '' });
         setErrors({});
         setIsEditing(false);
+        setErrorMessage(null);
     };
 
     const togglePasswordVisibility = (field: 'current' | 'new' | 'confirm') => {
@@ -87,6 +98,12 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
                 {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
             </div>
 
+            {errorMessage && (
+                <div className={styles.errorMessage}>
+                    <span>{errorMessage}</span>
+                </div>
+            )}
+
             {isActive && (
                 <div className={styles.sectionContent}>
                     <form onSubmit={handleSubmit} className={styles.form}>
@@ -96,14 +113,10 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
                             <label className={styles.label}>Current Password *</label>
                             <div className={styles.passwordInput}>
                                 <input
+                                    name="password"
                                     type={showPasswords.current ? 'text' : 'password'}
                                     value={formData.password}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            password: e.target.value,
-                                        })
-                                    }
+                                    onChange={handleChange}
                                     disabled={!isEditing}
                                     required
                                     className={styles.input}
@@ -130,14 +143,12 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
                             <label className={styles.label}>New Password *</label>
                             <div className={styles.passwordInput}>
                                 <input
+                                    name="newPassword"
                                     type={showPasswords.new ? 'text' : 'password'}
                                     value={formData.newPassword}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, newPassword: e.target.value })
-                                    }
+                                    onChange={handleChange}
                                     disabled={!isEditing}
                                     required
-                                    minLength={8}
                                     className={styles.input}
                                 />
                                 <button
@@ -149,9 +160,6 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
                                     {showPasswords.new ? <EyeOff size={16} /> : <Eye size={16} />}
                                 </button>
                             </div>
-                            <small className={styles.helpText}>
-                                Password must be at least 8 characters long
-                            </small>
                             {errors.newPassword && (
                                 <span className={styles.errorText}>{errors.newPassword}</span>
                             )}
@@ -161,14 +169,10 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
                             <label className={styles.label}>Confirm New Password *</label>
                             <div className={styles.passwordInput}>
                                 <input
+                                    name="confirmPassword"
                                     type={showPasswords.confirm ? 'text' : 'password'}
                                     value={formData.confirmPassword}
-                                    onChange={(e) =>
-                                        setFormData({
-                                            ...formData,
-                                            confirmPassword: e.target.value,
-                                        })
-                                    }
+                                    onChange={handleChange}
                                     disabled={!isEditing}
                                     required
                                     className={styles.input}

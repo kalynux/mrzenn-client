@@ -44,6 +44,7 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
     const handleCancel = () => {
         setFormData(data);
         setIsEditing(false);
+        setErrorMessage(null);
     };
 
     const updateFee = (type: 'standard' | 'express', value: string) => {

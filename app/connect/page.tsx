@@ -11,6 +11,8 @@ import { ThemeProvider } from '../components/theme-provider';
 import AuthContainer from '../components/auth/auth-container';
 import Link from 'next/link';
 import { RoleType } from '../components/services/types/auth';
+import Image from 'next/image';
+import { appInfo } from '../data/appInfo';
 
 export default function ConnectPage() {
     const router = useRouter();
@@ -63,8 +65,15 @@ export default function ConnectPage() {
         <ThemeProvider>
             <div className={styles.connectPage}>
                 <div className={styles.container}>
-                    <div className={styles.header}>
-                        <Link href="/">
+                    <div className={styles.headerContainer}>
+                        <Link href="/" className={styles.header}>
+                            <Image
+                                src={appInfo.logo}
+                                alt={appInfo.alt}
+                                className={styles.logo}
+                                width={100}
+                                height={100}
+                            />
                             <h1 className={styles.title}>MrZenn Bot</h1>
                         </Link>
                         <p className={styles.subtitle}>Connect to your vendor dashboard</p>

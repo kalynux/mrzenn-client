@@ -18,6 +18,7 @@ export const useAuthStore = create<AuthState>()(
             isLoading: false,
             redirectPath: null,
             role: null,
+            resetToken: null,
 
             authUser: async () => {
                 set({ isLoading: true });
@@ -39,13 +40,12 @@ export const useAuthStore = create<AuthState>()(
                 }
             },
 
-            login: async (whatsapp: string, password: string) => {
-                set({ isLoading: true });
-                console.log({ role: get().role });
+            login: async (whatsapp: string, password: string, role: RoleType) => {
+                set({ isLoading: true, role: role });
 
                 try {
                     const auth = new AuthService();
-                    const user = await auth.login(whatsapp, password, get().role);
+                    const user = await auth.login(whatsapp, password, role);
 
                     set({
                         user,
@@ -60,12 +60,28 @@ export const useAuthStore = create<AuthState>()(
                 }
             },
 
-            register: async (data: RegisterUser) => {
-                set({ isLoading: true });
+            resetPassword: async (whatsapp: string, role: RoleType) => {
+                set({ isLoading: true, role: role });
 
                 try {
                     const auth = new AuthService();
-                    const user = await auth.register(data, get().role);
+                    const resetToken = await auth.resetPassword(whatsapp, role);
+                    set({ resetToken });
+                    return { error: false };
+                } catch (error) {
+                    console.error('Login error:', error);
+                    return { error: (error as Error).message };
+                } finally {
+                    set({ isLoading: false });
+                }
+            },
+
+            register: async (data: RegisterUser) => {
+                set({ isLoading: true, role: data.role });
+
+                try {
+                    const auth = new AuthService();
+                    const user = await auth.register(data);
 
                     set({
                         user,

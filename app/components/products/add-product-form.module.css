@@ -6,8 +6,19 @@
 }
 
 .header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: .75rem;
   margin-bottom: 1rem;
 }
+
+.arrowBack{
+  width: 2rem;
+  cursor: pointer;
+}
+
+.headerTitle{}
 
 .title {
   font-size: 1.2rem;

@@ -44,7 +44,7 @@ export default function Pricing({ planId }: PricingPageProps) {
     }, [planId]);
 
     const handleStartTrial = (plan: PlanType) => {
-        if (user && isAuthenticated) {
+        if (user && isAuthenticated && user.role === 'VENDOR') {
             setSelectedPlan(plan);
             setShowPaymentModal(true);
         } else {
@@ -231,7 +231,9 @@ export default function Pricing({ planId }: PricingPageProps) {
                                                             )
                                                             .replace(
                                                                 '[imagesPerProduct]',
-                                                                String(plan.options.imagesPerProduct)
+                                                                String(
+                                                                    plan.options.imagesPerProduct
+                                                                )
                                                             )
                                                             .replace(
                                                                 '[faqs]',

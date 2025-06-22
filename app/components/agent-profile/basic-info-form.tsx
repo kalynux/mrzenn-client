@@ -48,6 +48,7 @@ export default function BasicInfoForm({ data, isActive, onToggle }: BasicInfoFor
     const handleCancel = () => {
         setFormData(data);
         setIsEditing(false);
+        setErrorMessage(null);
     };
 
     return (

@@ -55,9 +55,8 @@ export default function VendorProfile() {
 
     const handleLogout = async () => {
         if (isLoading) return;
-        const { error } = await logout();
-        if (!error) return router.push('/connect?redirect=/dashboard&role=VENDOR');
-        console.log(error);
+        await logout();
+        router.push('/connect?redirect=/dashboard&role=VENDOR');
     };
 
     useEffect(() => {

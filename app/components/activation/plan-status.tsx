@@ -5,7 +5,6 @@ import { MyPlanType } from '../services/types/plans';
 import utils from '../services/utils.service';
 import styles from './plan-status.module.css';
 
-
 interface PlanStatusProps {
     userPlan: MyPlanType;
     // onStatusToggle: (userPlan: MyPlanType) => void;
@@ -85,6 +84,10 @@ export default function PlanStatus({ userPlan }: PlanStatusProps) {
                         </div>
                     </>
                 )}
+                <div className={styles.detailRow}>
+                    <span className={styles.label}>Products:</span>
+                    <span className={styles.value}>{userPlan.planId.options.products}</span>
+                </div>
 
                 <div className={styles.detailRow}>
                     <span className={styles.label}>Conversations Used:</span>

@@ -75,6 +75,24 @@ export class AuthService extends HttpService {
         }
     };
 
+    resetPassword = async (whatsapp: string, role: RoleType): Promise<string> => {
+        try {
+            const reqData: SendParams = {
+                route: 'USER',
+                method: 'POST',
+                data: { whatsapp, role },
+                backAction: backAction.resetPassword,
+            };
+
+            const { success, data, message } = await super.send(reqData);
+            if (!success) throw new Error(message);
+            console.log(data);
+            return data;
+        } catch (error) {
+            throw error;
+        }
+    };
+
     updateMyProfile = async (userData: UpdateUser, role?: RoleType | null): Promise<User> => {
         try {
             const reqData: SendParams = {

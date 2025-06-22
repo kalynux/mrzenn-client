@@ -15,17 +15,29 @@
   height: 70px;
 }
 
-.logo {
+/* .logo {
   display: flex;
   align-items: center;
-  z-index: 101;
-  text-wrap: nowrap;
-}
+} */
 
 .logoText {
   font-size: 1.5rem;
   font-weight: bold;
   margin-left: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  z-index: 101;
+  text-wrap: nowrap;
+}
+
+.logo {
+  width: 2.3rem;
+  height: 2.3rem;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
 }
 
 .nav {

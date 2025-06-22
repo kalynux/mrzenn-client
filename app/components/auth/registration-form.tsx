@@ -9,7 +9,8 @@ import { useRouter } from 'next/navigation';
 import styles from './registration-form.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import utils from '../services/utils.service';
-import { appInfo } from "@/app/data/appInfo";
+import { appInfo } from '@/app/data/appInfo';
+import { RoleType } from '../services/types/auth';
 
 export default function RegistrationForm() {
     const router = useRouter();
@@ -20,6 +21,7 @@ export default function RegistrationForm() {
         whatsapp: '',
         email: '',
         language: 'fr' as 'en' | 'fr',
+        role: role || 'VENDOR',
         address: '',
         password: '',
         confirmPassword: '',
@@ -78,7 +80,8 @@ export default function RegistrationForm() {
             address: formData.address,
             password: formData.password,
             agreeToTerms: formData.agreeToTerms,
-            ...(role === 'DELIVERY_AGENT'
+            role: formData.role,
+            ...(formData.role === 'DELIVERY_AGENT'
                 ? {
                       region: [],
                       delivery_fee: {
@@ -89,7 +92,17 @@ export default function RegistrationForm() {
         });
 
         if (!result || !result.error) {
-            router.push(redirectPath || '/dashboard');
+            router.push(
+                formData.role === 'DELIVERY_AGENT'
+                    ? redirectPath?.includes('/agent')
+                        ? redirectPath
+                        : '/agent-dashboard'
+                    : formData.role === 'VENDOR'
+                    ? redirectPath && !redirectPath.includes('/agent')
+                        ? redirectPath
+                        : '/dashboard'
+                    : '/dashboard'
+            );
         } else {
             setSubmitError(
                 typeof result.error === 'string' && result.error
@@ -219,6 +232,26 @@ export default function RegistrationForm() {
                     disabled={isLoading}
                 />
                 {errors.address && <span className={styles.fieldError}>{errors.address}</span>}
+            </div>
+            <div className={styles.inputGroup}>
+                <label htmlFor="role" className={styles.label}>
+                    Register as a*
+                </label>
+                <select
+                    id="role"
+                    name="role"
+                    value={formData.role}
+                    onChange={handleInputChange}
+                    className={styles.select}
+                    disabled={isLoading}
+                >
+                    <option className={styles.option} value="VENDOR">
+                        Vendor
+                    </option>
+                    <option className={styles.option} value="DELIVERY_AGENT">
+                        Delivery agent
+                    </option>
+                </select>
             </div>
 
             <div className={styles.inputRow}>

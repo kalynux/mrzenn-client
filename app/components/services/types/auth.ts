@@ -19,7 +19,7 @@ export interface DeliveryAgent {
     name: string;
     whatsapp: string;
     primaryPhone: string;
-    role: 'DELIVERY_AGENT';
+    role: RoleType;
     email?: string;
     language: 'en' | 'fr';
     agent_code: string;
@@ -38,7 +38,7 @@ export interface Vendor {
     name: string;
     whatsapp: string;
     primaryPhone: string;
-    role: 'VENDOR';
+    role: RoleType;
     email?: string;
     language: 'en' | 'fr';
     address: string;
@@ -52,7 +52,16 @@ export interface AuthState {
     isLoading: boolean;
     redirectPath: string | null;
     role: RoleType | null;
-    login: (whatsapp: string, password: string) => Promise<{ error: boolean | string }>;
+    resetToken: string | null;
+    login: (
+        whatsapp: string,
+        password: string,
+        role: RoleType
+    ) => Promise<{ error: boolean | string }>;
+    resetPassword: (
+        whatsapp: string,
+        role: RoleType
+    ) => Promise<{ error: boolean | string }>;
     register: (data: RegisterUser) => Promise<{ error: boolean | string }>;
     update: (data: UpdateUser) => Promise<{ error: boolean | string }>;
     updatePassword: (data: UpdatePassword) => Promise<{ error: boolean | string }>;
@@ -69,6 +78,7 @@ export interface RegisterDeliveryAgent {
     primaryPhone: string;
     email?: string;
     language: 'en' | 'fr';
+    role: RoleType;
     address: string;
     password: string;
     agreeToTerms: boolean;
@@ -82,6 +92,7 @@ export interface RegisterVendor {
     whatsapp: string;
     email?: string;
     language: 'en' | 'fr';
+    role: RoleType;
     address: string;
     password: string;
     agreeToTerms: boolean;
