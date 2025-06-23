@@ -37,7 +37,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
     const [formData, setFormData] = useState<DeliveryFormData>({
         name: initialData.name || '',
         whatsapp: initialData.tel.includes('+') ? initialData.tel : `+${initialData.tel}` || '',
-        phone: initialData.tel.includes('+') ? initialData.tel : `+${initialData.tel}`  || '',
+        phone: initialData.tel.includes('+') ? initialData.tel : `+${initialData.tel}` || '',
         address: '',
         quantity: 1,
         deliveryType: 'standard',
@@ -83,7 +83,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
             newErrors.address = 'Please provide a complete address (too short)';
         }
 
-        if (formData.quantity < 1) {
+        if (!formData.quantity || formData.quantity < 1) {
             newErrors.quantity = 'Quantity must be at least 1';
         } else if (formData.quantity > maxQuantity) {
             newErrors.quantity = `Quantity cannot exceed ${maxQuantity}`;
@@ -99,7 +99,9 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
     const calculateTotal = () => {
         const productTotal = Number(product.price) * formData.quantity;
         const deliveryFee =
-            product.deliveryAgentId && typeof product.deliveryAgentId !== 'string' && !product.hasDeliveryFee
+            product.deliveryAgentId &&
+            typeof product.deliveryAgentId !== 'string' &&
+            !product.hasDeliveryFee
                 ? product.deliveryAgentId.delivery_fee[formData.deliveryType]
                 : 0;
         return productTotal + deliveryFee;
@@ -118,12 +120,16 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
         try {
             const preparedData: DeliveryInfo = {
                 productId: product._id,
-                vendorId: typeof product.vendorId === 'string' ? product.vendorId : product.vendorId._id,
-                deliveryAgentId: typeof product.deliveryAgentId === 'string'
-                    ? product.deliveryAgentId
-                    : product.deliveryAgentId?._id || '',
+                vendorId:
+                    typeof product.vendorId === 'string' ? product.vendorId : product.vendorId._id,
+                deliveryAgentId:
+                    typeof product.deliveryAgentId === 'string'
+                        ? product.deliveryAgentId
+                        : product.deliveryAgentId?._id || '',
                 userInfo: { ...formData, lang: language },
-                whatsapp: initialData.tel.includes('+') ? initialData.tel : `+${initialData.tel}` || formData.whatsapp,
+                whatsapp: initialData.tel.includes('+')
+                    ? initialData.tel
+                    : `+${initialData.tel}` || formData.whatsapp,
             };
 
             if (!preparedData.userInfo.phone?.length) delete preparedData.userInfo.phone;
@@ -166,10 +172,6 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
             setErrors((prev) => ({ ...prev, [field]: undefined }));
             setHasError(false);
         }
-    };
-
-    const handleCloseSuccessPopup = () => {
-        setSubmissionState('idle');
     };
 
     const handleCloseErrorPopup = () => {
@@ -267,7 +269,6 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                         <input
                             type="number"
                             id="quantity"
-                            min="1"
                             max={maxQuantity}
                             value={formData.quantity}
                             onChange={(e) =>
@@ -389,7 +390,6 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
             </form>
             <SuccessPopup
                 isOpen={submissionState === 'success'}
-                onClose={handleCloseSuccessPopup}
                 whatsapp={formData.whatsapp}
                 orderDetails={orderResult || { orderCode: '', productName: '', total: 0 }}
             />

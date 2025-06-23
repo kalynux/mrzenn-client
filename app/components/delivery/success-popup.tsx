@@ -8,7 +8,6 @@ import { appInfo } from '@/app/data/appInfo';
 
 interface SuccessPopupProps {
     isOpen: boolean;
-    onClose: () => void;
     whatsapp: string;
     orderDetails: {
         orderCode: string;
@@ -19,7 +18,6 @@ interface SuccessPopupProps {
 
 export default function SuccessPopup({
     isOpen,
-    onClose,
     whatsapp,
     orderDetails,
 }: SuccessPopupProps) {
@@ -37,8 +35,7 @@ export default function SuccessPopup({
         e: React.MouseEvent<HTMLDivElement> | React.MouseEvent<HTMLButtonElement>
     ) => {
         e.stopPropagation();
-        onClose();
-        router.push('/');
+        router.replace('/');
     };
 
     return (
