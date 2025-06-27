@@ -4,6 +4,7 @@ import { useState } from 'react';
 import CommandDisplay from './command-display';
 import RequestForm from './request-form';
 import styles from './help-support.module.css';
+import { useLanguage } from '../language-provider';
 
 // Define the command data structure
 interface CommandExample {
@@ -105,15 +106,15 @@ const commandCategories = {
 };
 
 export default function HelpSupport() {
+    const { t } = useLanguage();
     const [activeCategory, setActiveCategory] = useState<string>('Basic Commands');
 
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h1>Help & Support</h1>
+                <h1>{t('help.help_support')}</h1>
                 <p>
-                    Learn how to interact with our bot using the commands below. You can also submit
-                    your request directly from this page.
+                   {t('help.learn_interact')}
                 </p>
             </div>
 

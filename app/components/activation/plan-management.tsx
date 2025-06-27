@@ -9,8 +9,10 @@ import { PlanService } from '../services/plans.service';
 import { MyPlanType, PLAN_STATUS } from '../services/types/plans';
 import PaymentModal from '../pricing/payment-modal';
 import TransactionDropdown from './transaction-dropdown';
+import { useLanguage } from '../language-provider';
 
 export default function PlanManagement() {
+     const { t } = useLanguage();
     const [userPlan, setUserPlan] = useState<MyPlanType | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -79,50 +81,53 @@ export default function PlanManagement() {
         fetchUserPlan();
     }, [fetchUserPlan]);
 
-    if (loading) {
-        return (
-            <div className={styles.planManagement}>
-                <div className={styles.loadingState}>
-                    <div className={styles.spinner}></div>
-                    <p>Loading plan information...</p>
-                </div>
-            </div>
-        );
-    }
-
-    if (error) {
-        return (
-            <div className={styles.errorContainer}>
-                <div className={styles.errorIcon}>⚠️</div>
-                <h3>Error Loading Plan</h3>
-                <p>{error}</p>
-                <button onClick={fetchUserPlan} className={styles.retryButton}>
-                    Try Again
-                </button>
-            </div>
-        );
-    }
-
-    if (!userPlan) {
-        return (
-            <div className={styles.errorContainer}>
-                <div className={styles.errorIcon}>🔖</div>
-                <h3>No Active Plans</h3>
-                <p>Please select a plan</p>
-                <button onClick={handleChangePlan} className={styles.retryButton}>
-                    Select a plan
-                </button>
-            </div>
-        );
-    }
-
+  if (loading) {
     return (
         <div className={styles.planManagement}>
-            <div className={styles.header}>
-                <h1 className={styles.title}>Current Plan</h1>
-                <p className={styles.subtitle}>Manage your plans</p>
-                {/* <div className={styles.planBadge}>{userPlan.plan_name}</div> */}
+            <div className={styles.loadingState}>
+                <div className={styles.spinner}></div>
+                <p>{t('activation.loading')}</p>
             </div>
+        </div>
+    );
+}
+
+if (error) {
+    return (
+        <div className={styles.errorContainer}>
+            <div className={styles.errorIcon}>⚠️</div>
+            <h3>{t('activation.error_loading')}</h3>
+            <p>{error}</p>
+            <button onClick={fetchUserPlan} className={styles.retryButton}>
+                {t('activation.try_again')}
+            </button>
+        </div>
+    );
+}
+
+if (!userPlan) {
+    return (
+        <div className={styles.errorContainer}>
+            <div className={styles.errorIcon}>🔖</div>
+            <h3>{t('activation.no_active_plans')}</h3>
+            <p>{t('activation.select_a_plan')}</p>
+            <button onClick={handleChangePlan} className={styles.retryButton}>
+                {t('activation.select_plan')}
+            </button>
+        </div>
+    );
+}
+
+return (
+    <div className={styles.planManagement}>
+        <div className={styles.header}>
+            <h1 className={styles.title}>{t('activation.current_plan')}</h1>
+            <p className={styles.subtitle}>{t('activation.manage_your_plans')}</p>
+            {/* <div className={styles.planBadge}>{userPlan.plan_name}</div> */}
+        </div>
+    
+
+
 
             <div className={styles.planContent}>
                 <PlanStatus

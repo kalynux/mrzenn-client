@@ -7,8 +7,10 @@ import styles from './product-page.module.css';
 import ProductDetails from '@/app/components/products/product-details/product-details';
 import { ProductType } from '@/app/components/services/types/products';
 import { ProductService } from '@/app/components/services/product.service';
+import { useLanguage } from '@/app/components/language-provider';
 
 export default function ProductPage() {
+     const { t } = useLanguage();
     const params = useParams();
     const productId = params.id as string;
 
@@ -29,7 +31,7 @@ export default function ProductPage() {
         } catch (error) {
             setError(
                 (error as Error).message ||
-                    'Failed to load product details. Please try again later.'
+                'Failed to load product details. Please try again later.'
             );
         } finally {
             setIsLoading(false);
@@ -44,7 +46,7 @@ export default function ProductPage() {
         return (
             <div className={styles.loadingContainer}>
                 <div className={styles.loadingSpinner}></div>
-                <p>Loading product details...</p>
+                <p>{t('dashboard.products.id.edit.page2.loading')}</p>
             </div>
         );
     }
@@ -52,9 +54,9 @@ export default function ProductPage() {
     if (error) {
         return (
             <div className={styles.errorContainer}>
-                <p className={styles.errorMessage}>{error}</p>
+                <p className={styles.errorMessage}>{t('dashboard.products.id.edit.page2.error')}</p>
                 <button className={styles.retryButton} onClick={fetchProductDetails}>
-                    Retry
+                    {t('dashboard.products.id.edit.page2.retry')}
                 </button>
             </div>
         );
@@ -63,13 +65,14 @@ export default function ProductPage() {
     if (!product) {
         return (
             <div className={styles.errorContainer}>
-                <p className={styles.errorMessage}>Product not found</p>
+                <p className={styles.errorMessage}>{t('dashboard.products.id.edit.page2.notFound')}</p>
                 <button className={styles.backButton} onClick={() => window.history.back()}>
-                    Back to Products
+                    {t('dashboard.products.id.edit.page2.backToProducts')}
                 </button>
             </div>
         );
     }
+
 
     return (
         <div className={styles.productPage}>

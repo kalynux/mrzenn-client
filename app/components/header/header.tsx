@@ -27,10 +27,10 @@ export default function Header() {
                 <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}>
                     <ul className={styles.navList}>
                         <li className={styles.navItem}>
-                            <Link href="/dashboard">Vendor</Link>
+                            <Link href="/dashboard">{t('vendor')}</Link>
                         </li>
                         <li className={styles.navItem}>
-                            <Link href="/agent-dashboard">Agent</Link>
+                            <Link href="/agent-dashboard">{t('agent')}</Link>
                         </li>
                         <li className={styles.navItem}>
                             <Link href="/#features">{t('nav.features')}</Link>

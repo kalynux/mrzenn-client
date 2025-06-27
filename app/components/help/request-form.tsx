@@ -4,6 +4,7 @@ import type React from 'react';
 
 import { useState, useRef, useEffect } from 'react';
 import styles from './request-form.module.css';
+import { useLanguage } from '../language-provider';
 
 interface CommandExample {
     pattern: string;
@@ -19,6 +20,7 @@ interface RequestFormProps {
 }
 
 export default function RequestForm({ commands }: RequestFormProps) {
+     const { t } = useLanguage();
     const [message, setMessage] = useState('');
     const [suggestions, setSuggestions] = useState<string[]>([]);
     const [cursorPosition, setCursorPosition] = useState(0);
@@ -123,24 +125,24 @@ export default function RequestForm({ commands }: RequestFormProps) {
 
     return (
         <div className={styles.formContainer}>
-            <h2>Submit Your Request</h2>
-            <p>How can we assist you?</p>
+            <h2>{t('help.submit_request')}</h2>
+            <p>{t('help.how_can_we_assist')}</p>
 
             <form onSubmit={handleSubmit}>
                 <div className={styles.formGroup}>
-                    <label htmlFor="name">Your name:</label>
+                    <label htmlFor="name">{t('help.your_name')}:</label>
                     <input
                         type="text"
                         id="name"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="Enter your name..."
+                        placeholder={t('help.enter_your_name')}
                         className={styles.input}
                     />
                 </div>
 
                 <div className={styles.formGroup}>
-                    <label htmlFor="message">Your Message:</label>
+                    <label htmlFor="message">{t('help.your_message')}:</label>
                     <div className={styles.textareaContainer}>
                         <textarea
                             ref={textareaRef}
@@ -149,7 +151,7 @@ export default function RequestForm({ commands }: RequestFormProps) {
                             onChange={handleMessageChange}
                             onClick={handleClick}
                             onKeyUp={handleKeyUp}
-                            placeholder="Type @ to see available commands..."
+                            placeholder={t('help.type_available_commands')}
                             className={styles.textarea}
                             rows={6}
                         />
@@ -172,21 +174,22 @@ export default function RequestForm({ commands }: RequestFormProps) {
                 </div>
 
                 <div className={styles.commandTips}>
-                    <h3>Quick Tips:</h3>
+                    <h3>{t('help.quick_tips')}:</h3>
                     <ul>
                         <li>
-                            Use <code>@product: P-XXX-NNN-XN-000</code> to specify a product
+                            {t('help.use')} <code>@product: P-XXX-NNN-XN-000</code> {t('help.specify_product')}
                         </li>
                         <li>
-                            Use <code>@help</code> to get assistance from the bot
+                            {t('help.use')} <code>@help</code> {t('help.get_assistance')}
                         </li>
                     </ul>
                 </div>
 
                 <button type="submit" className={styles.submitButton}>
-                    Chat with us
+                    {t('help.chat_with_us')}
                 </button>
             </form>
+
         </div>
     );
 }

@@ -109,20 +109,19 @@ export default function EnhancedFeatures() {
                                 </div>
                                 <div className={styles.chatMessages}>
                                     <div className={styles.messageReceived}>
-                                        How much does shipping cost?
+                                        {t('enhanced.features.shipping_cost_question')}
                                     </div>
                                     <div className={styles.messageSent}>
-                                        Shipping is free for orders over $50. For orders under $50,
-                                        shipping costs $5.99.
+                                        {t('enhanced.features.shipping_cost_response')}
                                     </div>
                                     <div className={styles.messageReceived}>
-                                        What&apos;s your return policy?
+                                        {t('enhanced.features.return_policy_question')}
                                     </div>
                                     <div className={styles.messageSent}>
-                                        We offer a 30-day return policy for all unused items in
-                                        original packaging.
+                                        {t('enhanced.features.return_policy_response')}
                                     </div>
                                 </div>
+
                             </div>
                         </div>
                     </div>

@@ -9,8 +9,10 @@ import { useRouter } from 'next/navigation';
 import styles from './login-form.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import utils from '../services/utils.service';
+import { useLanguage } from '../language-provider';
 
 export default function LoginForm() {
+     const { t } = useLanguage();
     const router = useRouter();
     const { login, isLoading, redirectPath } = useAuthStore();
     const [formData, setFormData] = useState({
@@ -30,8 +32,8 @@ export default function LoginForm() {
                     ? value.toString().startsWith('+')
                         ? value
                         : !value
-                        ? ''
-                        : `+${value}`
+                            ? ''
+                            : `+${value}`
                     : value,
         }));
 
@@ -63,13 +65,13 @@ export default function LoginForm() {
 
     return (
         <form className={styles.loginForm} onSubmit={handleSubmit}>
-            <h2 className={styles.formTitle}>Login to Your Account</h2>
+            <h2 className={styles.formTitle}>{t('auth.login.title')}</h2>
 
             {submitError && <div className={styles.errorMessage}>{submitError}</div>}
 
             <div className={styles.inputGroup}>
                 <label htmlFor="whatsapp" className={styles.label}>
-                    WhatsApp Number *
+                    {t('auth.login.whatsapp_label')}
                 </label>
                 <input
                     type="tel"
@@ -78,7 +80,7 @@ export default function LoginForm() {
                     value={formData.whatsapp}
                     onChange={handleInputChange}
                     className={`${styles.input} ${errors.whatsapp ? styles.inputError : ''}`}
-                    placeholder="+1234567890"
+                    placeholder={t('auth.login.whatsapp_placeholder')}
                     disabled={isLoading}
                 />
                 {errors.whatsapp && <span className={styles.fieldError}>{errors.whatsapp}</span>}
@@ -86,7 +88,7 @@ export default function LoginForm() {
 
             <div className={styles.inputGroup}>
                 <label htmlFor="password" className={styles.label}>
-                    Password *
+                    {t('auth.login.password_label')}
                 </label>
                 <div className={styles.passwordInputWrapper}>
                     <input
@@ -96,7 +98,7 @@ export default function LoginForm() {
                         value={formData.password}
                         onChange={handleInputChange}
                         className={`${styles.input} ${errors.password ? styles.inputError : ''}`}
-                        placeholder="Enter your password"
+                        placeholder={t('auth.login.password_placeholder')}
                         disabled={isLoading}
                     />
                     <button
@@ -104,7 +106,7 @@ export default function LoginForm() {
                         className={styles.passwordToggle}
                         onClick={() => setShowPassword(!showPassword)}
                         tabIndex={-1}
-                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        aria-label={showPassword ? t('auth.login.hide_password') : t('auth.login.show_password')}
                     >
                         {showPassword ? (
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -140,14 +142,15 @@ export default function LoginForm() {
             </div>
 
             <button type="submit" className={styles.submitButton} disabled={isLoading}>
-                {isLoading ? <span className={styles.buttonSpinner}></span> : 'Login'}
+                {isLoading ? <span className={styles.buttonSpinner}></span> : t('auth.login.submit')}
             </button>
 
             <div className={styles.forgotPassword}>
                 <a href="#" className={styles.link}>
-                    Forgot your password?
+                    {t('auth.login.forgot_password')}
                 </a>
             </div>
         </form>
     );
+
 }

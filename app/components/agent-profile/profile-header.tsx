@@ -8,6 +8,7 @@ import styles from './profile-header.module.css';
 import Image from 'next/image';
 import { DeliveryAgent } from '../services/types/auth';
 import { useAuthStore } from '@/app/store/useAuthStore';
+import { useLanguage } from '../language-provider';
 
 // interface AgentData {
 //     name: string;
@@ -23,6 +24,7 @@ import { useAuthStore } from '@/app/store/useAuthStore';
 // }
 
 export default function ProfileHeader() {
+     const { t } = useLanguage();
     const { user, isLoading } = useAuthStore();
     const [imageError, setImageError] = useState(false);
 
@@ -84,52 +86,50 @@ export default function ProfileHeader() {
                 <div className={styles.statusSection}>
                     {(user as DeliveryAgent).isVerify && (
                         <div
-                            className={`${styles.statusBadge} ${
-                                (user as DeliveryAgent).isVerify
+                            className={`${styles.statusBadge} ${(user as DeliveryAgent).isVerify
                                     ? styles.verified
                                     : styles.unverified
-                            }`}
+                                }`}
                         >
                             {(user as DeliveryAgent).isVerify ? (
                                 <>
                                     <CheckCircle size={16} />
-                                    Verified
+                                    {t('agent-profile.verified')}
                                 </>
                             ) : (
                                 <>
                                     <XCircle size={16} />
-                                    Unverified
+                                    {t('agent-profile.unverified')}
                                 </>
                             )}
                         </div>
                     )}
 
                     <div
-                        className={`${styles.statusBadge} ${
-                            user.isActive ? styles.active : styles.inactive
-                        }`}
+                        className={`${styles.statusBadge} ${user.isActive ? styles.active : styles.inactive
+                            }`}
                     >
-                        {user.isActive ? 'Active' : 'Inactive'}
+                        {user.isActive ? t('agent-profile.active') : t('agent-profile.inactive')}
                     </div>
 
                     <div
-                        className={`${styles.statusBadge} ${
-                            (user as DeliveryAgent).isPublic ? styles.public : styles.private
-                        }`}
+                        className={`${styles.statusBadge} ${(user as DeliveryAgent).isPublic ? styles.public : styles.private
+                            }`}
                     >
                         {(user as DeliveryAgent).isPublic ? (
                             <>
                                 <Eye size={16} />
-                                Public
+                                {t('agent-profile.public')}
                             </>
                         ) : (
                             <>
                                 <EyeOff size={16} />
-                                Private
+                                {t('agent-profile.private')}
                             </>
                         )}
                     </div>
                 </div>
+
             </div>
         </div>
     );

@@ -5,8 +5,10 @@ import ConversationItem from './conversation-item';
 import styles from './activity-tracker.module.css';
 import { GroupedConversations } from '../services/types/activity';
 import { ActivityService } from '../services/activity.service';
+import { useLanguage } from '../language-provider';
 
 export default function ActivityTracker() {
+     const { t } = useLanguage();
     const [conversations, setConversations] = useState<GroupedConversations[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -34,44 +36,45 @@ export default function ActivityTracker() {
     }, [fetchConversations]);
 
     return (
-        <div className={styles.activityTracker}>
-            <div className={styles.header}>
-                <h1 className={styles.title}>Conversation Tracking</h1>
-                <p className={styles.subtitle}>Monitor customer conversations with MrZenn bot</p>
-            </div>
-
-            {isLoading ? (
-                <div className={styles.loadingContainer}>
-                    <div className={styles.loadingSpinner}></div>
-                    <p>Loading conversations...</p>
-                </div>
-            ) : error ? (
-                <div className={styles.errorContainer}>
-                    <p className={styles.errorMessage}>{error}</p>
-                    <button className={styles.retryButton} onClick={fetchConversations}>
-                        Retry
-                    </button>
-                </div>
-            ) : (
-                <div className={styles.conversationsList}>
-                    {conversations.length === 0 ? (
-                        <div className={styles.emptyState}>
-                            <p>No conversations found</p>
-                        </div>
-                    ) : (
-                        conversations.map((conversation) => (
-                            <ConversationItem
-                                key={conversation.lastConversationId}
-                                conversation={conversation}
-                                onToggle={(whatsapp: string) =>
-                                    setIsExpanded(whatsapp === isExpanded ? null : whatsapp)
-                                }
-                                expand={isExpanded}
-                            />
-                        ))
-                    )}
-                </div>
-            )}
+    <div className={styles.activityTracker}>
+        <div className={styles.header}>
+            <h1 className={styles.title}>{t('activity-tracker.conversation_tracking')}</h1>
+            <p className={styles.subtitle}>{t('activity-tracker.monitor_customer_conversations')}</p>
         </div>
-    );
+
+        {isLoading ? (
+            <div className={styles.loadingContainer}>
+                <div className={styles.loadingSpinner}></div>
+                <p>{t('activity-tracker.loading_conversations')}</p>
+            </div>
+        ) : error ? (
+            <div className={styles.errorContainer}>
+                <p className={styles.errorMessage}>{error}</p>
+                <button className={styles.retryButton} onClick={fetchConversations}>
+                    {t('activity-tracker.retry')}
+                </button>
+            </div>
+        ) : (
+            <div className={styles.conversationsList}>
+                {conversations.length === 0 ? (
+                    <div className={styles.emptyState}>
+                        <p>{t('activity-tracker.no_conversations_found')}</p>
+                    </div>
+                ) : (
+                    conversations.map((conversation) => (
+                        <ConversationItem
+                            key={conversation.lastConversationId}
+                            conversation={conversation}
+                            onToggle={(whatsapp: string) =>
+                                setIsExpanded(whatsapp === isExpanded ? null : whatsapp)
+                            }
+                            expand={isExpanded}
+                        />
+                    ))
+                )}
+            </div>
+        )}
+    </div>
+);
+
 }

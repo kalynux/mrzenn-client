@@ -5,8 +5,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './dashboard-sidebar.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
+import { useLanguage } from '../language-provider';
 
 export default function DashboardSidebar() {
+     const { t } = useLanguage();
     const pathname = usePathname();
     const [isCollapsed, setIsCollapsed] = useState(false);
     const sidebarRef = useRef<HTMLDivElement>(null);
@@ -123,7 +125,7 @@ export default function DashboardSidebar() {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            {!isCollapsed && <span>Products</span>}
+                            {!isCollapsed && <span>{t('dashboard.products')}</span>}
                         </Link>
                     </li>
                     <li onClick={mediaQuery && mediaQuery.matches ? toggleSidebar : () => {}}>
@@ -142,7 +144,7 @@ export default function DashboardSidebar() {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            {!isCollapsed && <span>Activity</span>}
+                            {!isCollapsed && <span>{t('dashboard.activity')}</span>}
                         </Link>
                     </li>
                     <li onClick={mediaQuery && mediaQuery.matches ? toggleSidebar : () => {}}>
@@ -168,7 +170,7 @@ export default function DashboardSidebar() {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            {!isCollapsed && <span>Plans</span>}
+                            {!isCollapsed && <span>{t('dashboard.plans')}</span>}
                         </Link>
                     </li>
                     <li onClick={mediaQuery && mediaQuery.matches ? toggleSidebar : () => {}}>
@@ -194,7 +196,7 @@ export default function DashboardSidebar() {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            {!isCollapsed && <span>Profile</span>}
+                            {!isCollapsed && <span>{t('dashboard.profile')}</span>}
                         </Link>
                     </li>
                 </ul>
@@ -218,7 +220,7 @@ export default function DashboardSidebar() {
                             strokeLinejoin="round"
                         />
                     </svg>
-                    {!isCollapsed && <span>Logout</span>}
+                    {!isCollapsed && <span>{t('dashboard.logout')}</span>}
                 </Link>
             </div>
         </aside>

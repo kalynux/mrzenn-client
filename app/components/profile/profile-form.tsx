@@ -5,6 +5,7 @@ import { useState, type FormEvent, type ChangeEvent } from 'react';
 import styles from './profile-form.module.css';
 import { UpdateUser, User } from '../services/types/auth';
 import utils from '../services/utils.service';
+import { useLanguage } from '../language-provider';
 
 interface ProfileFormProps {
     profileData: User;
@@ -13,6 +14,7 @@ interface ProfileFormProps {
 }
 
 export default function ProfileForm({ profileData, onSubmit, isLoading }: ProfileFormProps) {
+     const { t } = useLanguage();
     const [formData, setFormData] = useState<User>(profileData);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -101,125 +103,126 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
         }
     };
 
-    return (
-        <form className={styles.form} onSubmit={handleSubmit}>
-            <div className={styles.formGrid}>
-                <div className={styles.formGroup}>
-                    <label htmlFor="name" className={styles.label}>
-                        Name <span className={styles.required}>*</span>
-                    </label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
-                        placeholder="Enter your full name"
-                        disabled={isLoading}
-                    />
-                    {errors.name && <span className={styles.errorText}>{errors.name}</span>}
-                </div>
-
-                <div className={styles.formGroup}>
-                    <label htmlFor="primaryPhone" className={styles.label}>
-                        Primary Phone <span className={styles.required}>*</span>
-                    </label>
-                    <input
-                        type="tel"
-                        id="primaryPhone"
-                        name="primaryPhone"
-                        value={formData.primaryPhone}
-                        onChange={handleChange}
-                        className={`${styles.input} ${
-                            errors.primaryPhone ? styles.inputError : ''
-                        }`}
-                        placeholder="e.g. +1234567890"
-                        disabled={isLoading}
-                    />
-                    {errors.primaryPhone && (
-                        <span className={styles.errorText}>{errors.primaryPhone}</span>
-                    )}
-                </div>
-
-                <div className={styles.formGroup}>
-                    <label htmlFor="whatsapp" className={styles.label}>
-                        WhatsApp Number <span className={styles.required}>*</span>
-                    </label>
-                    <input
-                        type="tel"
-                        id="whatsapp"
-                        name="whatsapp"
-                        value={formData.whatsapp}
-                        onChange={handleChange}
-                        className={`${styles.input} ${errors.whatsapp ? styles.inputError : ''}`}
-                        placeholder="e.g. +1234567890"
-                        disabled={isLoading}
-                    />
-                    {errors.whatsapp && <span className={styles.errorText}>{errors.whatsapp}</span>}
-                </div>
-
-                <div className={styles.formGroup}>
-                    <label htmlFor="email" className={styles.label}>
-                        Email Address
-                    </label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        className={`${styles.input} ${errors.email ? styles.inputError : ''}`}
-                        placeholder="your.email@example.com"
-                        disabled={isLoading}
-                    />
-                    {errors.email && <span className={styles.errorText}>{errors.email}</span>}
-                </div>
+   return (
+    <form className={styles.form} onSubmit={handleSubmit}>
+        <div className={styles.formGrid}>
+            <div className={styles.formGroup}>
+                <label htmlFor="name" className={styles.label}>
+                    {t('profile.profile-form.name')} <span className={styles.required}>*</span>
+                </label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
+                    placeholder={t('profile.profile-form.enterFullName')}
+                    disabled={isLoading}
+                />
+                {errors.name && <span className={styles.errorText}>{errors.name}</span>}
             </div>
 
             <div className={styles.formGroup}>
-                <label htmlFor="address" className={styles.label}>
-                    Address <span className={styles.required}>*</span>
+                <label htmlFor="primaryPhone" className={styles.label}>
+                    {t('profile.profile-form.primaryPhone')} <span className={styles.required}>*</span>
                 </label>
-                <textarea
-                    id="address"
-                    name="address"
-                    value={formData.address}
+                <input
+                    type="tel"
+                    id="primaryPhone"
+                    name="primaryPhone"
+                    value={formData.primaryPhone}
                     onChange={handleChange}
-                    className={`${styles.textarea} ${errors.address ? styles.inputError : ''}`}
-                    placeholder="Enter your full address"
-                    rows={3}
+                    className={`${styles.input} ${
+                        errors.primaryPhone ? styles.inputError : ''
+                    }`}
+                    placeholder={t('profile.profile-form.examplePhone')}
                     disabled={isLoading}
-                ></textarea>
-                {errors.address && <span className={styles.errorText}>{errors.address}</span>}
+                />
+                {errors.primaryPhone && (
+                    <span className={styles.errorText}>{errors.primaryPhone}</span>
+                )}
             </div>
 
             <div className={styles.formGroup}>
-                <label htmlFor="language" className={styles.label}>
-                    Preferred Language *
+                <label htmlFor="whatsapp" className={styles.label}>
+                    {t('profile.profile-form.whatsapp')} <span className={styles.required}>*</span>
                 </label>
-                <select
-                    id="language"
-                    name="language"
-                    value={formData.language}
+                <input
+                    type="tel"
+                    id="whatsapp"
+                    name="whatsapp"
+                    value={formData.whatsapp}
                     onChange={handleChange}
-                    className={styles.select}
+                    className={`${styles.input} ${errors.whatsapp ? styles.inputError : ''}`}
+                    placeholder={t('profile.profile-form.examplePhone')}
                     disabled={isLoading}
-                >
-                    <option className={styles.option} value="fr">
-                        Français
-                    </option>
-                    <option className={styles.option} value="en">
-                        English
-                    </option>
-                </select>
+                />
+                {errors.whatsapp && <span className={styles.errorText}>{errors.whatsapp}</span>}
             </div>
 
-            <div className={styles.formActions}>
-                <button type="submit" className={styles.submitButton} disabled={isLoading}>
-                    {isLoading ? 'Saving...' : 'Save Changes'}
-                </button>
+            <div className={styles.formGroup}>
+                <label htmlFor="email" className={styles.label}>
+                    {t('profile.profile-form.email')}
+                </label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className={`${styles.input} ${errors.email ? styles.inputError : ''}`}
+                    placeholder={t('profile.profile-form.exampleEmail')}
+                    disabled={isLoading}
+                />
+                {errors.email && <span className={styles.errorText}>{errors.email}</span>}
             </div>
-        </form>
-    );
+        </div>
+
+        <div className={styles.formGroup}>
+            <label htmlFor="address" className={styles.label}>
+                {t('profile.profile-form.address')} <span className={styles.required}>*</span>
+            </label>
+            <textarea
+                id="address"
+                name="address"
+                value={formData.address}
+                onChange={handleChange}
+                className={`${styles.textarea} ${errors.address ? styles.inputError : ''}`}
+                placeholder={t('profile.profile.form.enterFullAddress')}
+                rows={3}
+                disabled={isLoading}
+            ></textarea>
+            {errors.address && <span className={styles.errorText}>{errors.address}</span>}
+        </div>
+
+        <div className={styles.formGroup}>
+            <label htmlFor="language" className={styles.label}>
+                {t('profile.profile-form.preferredLanguage')} *
+            </label>
+            <select
+                id="language"
+                name="language"
+                value={formData.language}
+                onChange={handleChange}
+                className={styles.select}
+                disabled={isLoading}
+            >
+                <option className={styles.option} value="fr">
+                    {t('profile.profile-form.french')}
+                </option>
+                <option className={styles.option} value="en">
+                    {t('profile.profile-form.english')}
+                </option>
+            </select>
+        </div>
+
+        <div className={styles.formActions}>
+            <button type="submit" className={styles.submitButton} disabled={isLoading}>
+                {isLoading ? t('profile.profile-form.saving') : t('profile.profile-form.saveChanges')}
+            </button>
+        </div>
+    </form>
+);
+
 }

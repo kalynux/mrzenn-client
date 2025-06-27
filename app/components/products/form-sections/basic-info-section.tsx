@@ -8,6 +8,7 @@ import styles from '../add-product-form.module.css';
 import Image from 'next/image';
 import { UserPlanLimitType } from '../../services/types/plans';
 import { ProductFormDataType } from "../../services/types/products";
+import { useLanguage } from '../../language-provider';
 
 interface BasicInfoSectionProps {
     formData: ProductFormDataType;
@@ -22,6 +23,7 @@ export default function BasicInfoSection({
     errors,
     planLimit,
 }: BasicInfoSectionProps) {
+     const { t } = useLanguage();
     const mainImageInputRef = useRef<HTMLInputElement>(null);
     const galleryInputRef = useRef<HTMLInputElement>(null);
     const [dragActive, setDragActive] = useState(false);
@@ -119,73 +121,158 @@ export default function BasicInfoSection({
     };
 
     return (
-        <div className={styles.formSection}>
-            <h2 className={styles.sectionTitle}>Basic Information</h2>
+    <div className={styles.formSection}>
+        <h2 className={styles.sectionTitle}>{t('products.form-sections.basic_information')}</h2>
 
-            <div className={styles.formGroup}>
-                <label htmlFor="name" className={styles.label}>
-                    Product Name <span className={styles.required}>*</span>
-                </label>
+        <div className={styles.formGroup}>
+            <label htmlFor="name" className={styles.label}>
+                {t('products.form-sections.product_name')} <span className={styles.required}>*</span>
+            </label>
+            <input
+                type="text"
+                id="name"
+                className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
+                value={formData.name}
+                onChange={(e) => onChange('name', e.target.value)}
+                placeholder={t('products.form-sections.enter_product_name')}
+            />
+            {errors.name && <span className={styles.errorText}>{errors.name}</span>}
+        </div>
+
+        <div className={styles.formGroup}>
+            <label htmlFor="price" className={styles.label}>
+                {t('products.form-sections.price')} (FCFA)
+            </label>
+            <input
+                type="number"
+                id="price"
+                className={styles.input}
+                value={formData.price || ''}
+                onChange={(e) => onChange('price', e.target.value)}
+                placeholder={t('products.form-sections.enter_price')} 
+                min="10"
+                step="500"
+            />
+            {errors.price && <span className={styles.errorText}>{errors.price}</span>}
+        </div>
+
+        <div className={styles.formGroup}>
+            <label className={styles.label}>
+                {t('products.form-sections.main_product_image')} <span className={styles.required}>*</span>
+            </label>
+            <div
+                className={`${styles.imageUpload} ${dragActive ? styles.dragActive : ''} ${
+                    errors.image ? styles.inputError : ''
+                }`}
+                onClick={() => mainImageInputRef.current?.click()}
+                onDragEnter={handleDrag}
+                onDragOver={handleDrag}
+                onDragLeave={handleDrag}
+                onDrop={handleDrop}
+            >
+                {formData.imagePreview ? (
+                    <div className={styles.imagePreviewContainer}>
+                        <Image
+                            src={formData.imagePreview || '/placeholder.svg'}
+                            alt={t('products.form-sections.product_preview')}
+                            className={styles.imagePreview}
+                            width={100}
+                            height={100}
+                        />
+                        <button
+                            type="button"
+                            className={styles.removeImageButton}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onChange('image', null);
+                                onChange('imagePreview', '');
+                            }}
+                        >
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path
+                                    d="M18 6L6 18M6 6l12 12"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+                ) : (
+                    <div className={styles.uploadPlaceholder}>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                        <span>{t('products.form-sections.click_or_drag_to_upload')}</span>
+                    </div>
+                )}
                 <input
-                    type="text"
-                    id="name"
-                    className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
-                    value={formData.name}
-                    onChange={(e) => onChange('name', e.target.value)}
-                    placeholder="Enter product name"
+                    type="file"
+                    ref={mainImageInputRef}
+                    className={styles.fileInput}
+                    onChange={handleImageUpload}
+                    accept="image/*"
                 />
-                {errors.name && <span className={styles.errorText}>{errors.name}</span>}
             </div>
+            {errors.image && <span className={styles.errorText}>{errors.image}</span>}
+        </div>
 
-            <div className={styles.formGroup}>
-                <label htmlFor="price" className={styles.label}>
-                    Price (FCFA)
-                </label>
-                <input
-                    type="number"
-                    id="price"
-                    className={styles.input}
-                    value={formData.price || ''}
-                    onChange={(e) => onChange('price', e.target.value)}
-                    placeholder="Enter price in FCFA"
-                    min="10"
-                    step="500"
-                />
-                {errors.price && <span className={styles.errorText}>{errors.price}</span>}
-                {/* <p className={styles.helpText}>Leave blank if price varies or is negotiable</p> */}
-            </div>
-
-            <div className={styles.formGroup}>
-                <label className={styles.label}>
-                    Main Product Image <span className={styles.required}>*</span>
-                </label>
+        <div className={styles.formGroup}>
+            <label className={styles.label}>{t('products.form-sections.gallery_images')}</label>
+            {!!maxLenthUploadable && (
                 <div
-                    className={`${styles.imageUpload} ${dragActive ? styles.dragActive : ''} ${
-                        errors.image ? styles.inputError : ''
-                    }`}
-                    onClick={() => mainImageInputRef.current?.click()}
-                    onDragEnter={handleDrag}
-                    onDragOver={handleDrag}
-                    onDragLeave={handleDrag}
-                    onDrop={handleDrop}
+                    className={styles.galleryUpload}
+                    onClick={() => galleryInputRef.current?.click()}
                 >
-                    {formData.imagePreview ? (
-                        <div className={styles.imagePreviewContainer}>
+                    <div className={styles.uploadPlaceholder}>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                        <span>{t('products.form-sections.click_to_add_images')}</span>
+                    </div>
+                    <input
+                        type="file"
+                        ref={galleryInputRef}
+                        className={styles.fileInput}
+                        onChange={handleGalleryUpload}
+                        accept="image/*"
+                        multiple
+                    />
+                </div>
+            )}
+
+            {formData.galleryPreviews.length > 0 && (
+                <div className={styles.galleryPreviewGrid}>
+                    {formData.galleryPreviews.map((preview, index) => (
+                        <div key={index} className={styles.galleryPreviewItem}>
                             <Image
-                                src={formData.imagePreview || '/placeholder.svg'}
-                                alt="Product preview"
-                                className={styles.imagePreview}
+                                src={preview || '/placeholder.svg'}
+                                alt={`${t('products.form-sections.gallery')} ${index + 1}`}
+                                className={styles.galleryPreviewImage}
                                 width={100}
                                 height={100}
                             />
                             <button
                                 type="button"
-                                className={styles.removeImageButton}
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    onChange('image', null);
-                                    onChange('imagePreview', '');
-                                }}
+                                className={styles.removeGalleryButton}
+                                onClick={() => handleRemoveGalleryImage(index)}
                             >
                                 <svg
                                     viewBox="0 0 24 24"
@@ -202,143 +289,46 @@ export default function BasicInfoSection({
                                 </svg>
                             </button>
                         </div>
-                    ) : (
-                        <div className={styles.uploadPlaceholder}>
-                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </svg>
-                            <span>Click or drag to upload main product image</span>
-                        </div>
-                    )}
-                    <input
-                        type="file"
-                        ref={mainImageInputRef}
-                        className={styles.fileInput}
-                        onChange={handleImageUpload}
-                        accept="image/*"
-                    />
+                    ))}
                 </div>
-                {errors.image && <span className={styles.errorText}>{errors.image}</span>}
-            </div>
-
-            <div className={styles.formGroup}>
-                <label className={styles.label}>Gallery Images (Optional)</label>
-                {!!maxLenthUploadable && (
-                    <div
-                        className={styles.galleryUpload}
-                        onClick={() => galleryInputRef.current?.click()}
-                    >
-                        <div className={styles.uploadPlaceholder}>
-                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </svg>
-                            <span>Click to add more product images</span>
-                        </div>
-                        <input
-                            type="file"
-                            ref={galleryInputRef}
-                            className={styles.fileInput}
-                            onChange={handleGalleryUpload}
-                            accept="image/*"
-                            multiple
-                        />
-                    </div>
-                )}
-
-                {formData.galleryPreviews.length > 0 && (
-                    <div className={styles.galleryPreviewGrid}>
-                        {formData.galleryPreviews.map((preview, index) => (
-                            <div key={index} className={styles.galleryPreviewItem}>
-                                <Image
-                                    src={preview || '/placeholder.svg'}
-                                    alt={`Gallery ${index + 1}`}
-                                    className={styles.galleryPreviewImage}
-                                    width={100}
-                                    height={100}
-                                />
-                                <button
-                                    type="button"
-                                    className={styles.removeGalleryButton}
-                                    onClick={() => handleRemoveGalleryImage(index)}
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <path
-                                            d="M18 6L6 18M6 6l12 12"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </button>
-                            </div>
-                        ))}
-                    </div>
-                )}
-                {internError && <span className={styles.errorText}>{internError}</span>}
-            </div>
-
-            <div className={styles.formGroup}>
-                <label htmlFor="description" className={styles.label}>
-                    Product Description <span className={styles.required}>*</span>
-                </label>
-                {/* <textarea
-          id="description"
-          className={`${styles.textarea} ${errors.description ? styles.inputError : ""}`}
-          value={formData.description}
-          onChange={(e) => onChange("description", e.target.value)}
-          placeholder="Enter detailed product description"
-          rows={5}
-        ></textarea> */}
-                <WhatsAppRichEditor
-                    value={formData.description}
-                    onChange={(value) => onChange('description', value)}
-                    placeholder="Enter detailed product description with WhatsApp formatting"
-                    error={!!errors.description}
-                    rows={5}
-                />
-                {errors.description && (
-                    <span className={styles.errorText}>{errors.description}</span>
-                )}
-                {/* <p className={styles.helpText}>
-                    Format your text using WhatsApp styling: *bold*, _italic_, ~strikethrough~, and
-                    more
-                </p> */}
-            </div>
-
-            <div className={styles.formGroup}>
-                <div className={styles.checkboxGroup}>
-                    <input
-                        type="checkbox"
-                        id="hasDeliveryFee"
-                        checked={formData.hasDeliveryFee}
-                        onChange={(e) => onChange('hasDeliveryFee', e.target.checked)}
-                        className={styles.checkbox}
-                    />
-                    <label htmlFor="hasDeliveryFee" className={styles.checkboxLabel}>
-                        Price includes delivery fee
-                    </label>
-                </div>
-                <p className={styles.helpText}>
-                    If selected, the product will be FREE for delivery.
-                </p>
-            </div>
+            )}
+            {internError && <span className={styles.errorText}>{internError}</span>}
         </div>
-    );
+
+        <div className={styles.formGroup}>
+            <label htmlFor="description" className={styles.label}>
+                {t('products.form-sections.product_description')} <span className={styles.required}>*</span>
+            </label>
+            <WhatsAppRichEditor
+                value={formData.description}
+                onChange={(value) => onChange('description', value)}
+                placeholder={t('products.form-sections.enter_description')}
+                error={!!errors.description}
+                rows={5}
+            />
+            {errors.description && (
+                <span className={styles.errorText}>{errors.description}</span>
+            )}
+        </div>
+
+        <div className={styles.formGroup}>
+            <div className={styles.checkboxGroup}>
+                <input
+                    type="checkbox"
+                    id="hasDeliveryFee"
+                    checked={formData.hasDeliveryFee}
+                    onChange={(e) => onChange('hasDeliveryFee', e.target.checked)}
+                    className={styles.checkbox}
+                />
+                <label htmlFor="hasDeliveryFee" className={styles.checkboxLabel}>
+                    {t('products.form-sections.price_includes_delivery_fee')}
+                </label>
+            </div>
+            <p className={styles.helpText}>
+                {t('products.form-sections.delivery_fee_help')}
+            </p>
+        </div>
+    </div>
+);
+
 }

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import styles from './transaction-card.module.css';
 import { PAYMENT_STATUS, PaymentStatusCheckType, TransactionType } from '../services/types/plans';
 import { PlanService } from '../services/plans.service';
+import { useLanguage } from '../language-provider';
 
 interface TransactionCardProps {
     transaction: TransactionType;
@@ -11,6 +12,7 @@ interface TransactionCardProps {
 }
 
 export default function TransactionCard({ transaction, onStatusUpdate }: TransactionCardProps) {
+     const { t } = useLanguage();
     const [checking, setChecking] = useState(false);
     const [lastChecked, setLastChecked] = useState<Date | null>(null);
 
@@ -94,42 +96,44 @@ export default function TransactionCard({ transaction, onStatusUpdate }: Transac
                             {transaction.status}
                         </span>
                     </div>
-                    <div className={styles.transactionId}>
-                        <span className={styles.label}>Transaction ID:</span>
-                        <span className={styles.value}>{transaction.transactionId}</span>
-                    </div>
-                </div>
-            </div>
+        <div className={styles.transactionId}>
+    <span className={styles.label}>{t('activation.transaction_id')}:</span>
+    <span className={styles.value}>{transaction.transactionId}</span>
+</div>
+</div>
+</div>
 
-            <div className={styles.cardBody}>
-                <div className={styles.amountSection}>
-                    <span className={styles.paymentMethod}>{transaction.paymentMethod}</span> •{' '}
-                    <span className={styles.amount}>{formatAmount(transaction.amount)}</span>
-                </div>
+<div className={styles.cardBody}>
+    <div className={styles.amountSection}>
+        <span className={styles.paymentMethod}>{transaction.paymentMethod}</span> •{' '}
+        <span className={styles.amount}>{formatAmount(transaction.amount)}</span>
+    </div>
 
-                {canCheckStatus && (
-                    <div className={styles.statusCheck}>
-                        <button
-                            className={styles.checkButton}
-                            onClick={handleCheckStatus}
-                            disabled={checking}
-                        >
-                            {checking ? (
-                                <>
-                                    <div className={styles.spinner}></div>
-                                    Checking...
-                                </>
-                            ) : (
-                                'Check Status'
-                            )}
-                        </button>
-                        {lastChecked && (
-                            <span className={styles.lastChecked}>
-                                Last checked: {formatDate(lastChecked)}
-                            </span>
-                        )}
-                    </div>
+    {canCheckStatus && (
+        <div className={styles.statusCheck}>
+            <button
+                className={styles.checkButton}
+                onClick={handleCheckStatus}
+                disabled={checking}
+            >
+                {checking ? (
+                    <>
+                        <div className={styles.spinner}></div>
+                        {t('activation.checking')}...
+                    </>
+                ) : (
+                    t('activation.check_status')
                 )}
+            </button>
+            {lastChecked && (
+                <span className={styles.lastChecked}>
+                    {t('activation.last_checked')}: {formatDate(lastChecked)}
+                </span>
+            )}
+        </div>
+    )}
+
+
             </div>
         </div>
     );

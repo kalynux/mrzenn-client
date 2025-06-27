@@ -13,6 +13,7 @@ interface PlanStatusProps {
 }
 
 export default function PlanStatus({ userPlan }: PlanStatusProps) {
+     const { t } = useLanguage();
     const isActive = userPlan.status === 'ACTIVE';
     const isAutoPlan = userPlan.plan_type.toUpperCase() === 'AUTO';
     const usagePercentage = (userPlan.conversations / userPlan.planId.conversation_limit) * 100;
@@ -52,78 +53,78 @@ export default function PlanStatus({ userPlan }: PlanStatusProps) {
                 </button> */}
             </div>
 
-            <div className={styles.planDetails}>
-                <div className={styles.detailRow}>
-                    <span className={styles.label}>Price:</span>
-                    <span className={styles.value}>
-                        {utils.formatCurrency(userPlan.price, language)} /{' '}
-                        {isAutoPlan ? 'Conversation' : 'Month'}
-                    </span>
-                </div>
+        <div className={styles.planDetails}>
+    <div className={styles.detailRow}>
+        <span className={styles.label}>{t('activation.price')}:</span>
+        <span className={styles.value}>
+            {utils.formatCurrency(userPlan.price, language)} / {isAutoPlan ? t('activation.conversation') : t('activation.month')}
+        </span>
+    </div>
 
-                {isAutoPlan && userPlan.planId.interaction && (
-                    <>
-                        {Object.keys(userPlan.planId.interaction).length &&
-                            Object.keys(userPlan.planId.interaction).map((key) => (
-                                <div className={styles.detailRow} key={key}>
-                                    <span className={styles.label}>Interation:</span>
-                                    <span className={styles.value}>
-                                        {utils.formatCurrency(
-                                            userPlan.planId.interaction?.[key] ?? 0,
-                                            language
-                                        )}{' '}
-                                        / {key}
-                                    </span>
-                                </div>
-                            ))}
-
-                        <div className={styles.detailRow}>
-                            <span className={styles.label}>Balance:</span>
-                            <span className={styles.value}>
-                                {utils.formatCurrency(userPlan.balance, language)}
-                            </span>
-                        </div>
-                    </>
-                )}
-
-                <div className={styles.detailRow}>
-                    <span className={styles.label}>Conversations Used:</span>
-                    <span className={styles.value}>
-                        {userPlan.conversations} /{' '}
-                        {userPlan.planId.conversation_limit > 0
-                            ? userPlan.planId.conversation_limit
-                            : 'Infinite'}
-                    </span>
-                </div>
-
-                {daysUntilExpiry !== null && (
-                    <div className={styles.detailRow}>
-                        <span className={styles.label}>Days Until Renewal:</span>
-                        <span
-                            className={`${styles.value} ${
-                                daysUntilExpiry <= 7 ? styles.warning : ''
-                            }`}
-                        >
-                            {daysUntilExpiry} days
+    {isAutoPlan && userPlan.planId.interaction && (
+        <>
+            {Object.keys(userPlan.planId.interaction).length &&
+                Object.keys(userPlan.planId.interaction).map((key) => (
+                    <div className={styles.detailRow} key={key}>
+                        <span className={styles.label}>{t('activation.interaction')}:</span>
+                        <span className={styles.value}>
+                            {utils.formatCurrency(
+                                userPlan.planId.interaction?.[key] ?? 0,
+                                language
+                            )}{' '}
+                            / {key}
                         </span>
                     </div>
-                )}
-            </div>
+                ))}
 
-            {!isAutoPlan && (
-                <div className={styles.usageBar}>
-                    <div className={styles.usageLabel}>
-                        <span>Usage: {usagePercentage.toFixed(1)}%</span>
-                        <span>{remainingConversations} remaining</span>
-                    </div>
-                    <div className={styles.progressBar}>
-                        <div
-                            className={styles.progressFill}
-                            style={{ width: `${Math.min(usagePercentage, 100)}%` }}
-                        />
-                    </div>
-                </div>
-            )}
+            <div className={styles.detailRow}>
+                <span className={styles.label}>{t('activation.balance')}:</span>
+                <span className={styles.value}>
+                    {utils.formatCurrency(userPlan.balance, language)}
+                </span>
+            </div>
+        </>
+    )}
+
+    <div className={styles.detailRow}>
+        <span className={styles.label}>{t('activation.conversations_used')}:</span>
+        <span className={styles.value}>
+            {userPlan.conversations} /{' '}
+            {userPlan.planId.conversation_limit > 0
+                ? userPlan.planId.conversation_limit
+                : t('activation.infinite')}
+        </span>
+    </div>
+
+    {daysUntilExpiry !== null && (
+        <div className={styles.detailRow}>
+            <span className={styles.label}>{t('activation.days_until_renewal')}:</span>
+            <span
+                className={`${styles.value} ${
+                    daysUntilExpiry <= 7 ? styles.warning : ''
+                }`}
+            >
+                {daysUntilExpiry} {t('activation.days')}
+            </span>
+        </div>
+    )}
+</div>
+
+{!isAutoPlan && (
+    <div className={styles.usageBar}>
+        <div className={styles.usageLabel}>
+            <span>{t('activation.usage')}: {usagePercentage.toFixed(1)}%</span>
+            <span>{remainingConversations} {t('activation.remaining')}</span>
+        </div>
+        <div className={styles.progressBar}>
+            <div
+                className={styles.progressFill}
+                style={{ width: `${Math.min(usagePercentage, 100)}%` }}
+            />
+        </div>
+    </div>
+)}
+
         </div>
     );
 }

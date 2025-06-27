@@ -21,6 +21,7 @@ import { useUserPlanStore } from '@/app/store/useUserPlan';
 import { ProductService } from '../services/product.service';
 import { UploadAnimation } from './utils/upload-animation';
 import utils from '../services/utils.service';
+import { useLanguage } from '../language-provider';
 
 // Define the form data structure for editing
 // export interface UpdateProductType {
@@ -60,6 +61,7 @@ interface EditProductFormProps {
 }
 
 export default function EditProductForm({ product, onSuccess }: EditProductFormProps) {
+     const { t } = useLanguage();
     // Initialize form data from product
     const initialFormData: UpdateProductFormDataType = {
         productId: product._id,
@@ -333,164 +335,167 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
     };
 
     return (
-        <div className={styles.editProductContainer}>
-            <div className={styles.header}>
-                <div className={styles.titleContainer}>
-                    <h1 className={styles.title}>Edit Product</h1>
-                    <span className={styles.productCode}>{product.product_code}</span>
-                </div>
-                <div className={styles.breadcrumbs}>
-                    <Link href="/dashboard/products">Products</Link>
-                    <span className={styles.breadcrumbSeparator}>/</span>
-                    <Link href={`/dashboard/products/${product._id}`}>{product.name}</Link>
-                    <span className={styles.breadcrumbSeparator}>/</span>
-                    <span className={styles.currentPage}>Edit</span>
-                </div>
+    <div className={styles.editProductContainer}>
+        <div className={styles.header}>
+            <div className={styles.titleContainer}>
+                <h1 className={styles.title}>
+                    {t('products.edit-product-form.header.title')}
+                </h1>
+                <span className={styles.productCode}>{product.product_code}</span>
             </div>
-
-            <div className={styles.formProgress}>
-                <div className={styles.progressSteps}>
-                    <div
-                        className={`${styles.progressStep} ${
-                            currentStep >= 1 ? styles.active : ''
-                        }`}
-                    >
-                        <div className={styles.stepNumber}>1</div>
-                        <span className={styles.stepLabel}>Basic Info</span>
-                    </div>
-                    <div className={styles.progressLine}></div>
-                    <div
-                        className={`${styles.progressStep} ${
-                            currentStep >= 2 ? styles.active : ''
-                        }`}
-                    >
-                        <div className={styles.stepNumber}>2</div>
-                        <span className={styles.stepLabel}>Delivery & Payment</span>
-                    </div>
-                    <div className={styles.progressLine}></div>
-                    <div
-                        className={`${styles.progressStep} ${
-                            currentStep >= 3 ? styles.active : ''
-                        }`}
-                    >
-                        <div className={styles.stepNumber}>3</div>
-                        <span className={styles.stepLabel}>Location</span>
-                    </div>
-                    <div className={styles.progressLine}></div>
-                    <div
-                        className={`${styles.progressStep} ${
-                            currentStep >= 4 ? styles.active : ''
-                        }`}
-                    >
-                        <div className={styles.stepNumber}>4</div>
-                        <span className={styles.stepLabel}>Additional Info</span>
-                    </div>
-                </div>
+            <div className={styles.breadcrumbs}>
+                <Link href="/dashboard/products">{t('products.edit-product-form.breadcrumb.products')}</Link>
+                <span className={styles.breadcrumbSeparator}>/</span>
+                <Link href={`/dashboard/products/${product._id}`}>{product.name}</Link>
+                <span className={styles.breadcrumbSeparator}>/</span>
+                <span className={styles.currentPage}>{t('products.edit-product-form.breadcrumb.current')}</span>
             </div>
-
-            {successMessage && (
-                <div className={styles.successMessage}>
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        className={styles.successIcon}
-                    >
-                        <path
-                            d="M22 11.08V12a10 10 0 11-5.93-9.14"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                        <path
-                            d="M22 4L12 14.01l-3-3"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                    <span>{successMessage}</span>
-                </div>
-            )}
-
-            <form className={styles.form} onSubmit={handleSubmit}>
-                {currentStep === 1 && (
-                    <EditBasicInfo
-                        formData={formData}
-                        onChange={handleChange}
-                        errors={errors}
-                        planLimit={userPlanLimit}
-                    />
-                )}
-
-                {currentStep === 2 && (
-                    <EditDeliveryOptions
-                        formData={formData}
-                        onChange={handleChange}
-                        errors={errors}
-                    />
-                )}
-
-                {currentStep === 3 && (
-                    <EditLocationInfo formData={formData} onChange={handleChange} errors={errors} />
-                )}
-
-                {currentStep === 4 && (
-                    <EditFaqs
-                        formData={formData}
-                        onChange={handleChange}
-                        errors={errors}
-                        planLimit={userPlanLimit}
-                    />
-                )}
-
-                {errors.submit && <div className={styles.errorMessage}>{errors.submit}</div>}
-                {isSubmitting && <UploadAnimation />}
-
-                <div className={styles.formActions}>
-                    {currentStep <= 4 ? (
-                        <button
-                            type="button"
-                            className={styles.nextButton}
-                            onClick={handleNextStep}
-                        >
-                            Next
-                        </button>
-                    ) : (
-                        <button
-                            type="submit"
-                            className={styles.submitButton}
-                            disabled={isSubmitting || !hasChanges}
-                        >
-                            {isSubmitting ? 'Saving Changes...' : 'Save Changes'}
-                        </button>
-                    )}
-
-                    {currentStep > 1 && (
-                        <button
-                            type="button"
-                            className={styles.backButton}
-                            onClick={handlePrevStep}
-                            disabled={isSubmitting}
-                        >
-                            Back
-                        </button>
-                    )}
-                </div>
-            </form>
-
-            {!isSubmitting && (
-                <div className={styles.cancelButtonContainer}>
-                    <Link
-                        href={`/dashboard/products/${product._id}`}
-                        className={styles.cancelButton}
-                    >
-                        Cancel
-                    </Link>
-                </div>
-            )}
         </div>
-    );
+
+        <div className={styles.formProgress}>
+            <div className={styles.progressSteps}>
+                <div
+                    className={`${styles.progressStep} ${
+                        currentStep >= 1 ? styles.active : ''
+                    }`}
+                >
+                    <div className={styles.stepNumber}>1</div>
+                    <span className={styles.stepLabel}>{t('products.edit-product-form.form.step.basic-info')}</span>
+                </div>
+                <div className={styles.progressLine}></div>
+                <div
+                    className={`${styles.progressStep} ${
+                        currentStep >= 2 ? styles.active : ''
+                    }`}
+                >
+                    <div className={styles.stepNumber}>2</div>
+                    <span className={styles.stepLabel}>{t('products.edit-product-form.form.step.delivery-payment')}</span>
+                </div>
+                <div className={styles.progressLine}></div>
+                <div
+                    className={`${styles.progressStep} ${
+                        currentStep >= 3 ? styles.active : ''
+                    }`}
+                >
+                    <div className={styles.stepNumber}>3</div>
+                    <span className={styles.stepLabel}>{t('products.edit-product-form.form.step.location')}</span>
+                </div>
+                <div className={styles.progressLine}></div>
+                <div
+                    className={`${styles.progressStep} ${
+                        currentStep >= 4 ? styles.active : ''
+                    }`}
+                >
+                    <div className={styles.stepNumber}>4</div>
+                    <span className={styles.stepLabel}>{t('products.edit-product-form.form.step.additional-info')}</span>
+                </div>
+            </div>
+        </div>
+
+        {successMessage && (
+            <div className={styles.successMessage}>
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    className={styles.successIcon}
+                >
+                    <path
+                        d="M22 11.08V12a10 10 0 11-5.93-9.14"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    />
+                    <path
+                        d="M22 4L12 14.01l-3-3"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    />
+                </svg>
+                <span>{t('products.edit-product-form.success.message')}</span>
+            </div>
+        )}
+
+        <form className={styles.form} onSubmit={handleSubmit}>
+            {currentStep === 1 && (
+                <EditBasicInfo
+                    formData={formData}
+                    onChange={handleChange}
+                    errors={errors}
+                    planLimit={userPlanLimit}
+                />
+            )}
+
+            {currentStep === 2 && (
+                <EditDeliveryOptions
+                    formData={formData}
+                    onChange={handleChange}
+                    errors={errors}
+                />
+            )}
+
+            {currentStep === 3 && (
+                <EditLocationInfo formData={formData} onChange={handleChange} errors={errors} />
+            )}
+
+            {currentStep === 4 && (
+                <EditFaqs
+                    formData={formData}
+                    onChange={handleChange}
+                    errors={errors}
+                    planLimit={userPlanLimit}
+                />
+            )}
+
+            {errors.submit && <div className={styles.errorMessage}>{t('products.edit-product-form.form.error.submit')}</div>}
+            {isSubmitting && <UploadAnimation />}
+
+            <div className={styles.formActions}>
+                {currentStep <= 4 ? (
+                    <button
+                        type="button"
+                        className={styles.nextButton}
+                        onClick={handleNextStep}
+                    >
+                        {t('products.edit-product-form.form.next')}
+                    </button>
+                ) : (
+                    <button
+                        type="submit"
+                        className={styles.submitButton}
+                        disabled={isSubmitting || !hasChanges}
+                    >
+                        {isSubmitting ? t('products.edit-product-form.form.submit.saving') : t('products.edit-product-form.form.submit.save')}
+                    </button>
+                )}
+
+                {currentStep > 1 && (
+                    <button
+                        type="button"
+                        className={styles.backButton}
+                        onClick={handlePrevStep}
+                        disabled={isSubmitting}
+                    >
+                        {t('products.edit-product-form.form.back')}
+                    </button>
+                )}
+            </div>
+        </form>
+
+        {!isSubmitting && (
+            <div className={styles.cancelButtonContainer}>
+                <Link
+                    href={`/dashboard/products/${product._id}`}
+                    className={styles.cancelButton}
+                >
+                    {t('products.edit-product-form.cancel')}
+                </Link>
+            </div>
+        )}
+    </div>
+);
+
 }

@@ -19,6 +19,7 @@ interface MessageListProps {
 }
 
 export default function MessageList({ product }: MessageListProps) {
+     const { t } = useLanguage();
     const { language } = useLanguage();
     // Format the timestamp for display
     const formatTime = (isoString: string): string => {
@@ -74,7 +75,7 @@ export default function MessageList({ product }: MessageListProps) {
                         {product.product.name || 'Unknown Product'}
                     </h4>
                     <p className={styles.productDescription}>
-                        Price: {utils.formatCurrency(Number(product.product.price), language)}
+                       {t('activation.price')} {utils.formatCurrency(Number(product.product.price), language)}
                     </p>
                 </div>
             </div>

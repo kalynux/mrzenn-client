@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { User, Package, MapPin, DollarSign, Settings, Menu, X, Home, Calendar, BarChart3 } from "lucide-react"
 import styles from "./agent-sidebar.module.css"
+import { useLanguage } from "../language-provider"
 
 const navigation = [
 //   { name: "Dashboard", href: "/agent-dashboard", icon: Home },
@@ -18,6 +19,7 @@ const navigation = [
 ]
 
 export default function AgentSidebar() {
+   const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
 
@@ -33,7 +35,7 @@ export default function AgentSidebar() {
         <div className={styles.sidebarHeader}>
           <div className={styles.logo}>
             <Package className={styles.logoIcon} />
-            <span className={styles.logoText}>Agent Portal</span>
+            <span className={styles.logoText}>{t('activity-tracker.agent_portal')}</span>
           </div>
         </div>
 

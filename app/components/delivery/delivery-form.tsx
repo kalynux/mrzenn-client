@@ -20,6 +20,7 @@ interface DeliveryFormProps {
 }
 
 export default function DeliveryForm({ productId, initialData }: DeliveryFormProps) {
+     const { t } = useLanguage();
     const { setLanguage, language } = useLanguage();
     const [product, setProduct] = useState<ProductType | null>(null);
     const [loading, setLoading] = useState(true);
@@ -51,7 +52,7 @@ export default function DeliveryForm({ productId, initialData }: DeliveryFormPro
         return (
             <div className={styles.loadingContainer}>
                 <div className={styles.loadingSpinner}></div>
-                <p>Loading product details...</p>
+                <p>{t('delivery.loading_product_details')}</p>
             </div>
         );
     }
@@ -60,10 +61,10 @@ export default function DeliveryForm({ productId, initialData }: DeliveryFormPro
         return (
             <div className={styles.errorContainer}>
                 <div className={styles.errorIcon}>⚠️</div>
-                <h3>Error Loading Product</h3>
+                <h3>{t('delivery.error_loading_product_title')}</h3>
                 <p>{error}</p>
                 <button onClick={fetchProduct} className={styles.retryButton}>
-                    Try Again
+                    {t('delivery.try_again')}
                 </button>
             </div>
         );
@@ -73,11 +74,12 @@ export default function DeliveryForm({ productId, initialData }: DeliveryFormPro
         return (
             <div className={styles.errorContainer}>
                 <div className={styles.errorIcon}>📦</div>
-                <h3>Product Not Found</h3>
-                <p>The requested product could not be found.</p>
+                <h3>{t('delivery.product_not_found_title')}</h3>
+                <p>{t('delivery.product_not_found_message')}</p>
             </div>
         );
     }
+
 
     return (
         <div className={styles.container}>

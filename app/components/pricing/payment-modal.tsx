@@ -17,6 +17,7 @@ interface PaymentModalProps {
 }
 
 export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
+     const { t } = useLanguage();
     const isAutoPlan = plan.type === 'AUTO';
     const { user } = useAuthStore();
     const [formData, setFormData] = useState({
@@ -122,125 +123,107 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
     };
 
     return (
-        <div className={styles.modalOverlay} onClick={onClose}>
-            <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-                <div className={styles.modalHeader}>
-                    <h2>Payment Information</h2>
-                    <button className={styles.closeButton} onClick={onClose}>
-                        ×
+    <div className={styles.modalOverlay} onClick={onClose}>
+        <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+                <h2>{t('payment.information')}</h2>
+                <button className={styles.closeButton} onClick={onClose}>
+                    ×
+                </button>
+            </div>
+
+            <div className={styles.planSummary}>
+                <span>{plan.name}</span> ●{' '}
+                <span className={styles.planPrice}>
+                    {utils.formatCurrency(plan.promotion_price, language)}
+                </span>
+            </div>
+
+            <form onSubmit={handleSubmit} className={styles.paymentForm}>
+                <div className={styles.formGroup}>
+                    <label htmlFor="name">{t('payment.full_name')}</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        className={`${styles.formControl} ${errors.name ? styles.error : ''}`}
+                        placeholder={t('payment.enter_full_name')}
+                    />
+                    {errors.name && <span className={styles.errorText}>{errors.name}</span>}
+                </div>
+
+                <div className={styles.formGroup}>
+                    <label htmlFor="phone">{t('payment.phone_number')}</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        className={`${styles.formControl} ${errors.phone ? styles.error : ''}`}
+                        placeholder="+237 6XX XXX XXX"
+                    />
+                    {errors.phone && <span className={styles.errorText}>{errors.phone}</span>}
+                </div>
+
+                <div className={styles.formGroup}>
+                    <label htmlFor="email">{t('payment.email_optional')}</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        className={`${styles.formControl} ${errors.email ? styles.error : ''}`}
+                        placeholder="your.email@example.com"
+                    />
+                    {errors.email && <span className={styles.errorText}>{errors.email}</span>}
+                </div>
+
+                {isAutoPlan && (
+                    <div className={styles.formGroup}>
+                        <label htmlFor="amount">{t('payment.amount')}({plan.currency || 'FCFA'}) *</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            name="amount"
+                            value={formData.amount}
+                            onChange={handleInputChange}
+                            className={`${styles.formControl} ${errors.amount ? styles.error : ''}`}
+                            min="100"
+                            disabled={!isAutoPlan}
+                        />
+                        {errors.amount && <span className={styles.errorText}>{errors.amount}</span>}
+                    </div>
+                )}
+
+                <div className={styles.formActions}>
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className={styles.cancelButton}
+                        disabled={loading}
+                    >
+                        {t('payment.cancel')}
+                    </button>
+                    <button type="submit" className={styles.submitButton} disabled={loading}>
+                        {loading ? t('payment.processing') : t('payment.process_payment')}
                     </button>
                 </div>
-
-                <div className={styles.planSummary}>
-                    <span>{plan.name}</span> ●{' '}
-                    <span className={styles.planPrice}>
-                        {utils.formatCurrency(plan.promotion_price, language)}
-                    </span>
-                </div>
-
-                <form onSubmit={handleSubmit} className={styles.paymentForm}>
-                    {/* <div className={styles.formGroup}>
-                        <label htmlFor="paymentType">Payment Method</label>
-                        <select
-                            id="paymentType"
-                            name="paymentType"
-                            value={formData.paymentType}
-                            onChange={handleInputChange}
-                            className={styles.formControl}
-                        >
-                            <option value="MOMO">Mobile Money (MOMO)</option>
-                            <option value="OM">Orange Money (OM)</option>
-                            <option value="MOBILE">Mobile Payment</option>
-                        </select>
-                    </div> */}
-
-                    <div className={styles.formGroup}>
-                        <label htmlFor="name">Full Name *</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleInputChange}
-                            className={`${styles.formControl} ${errors.name ? styles.error : ''}`}
-                            placeholder="Enter your full name"
-                        />
-                        {errors.name && <span className={styles.errorText}>{errors.name}</span>}
-                    </div>
-
-                    <div className={styles.formGroup}>
-                        <label htmlFor="phone">Phone Number *</label>
-                        <input
-                            type="tel"
-                            id="phone"
-                            name="phone"
-                            value={formData.phone}
-                            onChange={handleInputChange}
-                            className={`${styles.formControl} ${errors.phone ? styles.error : ''}`}
-                            placeholder="+237 6XX XXX XXX"
-                        />
-                        {errors.phone && <span className={styles.errorText}>{errors.phone}</span>}
-                    </div>
-
-                    <div className={styles.formGroup}>
-                        <label htmlFor="email">Email (Optional)</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleInputChange}
-                            className={`${styles.formControl} ${errors.email ? styles.error : ''}`}
-                            placeholder="your.email@example.com"
-                        />
-                        {errors.email && <span className={styles.errorText}>{errors.email}</span>}
-                    </div>
-
-                    {isAutoPlan && (
-                        <div className={styles.formGroup}>
-                            <label htmlFor="amount">Amount ({plan.currency || 'FCFA'}) *</label>
-                            <input
-                                type="number"
-                                id="amount"
-                                name="amount"
-                                value={formData.amount}
-                                onChange={handleInputChange}
-                                className={`${styles.formControl} ${
-                                    errors.amount ? styles.error : ''
-                                }`}
-                                min="100"
-                                disabled={!isAutoPlan}
-                            />
-                            {errors.amount && (
-                                <span className={styles.errorText}>{errors.amount}</span>
-                            )}
-                        </div>
-                    )}
-
-                    <div className={styles.formActions}>
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            className={styles.cancelButton}
-                            disabled={loading}
-                        >
-                            Cancel
-                        </button>
-                        <button type="submit" className={styles.submitButton} disabled={loading}>
-                            {loading ? 'Processing...' : 'Process Payment'}
-                        </button>
-                    </div>
-                </form>
-            </div>
-            {showConfirmation && (
-                <PaymentConfirmationModal
-                    onClose={() => {
-                        setShowConfirmation(false);
-                        onClose();
-                    }}
-                    data={transactionData}
-                />
-            )}
+            </form>
         </div>
-    );
+        {showConfirmation && (
+            <PaymentConfirmationModal
+                onClose={() => {
+                    setShowConfirmation(false);
+                    onClose();
+                }}
+                data={transactionData}
+            />
+        )}
+    </div>
+);
+
 }

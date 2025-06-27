@@ -5,8 +5,10 @@ import { Bell, Search, Sun, Moon, User, LogOut, Package } from 'lucide-react';
 import { useTheme } from '../theme-provider';
 import styles from './agent-header.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
+import { useLanguage } from '../language-provider';
 
 export default function AgentHeader() {
+   const { t } = useLanguage();
     const [showProfileMenu, setShowProfileMenu] = useState(false);
     const { theme, toggleTheme } = useTheme();
     const { logout } = useAuthStore();
@@ -21,10 +23,11 @@ export default function AgentHeader() {
           </div>
         </div> */}
 
-                <div className={styles.logo}>
-                    <Package className={styles.logoIcon} />
-                    <span className={styles.logoText}>Agent Portal</span>
-                </div>
+               <div className={styles.logo}>
+    <Package className={styles.logoIcon} />
+    <span className={styles.logoText}>{t('activity-tracker.agent_portal')}</span>
+</div>
+
 
                 <div className={styles.headerActions}>
                     <button

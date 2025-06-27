@@ -1,5 +1,6 @@
 "use client"
 
+import { useLanguage } from "../../language-provider";
 import styles from "./location-info.module.css"
 
 interface LocationInfoProps {
@@ -8,6 +9,7 @@ interface LocationInfoProps {
 }
 
 export default function LocationInfo({ country, regions }: LocationInfoProps) {
+   const { t } = useLanguage();
   return (
     <div className={styles.locationInfo}>
       <div className={styles.country}>
@@ -33,15 +35,17 @@ export default function LocationInfo({ country, regions }: LocationInfoProps) {
       </div>
 
       <div className={styles.regions}>
-        <h4 className={styles.regionsTitle}>Available in:</h4>
+        <h4 className={styles.regionsTitle}>
+            {t('products.product-details.location-info.availableIn.title')}
+        </h4>
         <div className={styles.regionTags}>
-          {regions.map((region, index) => (
-            <span key={index} className={styles.regionTag}>
-              {region}
-            </span>
-          ))}
+            {regions.map((region, index) => (
+                <span key={index} className={styles.regionTag}>
+                      {region}
+                </span>
+            ))}
         </div>
-      </div>
+    </div>
     </div>
   )
 }

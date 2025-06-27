@@ -11,8 +11,10 @@ import { ThemeProvider } from '../components/theme-provider';
 import AuthContainer from '../components/auth/auth-container';
 import Link from 'next/link';
 import { RoleType } from '../components/services/types/auth';
+import { useLanguage } from '../components/language-provider';
 
 export default function ConnectPage() {
+     const { t } = useLanguage();
     const router = useRouter();
     const searchParams = useSearchParams();
     const { isAuthenticated, setRedirectPath, setRole, authUser, user, redirectPath } =
@@ -66,9 +68,9 @@ export default function ConnectPage() {
                     <div className={styles.header}>
                         <Link href="/">
                             <h1 className={styles.title}>MrZenn Bot</h1>
-                        </Link>
-                        <p className={styles.subtitle}>Connect to your vendor dashboard</p>
-                    </div>
+                      </Link>
+        <p className={styles.subtitle}>{t('connect.page.subtitle')}</p>
+    </div>
                     <AuthContainer />
                 </div>
             </div>

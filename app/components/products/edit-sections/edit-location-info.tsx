@@ -7,6 +7,7 @@ import { AgentType } from '../../services/types/auth';
 import { africanCountries, cameroonRegions } from '../../constants/countries.constant';
 import { UpdateProductFormDataType, UpdateProductType } from '../../services/types/products';
 import DeliveryAgentModal from "../delivery-agent-modal";
+import { useLanguage } from '../../language-provider';
 
 interface EditLocationInfoProps {
     formData: UpdateProductFormDataType;
@@ -19,6 +20,7 @@ export default function EditLocationInfo({ formData, onChange, errors }: EditLoc
     const [agentSearchCode, setAgentSearchCode] = useState('');
     const [agentSearchError, setAgentSearchError] = useState('');
     const [searching, setSearching] = useState<boolean>(false);
+     const { t } = useLanguage();
 
     // Handle region selection
     const handleRegionChange = (selectedRegion: string) => {
@@ -81,75 +83,78 @@ export default function EditLocationInfo({ formData, onChange, errors }: EditLoc
         setAgentSearchError('');
     };
 
-    return (
-        <div className={styles.formSection}>
-            <h2 className={styles.sectionTitle}>Location Information</h2>
+return (
+    <div className={styles.formSection}>
+        <h2 className={styles.sectionTitle}>{t('edit-sections.location_information')}</h2>
 
-            <div className={styles.formGroup}>
-                <label htmlFor="country" className={styles.label}>
-                    Country <span className={styles.required}>*</span>
-                </label>
-                <select
-                    id="country"
-                    className={styles.select}
-                    value={formData.country}
-                    onChange={(e) => onChange('country', e.target.value)}
-                    disabled
-                >
-                    {/* {africanCountries.map((c) => (
-                        <option key={c} value={c}>
-                            {c}
-                        </option>
-                    ))} */}
-                </select>
-                <p className={styles.helpText}>Currently, only Cameroon is supported</p>
+        <div className={styles.formGroup}>
+            <label htmlFor="country" className={styles.label}>
+                {t('edit-sections.country')} <span className={styles.required}>*</span>
+            </label>
+            <select
+                id="country"
+                className={styles.select}
+                value={formData.country}
+                onChange={(e) => onChange('country', e.target.value)}
+                disabled
+            >
+                {/* {africanCountries.map((c) => (
+                    <option key={c} value={c}>
+                        {c}
+                    </option>
+                ))} */}
+            </select>
+            <p className={styles.helpText}>{t('edit-sections.country_support')}</p>
+        </div>
+
+        <div className={styles.formGroup}>
+            <label className={styles.label}>
+                {t('edit-sections.regions')} <span className={styles.required}>*</span>
+            </label>
+            <div className={`${styles.checkboxGrid} ${errors.region ? styles.inputError : ''}`}>
+                {cameroonRegions.map((r) => (
+                    <div key={r} className={styles.checkboxGroup}>
+                        <input
+                            type="checkbox"
+                            id={`region-${r}`}
+                            checked={[...(formData.region || [])].includes(r)}
+                            onChange={() => handleRegionChange(r)}
+                            className={styles.checkbox}
+                        />
+                        <label htmlFor={`region-${r}`} className={styles.checkboxLabel}>
+                            {r}
+                        </label>
+                    </div>
+                ))}
             </div>
+            {errors.region && <span className={styles.errorText}>{errors.region}</span>}
+            <p className={styles.helpText}>
+                {t('edit-sections.region_help')}
+            </p>
+        </div>
 
+        {[...(formData.deliveryMethods || [])].includes('pickup') && (
             <div className={styles.formGroup}>
-                <label className={styles.label}>
-                    Regions <span className={styles.required}>*</span>
+                <label htmlFor="pickupAddress" className={styles.label}>
+                    {t('edit-sections.pickup_address')} <span className={styles.required}>*</span>
                 </label>
-                <div className={`${styles.checkboxGrid} ${errors.region ? styles.inputError : ''}`}>
-                    {cameroonRegions.map((r) => (
-                        <div key={r} className={styles.checkboxGroup}>
-                            <input
-                                type="checkbox"
-                                id={`region-${r}`}
-                                checked={[...(formData.region || [])].includes(r)}
-                                onChange={() => handleRegionChange(r)}
-                                className={styles.checkbox}
-                            />
-                            <label htmlFor={`region-${r}`} className={styles.checkboxLabel}>
-                                {r}
-                            </label>
-                        </div>
-                    ))}
-                </div>
-                {errors.region && <span className={styles.errorText}>{errors.region}</span>}
-                <p className={styles.helpText}>
-                    Select all regions where this product is available
-                </p>
+                <textarea
+                    id="pickupAddress"
+                    className={`${styles.textarea} ${
+                        errors.pickupAddress ? styles.inputError : ''
+                    }`}
+                    value={formData.pickupAddress}
+                    onChange={(e) => onChange('pickupAddress', e.target.value)}
+                    placeholder={t('edit-sections.enter_pickup_address')}
+                    rows={3}
+                ></textarea>
+                {errors.pickupAddress && (
+                    <span className={styles.errorText}>{errors.pickupAddress}</span>
+                )}
             </div>
+    
 
-            {[...(formData.deliveryMethods || [])].includes('pickup') && (
-                <div className={styles.formGroup}>
-                    <label htmlFor="pickupAddress" className={styles.label}>
-                        Pickup Address <span className={styles.required}>*</span>
-                    </label>
-                    <textarea
-                        id="pickupAddress"
-                        className={`${styles.textarea} ${
-                            errors.pickupAddress ? styles.inputError : ''
-                        }`}
-                        value={formData.pickupAddress}
-                        onChange={(e) => onChange('pickupAddress', e.target.value)}
-                        placeholder="Enter the address where customers can pick up the product"
-                        rows={3}
-                    ></textarea>
-                    {errors.pickupAddress && (
-                        <span className={styles.errorText}>{errors.pickupAddress}</span>
-                    )}
-                </div>
+
             )}
 
             {[...(formData.deliveryMethods || [])].includes('home_delivery') && (

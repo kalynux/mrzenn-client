@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import styles from "./command-display.module.css"
+import { useLanguage } from "../language-provider"
 
 interface CommandExample {
   pattern: string
@@ -18,6 +19,7 @@ interface CommandDisplayProps {
 }
 
 export default function CommandDisplay({ name, command }: CommandDisplayProps) {
+  const { t } = useLanguage();
   const [isExpanded, setIsExpanded] = useState(false)
 
   // Format the command name for display
@@ -45,37 +47,37 @@ export default function CommandDisplay({ name, command }: CommandDisplayProps) {
 
       <div className={`${styles.commandDetails} ${isExpanded ? styles.expanded : ""}`}>
         <div className={styles.detailRow}>
-          <span className={styles.detailLabel}>Pattern:</span>
+          <span className={styles.detailLabel}>{t('help.pattern')}:</span>
           <code className={styles.codeBlock}>{command.pattern}</code>
         </div>
 
         <div className={styles.detailRow}>
-          <span className={styles.detailLabel}>Description:</span>
+          <span className={styles.detailLabel}>{t('help.description')}:</span>
           <span>{command.description}</span>
         </div>
 
         <div className={styles.detailRow}>
-          <span className={styles.detailLabel}>Example:</span>
+          <span className={styles.detailLabel}>{t('help.command.example')}:</span>
           <code className={styles.codeBlock}>{command.example}</code>
         </div>
 
         {command.validation && (
           <div className={styles.detailRow}>
-            <span className={styles.detailLabel}>Validation:</span>
+            <span className={styles.detailLabel}>{t('help.validation')}:</span>
             <span>{command.validation}</span>
           </div>
         )}
 
         {command.transformation && (
           <div className={styles.detailRow}>
-            <span className={styles.detailLabel}>Transformation:</span>
+            <span className={styles.detailLabel}>{t('help.transformation')}:</span>
             <span>{command.transformation}</span>
           </div>
         )}
 
         {command.note && (
           <div className={styles.detailRow}>
-            <span className={styles.detailLabel}>Note:</span>
+            <span className={styles.detailLabel}>{t('help.note')}:</span>
             <span className={styles.note}>{command.note}</span>
           </div>
         )}
@@ -83,12 +85,13 @@ export default function CommandDisplay({ name, command }: CommandDisplayProps) {
         <button
           className={styles.copyButton}
           onClick={(e) => {
-            e.stopPropagation()
-            navigator.clipboard.writeText(command.example.split(" ")[0])
+            e.stopPropagation();
+            navigator.clipboard.writeText(command.example.split(" ")[0]);
           }}
         >
-          Copy Command
+          {t('help.copy_command')}
         </button>
+
       </div>
     </div>
   )

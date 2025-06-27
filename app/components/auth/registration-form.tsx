@@ -9,8 +9,10 @@ import { useRouter } from 'next/navigation';
 import styles from './registration-form.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import utils from '../services/utils.service';
+import { useLanguage } from '../language-provider';
 
 export default function RegistrationForm() {
+     const { t } = useLanguage();
     const router = useRouter();
     const { register, isLoading, redirectPath, role } = useAuthStore();
     const [formData, setFormData] = useState({
@@ -99,301 +101,278 @@ export default function RegistrationForm() {
     };
 
     return (
-        <form className={styles.registrationForm} onSubmit={handleSubmit}>
-            <h2 className={styles.formTitle}>Create Your Account</h2>
+    <form className={styles.registrationForm} onSubmit={handleSubmit}>
+        <h2 className={styles.formTitle}>{t('auth.registration-form.title')}</h2>
 
-            {submitError && <div className={styles.errorMessage}>{submitError}</div>}
+        {submitError && <div className={styles.errorMessage}>{submitError}</div>}
 
-            <div className={styles.inputRow}>
-                <div className={styles.inputGroup}>
-                    <label htmlFor="name" className={styles.label}>
-                        Full Name *
-                    </label>
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleInputChange}
-                        className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
-                        placeholder="Enter your full name"
-                        disabled={isLoading}
-                    />
-                    {errors.name && <span className={styles.fieldError}>{errors.name}</span>}
-                </div>
-
-                <div className={styles.inputGroup}>
-                    <label htmlFor="language" className={styles.label}>
-                        Preferred Language *
-                    </label>
-                    <select
-                        id="language"
-                        name="language"
-                        value={formData.language}
-                        onChange={handleInputChange}
-                        className={styles.select}
-                        disabled={isLoading}
-                    >
-                        <option className={styles.option} value="fr">
-                            Français
-                        </option>
-                        <option className={styles.option} value="en">
-                            English
-                        </option>
-                    </select>
-                </div>
-            </div>
-
-            <div className={styles.inputRow}>
-                <div className={styles.inputGroup}>
-                    <label htmlFor="primaryPhone" className={styles.label}>
-                        Primary Phone *
-                    </label>
-                    <input
-                        type="tel"
-                        id="primaryPhone"
-                        name="primaryPhone"
-                        value={formData.primaryPhone}
-                        onChange={handleInputChange}
-                        className={`${styles.input} ${
-                            errors.primaryPhone ? styles.inputError : ''
-                        }`}
-                        placeholder="+1234567890"
-                        disabled={isLoading}
-                    />
-                    {errors.primaryPhone && (
-                        <span className={styles.fieldError}>{errors.primaryPhone}</span>
-                    )}
-                </div>
-
-                <div className={styles.inputGroup}>
-                    <label htmlFor="whatsapp" className={styles.label}>
-                        WhatsApp Number *
-                    </label>
-                    <input
-                        type="tel"
-                        id="whatsapp"
-                        name="whatsapp"
-                        value={formData.whatsapp}
-                        onChange={handleInputChange}
-                        className={`${styles.input} ${errors.whatsapp ? styles.inputError : ''}`}
-                        placeholder="+1234567890"
-                        disabled={isLoading}
-                    />
-                    {errors.whatsapp && (
-                        <span className={styles.fieldError}>{errors.whatsapp}</span>
-                    )}
-                </div>
-            </div>
-
+        <div className={styles.inputRow}>
             <div className={styles.inputGroup}>
-                <label htmlFor="email" className={styles.label}>
-                    Email (Optional)
+                <label htmlFor="name" className={styles.label}>
+                    {t('auth.registration-form.full_name_label')}
                 </label>
                 <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
                     onChange={handleInputChange}
-                    className={`${styles.input} ${errors.email ? styles.inputError : ''}`}
-                    placeholder="your.email@example.com"
+                    className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
+                    placeholder={t('auth.registration-form.full_name_placeholder')}
                     disabled={isLoading}
                 />
-                {errors.email && <span className={styles.fieldError}>{errors.email}</span>}
+                {errors.name && <span className={styles.fieldError}>{errors.name}</span>}
             </div>
 
             <div className={styles.inputGroup}>
-                <label htmlFor="address" className={styles.label}>
-                    Address *
+                <label htmlFor="language" className={styles.label}>
+                    {t('auth.registration-form.preferred_language_label')}
                 </label>
-                <textarea
-                    id="address"
-                    name="address"
-                    value={formData.address}
+                <select
+                    id="language"
+                    name="language"
+                    value={formData.language}
                     onChange={handleInputChange}
-                    className={`${styles.textarea} ${errors.address ? styles.inputError : ''}`}
-                    placeholder="Enter your complete address"
-                    rows={3}
+                    className={styles.select}
+                    disabled={isLoading}
+                >
+                    <option className={styles.option} value="fr">
+                        Français
+                    </option>
+                    <option className={styles.option} value="en">
+                        English
+                    </option>
+                </select>
+            </div>
+        </div>
+
+        <div className={styles.inputRow}>
+            <div className={styles.inputGroup}>
+                <label htmlFor="primaryPhone" className={styles.label}>
+                    {t('auth.registration-form.primary_phone_label')}
+                </label>
+                <input
+                    type="tel"
+                    id="primaryPhone"
+                    name="primaryPhone"
+                    value={formData.primaryPhone}
+                    onChange={handleInputChange}
+                    className={`${styles.input} ${errors.primaryPhone ? styles.inputError : ''}`}
+                    placeholder="+1234567890"
                     disabled={isLoading}
                 />
-                {errors.address && <span className={styles.fieldError}>{errors.address}</span>}
-            </div>
-
-            <div className={styles.inputRow}>
-                <div className={styles.inputGroup}>
-                    <label htmlFor="password" className={styles.label}>
-                        Password *
-                    </label>
-                    <div className={styles.passwordInputWrapper}>
-                        <input
-                            type={showPassword.password ? 'text' : 'password'}
-                            id="password"
-                            name="password"
-                            value={formData.password}
-                            onChange={handleInputChange}
-                            className={`${styles.input} ${
-                                errors.password ? styles.inputError : ''
-                            }`}
-                            placeholder="Enter password"
-                            disabled={isLoading}
-                        />
-                        <button
-                            type="button"
-                            className={styles.passwordToggle}
-                            onClick={() =>
-                                setShowPassword((prev) => ({
-                                    ...prev,
-                                    password: !showPassword.password,
-                                }))
-                            }
-                            tabIndex={-1}
-                            aria-label={showPassword.password ? 'Hide password' : 'Show password'}
-                        >
-                            {showPassword.password ? (
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            ) : (
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                    <path
-                                        d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            )}
-                        </button>
-                    </div>
-                    {errors.password && (
-                        <span className={styles.fieldError}>{errors.password}</span>
-                    )}
-                </div>
-
-                <div className={styles.inputGroup}>
-                    <label htmlFor="confirmPassword" className={styles.label}>
-                        Confirm Password *
-                    </label>
-                    <div className={styles.passwordInputWrapper}>
-                        <input
-                            type={showPassword.confirmPassword ? 'text' : 'password'}
-                            id="confirmPassword"
-                            name="confirmPassword"
-                            value={formData.confirmPassword}
-                            onChange={handleInputChange}
-                            className={`${styles.input} ${
-                                errors.confirmPassword ? styles.inputError : ''
-                            }`}
-                            placeholder="Retype password"
-                            disabled={isLoading}
-                        />
-                        <button
-                            type="button"
-                            className={styles.passwordToggle}
-                            onClick={() =>
-                                setShowPassword((prev) => ({
-                                    ...prev,
-                                    confirmPassword: !showPassword.confirmPassword,
-                                }))
-                            }
-                            tabIndex={-1}
-                            aria-label={
-                                showPassword.confirmPassword ? 'Hide password' : 'Show password'
-                            }
-                        >
-                            {showPassword.confirmPassword ? (
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            ) : (
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                    <path
-                                        d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            )}
-                        </button>
-                    </div>
-                    {errors.confirmPassword && (
-                        <span className={styles.fieldError}>{errors.confirmPassword}</span>
-                    )}
-                </div>
-            </div>
-
-            <div className={styles.checkboxGroup}>
-                <label className={styles.checkboxLabel}>
-                    <input
-                        type="checkbox"
-                        name="agreeToTerms"
-                        checked={formData.agreeToTerms}
-                        onChange={handleInputChange}
-                        className={styles.checkbox}
-                        disabled={isLoading}
-                    />
-                    <span className={styles.checkboxText}>
-                        I agree to the{' '}
-                        <a href="#" className={styles.link}>
-                            Terms and Conditions
-                        </a>{' '}
-                        *
-                    </span>
-                </label>
-                {errors.agreeToTerms && (
-                    <span className={styles.fieldError}>{errors.agreeToTerms}</span>
+                {errors.primaryPhone && (
+                    <span className={styles.fieldError}>{errors.primaryPhone}</span>
                 )}
             </div>
 
-            <button type="submit" className={styles.submitButton} disabled={isLoading}>
-                {isLoading ? <span className={styles.buttonSpinner}></span> : 'Create Account'}
-            </button>
-        </form>
-    );
+            <div className={styles.inputGroup}>
+                <label htmlFor="whatsapp" className={styles.label}>
+                    {t('auth.registration-form.whatsapp_label')}
+                </label>
+                <input
+                    type="tel"
+                    id="whatsapp"
+                    name="whatsapp"
+                    value={formData.whatsapp}
+                    onChange={handleInputChange}
+                    className={`${styles.input} ${errors.whatsapp ? styles.inputError : ''}`}
+                    placeholder="+1234567890"
+                    disabled={isLoading}
+                />
+                {errors.whatsapp && (
+                    <span className={styles.fieldError}>{errors.whatsapp}</span>
+                )}
+            </div>
+        </div>
+
+        <div className={styles.inputGroup}>
+            <label htmlFor="email" className={styles.label}>
+                {t('auth.registration-form.email_label')}
+            </label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value={formData.email}
+                onChange={handleInputChange}
+                className={`${styles.input} ${errors.email ? styles.inputError : ''}`}
+                placeholder={t('auth.registration-form.email_placeholder')}
+                disabled={isLoading}
+            />
+            {errors.email && <span className={styles.fieldError}>{errors.email}</span>}
+        </div>
+
+        <div className={styles.inputGroup}>
+            <label htmlFor="address" className={styles.label}>
+                {t('auth.registration-form.address_label')}
+            </label>
+            <textarea
+                id="address"
+                name="address"
+                value={formData.address}
+                onChange={handleInputChange}
+                className={`${styles.textarea} ${errors.address ? styles.inputError : ''}`}
+                placeholder={t('auth.registration-form.address_placeholder')}
+                rows={3}
+                disabled={isLoading}
+            />
+            {errors.address && <span className={styles.fieldError}>{errors.address}</span>}
+        </div>
+
+        <div className={styles.inputRow}>
+            <div className={styles.inputGroup}>
+                <label htmlFor="password" className={styles.label}>
+                    {t('auth.registration-form.password_label')}
+                </label>
+                <div className={styles.passwordInputWrapper}>
+                    <input
+                        type={showPassword.password ? 'text' : 'password'}
+                        id="password"
+                        name="password"
+                        value={formData.password}
+                        onChange={handleInputChange}
+                        className={`${styles.input} ${errors.password ? styles.inputError : ''}`}
+                        placeholder={t('auth.registration-form.password_placeholder')}
+                        disabled={isLoading}
+                    />
+                    <button
+                        type="button"
+                        className={styles.passwordToggle}
+                        onClick={() =>
+                            setShowPassword((prev) => ({
+                                ...prev,
+                                password: !showPassword.password,
+                            }))
+                        }
+                        tabIndex={-1}
+                        aria-label={showPassword.password ? t('auth.registration-form.hide_password') : t('auth.registration-form.show_password')}
+                    >
+                        {showPassword.password ? (
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                        ) : (
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                                <path
+                                    d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                        )}
+                    </button>
+                </div>
+                {errors.password && (
+                    <span className={styles.fieldError}>{errors.password}</span>
+                )}
+            </div>
+
+            <div className={styles.inputGroup}>
+                <label htmlFor="confirmPassword" className={styles.label}>
+                    {t('auth.registration-form.confirm_password_label')}
+                </label>
+                <div className={styles.passwordInputWrapper}>
+                    <input
+                        type={showPassword.confirmPassword ? 'text' : 'password'}
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        value={formData.confirmPassword}
+                        onChange={handleInputChange}
+                        className={`${styles.input} ${errors.confirmPassword ? styles.inputError : ''}`}
+                        placeholder={t('auth.registration-form.confirm_password_placeholder')}
+                        disabled={isLoading}
+                    />
+                    <button
+                        type="button"
+                        className={styles.passwordToggle}
+                        onClick={() =>
+                            setShowPassword((prev) => ({
+                                ...prev,
+                                confirmPassword: !showPassword.confirmPassword,
+                            }))
+                        }
+                        tabIndex={-1}
+                        aria-label={showPassword.confirmPassword ? t('auth.registration-form.hide_password') : t('auth.registration-form.show_password')}
+                    >
+                        {showPassword.confirmPassword ? (
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                        ) : (
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                                <path
+                                    d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                        )}
+                    </button>
+                </div>
+                {errors.confirmPassword && (
+                    <span className={styles.fieldError}>{errors.confirmPassword}</span>
+                )}
+            </div>
+        </div>
+
+        <div className={styles.checkboxGroup}>
+            <label className={styles.checkboxLabel}>
+                <input
+                    type="checkbox"
+                    name="agreeToTerms"
+                    checked={formData.agreeToTerms}
+                    onChange={handleInputChange}
+                    className={styles.checkbox}
+                    disabled={isLoading}
+                />
+                <span className={styles.checkboxText}>
+                    {t('auth.registration-form.agree_to_terms_prefix')}
+                    <a href="#" className={styles.link}>
+                        {t('auth.registration-form.agree_to_terms_link')}
+                    </a>{' '}
+                    {t('auth.registration-form.agree_to_terms_suffix')}
+                </span>
+            </label>
+            {errors.agreeToTerms && (
+                <span className={styles.fieldError}>{errors.agreeToTerms}</span>
+            )}
+        </div>
+
+        <button type="submit" className={styles.submitButton} disabled={isLoading}>
+            {isLoading ? <span className={styles.buttonSpinner}></span> : t('auth.registration-form.submit')}
+        </button>
+    </form>
+);
+
 }

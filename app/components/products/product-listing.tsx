@@ -6,6 +6,7 @@ import styles from './product-listing.module.css';
 import Link from 'next/link';
 import { ProductService } from '../services/product.service';
 import { ProductType, UpdateProductType } from '../services/types/products';
+import { useLanguage } from '../language-provider';
 
 // Define the product data structure
 // export interface ProductType {
@@ -22,6 +23,7 @@ import { ProductType, UpdateProductType } from '../services/types/products';
 // }
 
 export default function ProductListing() {
+     const { t } = useLanguage();
     const [products, setProducts] = useState<ProductType[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -61,75 +63,72 @@ export default function ProductListing() {
         fetchProducts();
     }, [fetchProducts]);
 
-    return (
-        <div className={styles.productListing}>
-            <div className={styles.header}>
-                <h1 className={styles.title}>Products</h1>
-                <p className={styles.subtitle}>Manage your product listings</p>
-                <Link href="/dashboard/products/add" className={styles.addButton}>
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M12 5v14M5 12h14"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                    Add New Product
-                </Link>
-            </div>
-
-            {isLoading ? (
-                <div className={styles.loadingContainer}>
-                    <div className={styles.loadingSpinner}></div>
-                    <p>Loading products...</p>
-                </div>
-            ) : error ? (
-                <div className={styles.errorContainer}>
-                    <p className={styles.errorMessage}>{error}</p>
-                    <button className={styles.retryButton} onClick={fetchProducts}>
-                        Retry
-                    </button>
-                </div>
-            ) : (
-                <div className={styles.productGrid}>
-                    {products.length === 0 ? (
-                        <div className={styles.emptyState}>
-                            <p>No products found</p>
-                            <Link href="/dashboard/products/add" className={styles.addButton}>
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M12 5v14M5 12h14"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                                Add Your First Product
-                            </Link>
-                        </div>
-                    ) : (
-                        products.map((product) => (
-                            <ProductCard
-                                key={product._id}
-                                product={product}
-                                // onToggleStatus={() => handleToggleStatus(product._id)}
-                                // onToggleDeliveryFee={() => handleToggleDeliveryFee(product._id)}
-                                onDelete={handleDeleteProduct}
-                                onUpdate={handleUpdate}
-                                // updating={updating}
-                                // updateError={updateError}
-                            />
-                        ))
-                    )}
-                </div>
-            )}
+   return (
+    <div className={styles.productListing}>
+        <div className={styles.header}>
+            <h1 className={styles.title}>{t('products.product-listing.title')}</h1>
+            <p className={styles.subtitle}>{t('products.product-listing.subtitle')}</p>
+            <Link href="/dashboard/products/add" className={styles.addButton}>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 5v14M5 12h14"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                    />
+                </svg>
+                {t('products.product-listing.add-button')}
+            </Link>
         </div>
-    );
+
+        {isLoading ? (
+            <div className={styles.loadingContainer}>
+                <div className={styles.loadingSpinner}></div>
+                <p>{t('products.product-listing.loading')}</p>
+            </div>
+        ) : error ? (
+            <div className={styles.errorContainer}>
+                <p className={styles.errorMessage}>{t('products.product-listing.error')}</p>
+                <button className={styles.retryButton} onClick={fetchProducts}>
+                    {t('products.product-listing.retry')}
+                </button>
+            </div>
+        ) : (
+            <div className={styles.productGrid}>
+                {products.length === 0 ? (
+                    <div className={styles.emptyState}>
+                        <p>{t('products.product-listing.empty-state')}</p>
+                        <Link href="/dashboard/products/add" className={styles.addButton}>
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path
+                                    d="M12 5v14M5 12h14"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                            {t('products.product-listing.empty-state.action')}
+                        </Link>
+                    </div>
+                ) : (
+                    products.map((product) => (
+                        <ProductCard
+                            key={product._id}
+                            product={product}
+                            onDelete={handleDeleteProduct}
+                            onUpdate={handleUpdate}
+                        />
+                    ))
+                )}
+            </div>
+        )}
+    </div>
+);
+
 }

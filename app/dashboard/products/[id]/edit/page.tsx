@@ -6,6 +6,7 @@ import EditProductForm from '@/app/components/products/edit-product-form';
 import styles from './edit-product-page.module.css';
 import { ProductService } from '@/app/components/services/product.service';
 import { ProductType } from '@/app/components/services/types/products';
+import { useLanguage } from '@/app/components/language-provider';
 
 // Define the product data structure (same as in product details page)
 interface ProductData {
@@ -43,6 +44,7 @@ interface ProductData {
 }
 
 export default function EditProductPage() {
+     const { t } = useLanguage();
     const params = useParams();
     const router = useRouter();
     const productId = params.id as string;
@@ -72,36 +74,37 @@ export default function EditProductPage() {
         fetchProductDetails();
     }, [fetchProductDetails]);
 
-    if (isLoading) {
-        return (
-            <div className={styles.loadingContainer}>
-                <div className={styles.loadingSpinner}></div>
-                <p>Loading product details...</p>
-            </div>
-        );
-    }
+   if (isLoading) {
+    return (
+        <div className={styles.loadingContainer}>
+            <div className={styles.loadingSpinner}></div>
+            <p>{t('dashboard.products.id.edit.loading')}</p>
+        </div>
+    );
+}
 
-    if (error) {
-        return (
-            <div className={styles.errorContainer}>
-                <p className={styles.errorMessage}>{error}</p>
-                <button className={styles.retryButton} onClick={fetchProductDetails}>
-                    Retry
-                </button>
-            </div>
-        );
-    }
+if (error) {
+    return (
+        <div className={styles.errorContainer}>
+            <p className={styles.errorMessage}>{t('dashboard.products.id.edit.error')}</p>
+            <button className={styles.retryButton} onClick={fetchProductDetails}>
+                {t('dashboard.products.id.edit.retry')}
+            </button>
+        </div>
+    );
+}
 
-    if (!product) {
-        return (
-            <div className={styles.errorContainer}>
-                <p className={styles.errorMessage}>Product not found</p>
-                <button className={styles.backButton} onClick={() => router.back()}>
-                    Back to Products
-                </button>
-            </div>
-        );
-    }
+if (!product) {
+    return (
+        <div className={styles.errorContainer}>
+            <p className={styles.errorMessage}>{t('dashboard.products.id.edit.notFound')}</p>
+            <button className={styles.backButton} onClick={() => router.back()}>
+                {t('dashboard.products.id.edit.backToProducts')}
+            </button>
+        </div>
+    );
+}
+
 
     return (
         <div className={styles.editProductPage}>

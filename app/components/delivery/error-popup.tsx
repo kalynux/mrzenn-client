@@ -1,5 +1,6 @@
 "use client"
 
+import { useLanguage } from "../language-provider"
 import styles from "./error-popup.module.css"
 
 interface ErrorPopupProps {
@@ -16,7 +17,8 @@ export default function ErrorPopup({ isOpen, onClose, errorMessage, onRetry }: E
     onClose()
     onRetry()
   }
-
+  const { t } = useLanguage();
+  
   return (
     <div className={styles.overlay} onClick={onClose}>
       <div className={styles.popup} onClick={(e) => e.stopPropagation()}>
@@ -33,35 +35,36 @@ export default function ErrorPopup({ isOpen, onClose, errorMessage, onRetry }: E
               />
             </svg>
           </div>
-          <h2 className={styles.title}>Order Submission Failed</h2>
-          <p className={styles.subtitle}>We encountered an issue while processing your order.</p>
+          <h2 className={styles.title}>{t('delivery.error-popup.order_submission_failed_title')}</h2>
+          <p className={styles.subtitle}>{t('delivery.error-popup.order_submission_failed_message')}</p>
         </div>
 
         <div className={styles.content}>
           <div className={styles.errorDetails}>
-            <h3 className={styles.errorTitle}>Error Details</h3>
+            <h3 className={styles.errorTitle}>{t('delivery.error-popup.error_details_title')}</h3>
             <p className={styles.errorMessage}>{errorMessage}</p>
           </div>
 
           <div className={styles.suggestions}>
-            <h4 className={styles.suggestionsTitle}>What you can do:</h4>
+            <h4 className={styles.suggestionsTitle}>{t('delivery.error-popup.suggestions_title')}</h4>
             <ul className={styles.suggestionsList}>
-              <li>Check your internet connection</li>
-              <li>Verify all form fields are filled correctly</li>
-              <li>Try submitting the order again</li>
-              <li>Contact support if the problem persists</li>
+              <li>{t('delivery.error-popup.suggestions.check_internet')}</li>
+              <li>{t('delivery.error-popup.suggestions.verify_form_fields')}</li>
+              <li>{t('delivery.error-popup.suggestions.retry_submission')}</li>
+              <li>{t('delivery.error-popup.suggestions.contact_support')}</li>
             </ul>
           </div>
         </div>
 
         <div className={styles.actions}>
           <button onClick={handleRetry} className={`${styles.button} ${styles.retryButton}`}>
-            Return to Form
+            {t('delivery.error-popup.return_to_form')}
           </button>
           <button onClick={onClose} className={`${styles.button} ${styles.cancelButton}`}>
-            Cancel
+            {t('delivery.error-popup.cancel')}
           </button>
         </div>
+
 
         <button onClick={onClose} className={styles.closeButton} aria-label="Close popup">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import styles from './category-section.module.css';
 import { UserPlanLimitType } from '../../services/types/plans';
 import { ProductFormDataType } from "../../services/types/products";
+import { useLanguage } from '../../language-provider';
 
 interface CategorySectionProps {
     formData: ProductFormDataType;
@@ -38,6 +39,7 @@ export default function CategorySection({
     errors,
     planLimit,
 }: CategorySectionProps) {
+     const { t } = useLanguage();
     const [showCustomInput, setShowCustomInput] = useState(false);
     const [customCategory, setCustomCategory] = useState('');
     const [customError, setCustomError] = useState('');
@@ -92,58 +94,55 @@ export default function CategorySection({
     };
 
     return (
-        <div className={styles.categorySection}>
-            <h2 className={styles.sectionTitle}>Product Category</h2>
-            
-            {/* Help Text */}
-            <div className={styles.helpText}>
-                Categories help customers discover your products more easily. It is use to make your product code. Choose an existing
-                category or create a custom one.
+    <div className={styles.categorySection}>
+        <h2 className={styles.sectionTitle}>{t('products.form-sections.categorySection.title')}</h2>
+        
+        {/* Help Text */}
+        <div className={styles.helpText}>
+            {t('products.form-sections.categorySection.helpText')}
+        </div>
+
+        {/* Custom Category Input */}
+        {showCustomInput && (
+            <div className={styles.customCategoryContainer}>
+                <div className={styles.customInputGroup}>
+                    <input
+                        type="text"
+                        value={customCategory}
+                        onChange={(e) => handleCustomCategoryChange(e.target.value)}
+                        placeholder={t('products.form-sections.categorySection.customCategoryInput.placeholder')}
+                        className={`${styles.customInput} ${customError ? styles.inputError : ''}`}
+                        maxLength={8}
+                    />
+                    <div className={styles.characterCount}>{customCategory.length}/8</div>
+                </div>
+                {customError && <div className={styles.errorText}>{customError}</div>}
+                <div className={styles.customInputHelp}>
+                    {t('products.form-sections.categorySection.customInputHelp')}
+                </div>
             </div>
+        )}
 
-            {/* Custom Category Input */}
-            {showCustomInput && (
-                <div className={styles.customCategoryContainer}>
-                    <div className={styles.customInputGroup}>
-                        <input
-                            type="text"
-                            value={customCategory}
-                            onChange={(e) => handleCustomCategoryChange(e.target.value)}
-                            placeholder="Enter custom category (3-8 characters)"
-                            className={`${styles.customInput} ${
-                                customError ? styles.inputError : ''
-                            }`}
-                            maxLength={8}
-                        />
-                        <div className={styles.characterCount}>{customCategory.length}/8</div>
-                    </div>
-                    {customError && <div className={styles.errorText}>{customError}</div>}
-                    <div className={styles.customInputHelp}>
-                        Create a unique category name between 3-8 characters
-                    </div>
+        {/* Default Categories */}
+        {!showCustomInput && (
+            <div className={styles.categoriesContainer}>
+                <h3 className={styles.categoriesTitle}>{t('products.form-sections.categorySection.defaultCategories.title')}</h3>
+                <div className={styles.categoriesGrid}>
+                    {DEFAULT_CATEGORIES.map((category) => (
+                        <button
+                            key={category}
+                            type="button"
+                            className={`${styles.categoryChip} ${formData.category === category ? styles.selected : ''}`}
+                            onClick={() => handleCategorySelect(category)}
+                        >
+                            {category}
+                        </button>
+                    ))}
                 </div>
-            )}
+            </div>
+        )}
+   
 
-            {/* Default Categories */}
-            {!showCustomInput && (
-                <div className={styles.categoriesContainer}>
-                    <h3 className={styles.categoriesTitle}>Choose from default categories:</h3>
-                    <div className={styles.categoriesGrid}>
-                        {DEFAULT_CATEGORIES.map((category) => (
-                            <button
-                                key={category}
-                                type="button"
-                                className={`${styles.categoryChip} ${
-                                    formData.category === category ? styles.selected : ''
-                                }`}
-                                onClick={() => handleCategorySelect(category)}
-                            >
-                                {category}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-            )}
 
             {/* Selected Category Display */}
             {formData.category && (

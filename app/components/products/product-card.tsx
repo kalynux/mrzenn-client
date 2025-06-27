@@ -18,6 +18,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, onUpdate, onDelete }: ProductCardProps) {
+     const { t } = useLanguage();
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
@@ -146,334 +147,335 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
         if (retryFunc === 'delete') return confirmDelete();
     };
 
-    return (
-        <div className={styles.productCard}>
-            {updating ? (
-                <div className={styles.loadingContainer}>
-                    <div className={styles.loadingSpinner}></div>
-                    <p>Updating product...</p>
+ return (
+    <div className={styles.productCard}>
+        {updating ? (
+            <div className={styles.loadingContainer}>
+                <div className={styles.loadingSpinner}></div>
+                <p>{t('products.product-card.updating')}</p>
+            </div>
+        ) : updateError ? (
+            <div className={styles.errorContainer}>
+                <p className={styles.errorMessage}>{t('products.product-card.error')}</p>
+                <button className={styles.retryButton} onClick={onRetry}>
+                    {t('products.product-card.retry')}
+                </button>
+            </div>
+        ) : (
+            <>
+                {/* Status Badge */}
+                <div
+                    className={`${styles.statusBadge} ${
+                        product.isAvailable ? styles.active : styles.inactive
+                    }`}
+                >
+                    {product.isAvailable ? t('products.product-card.status.active') : t('products.product-card.status.inactive')}
                 </div>
-            ) : updateError ? (
-                <div className={styles.errorContainer}>
-                    <p className={styles.errorMessage}>{updateError}</p>
-                    <button className={styles.retryButton} onClick={onRetry}>
-                        Retry
-                    </button>
+                {/* Product Image */}
+                <div className={styles.productImageContainer}>
+                    <Image
+                        src={product.image[0] || '/placeholder.svg'}
+                        alt={product.name}
+                        className={styles.productImage}
+                        width={100}
+                        height={100}
+                    />
                 </div>
-            ) : (
-                <>
-                    {/* Status Badge */}
-                    <div
-                        className={`${styles.statusBadge} ${
-                            product.isAvailable ? styles.active : styles.inactive
-                        }`}
-                    >
-                        {product.isAvailable ? 'Active' : 'Inactive'}
-                    </div>
-                    {/* Product Image */}
-                    <div className={styles.productImageContainer}>
-                        <Image
-                            src={product.image[0] || '/placeholder.svg'}
-                            alt={product.name}
-                            className={styles.productImage}
-                            width={100}
-                            height={100}
-                        />
-                    </div>
-                    {/* Product Info */}
-                    <div className={styles.productInfo}>
-                        <div className={styles.productHeader}>
-                            <h3 className={styles.productName}>{product.name}</h3>
-                            <div className={styles.optionsContainer} ref={dropdownRef}>
-                                <button
-                                    className={styles.optionsButton}
-                                    onClick={toggleDropdown}
-                                    aria-label="Product options"
-                                    aria-expanded={isDropdownOpen}
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <path
-                                            d="M12 13a1 1 0 100-2 1 1 0 000 2z"
-                                            fill="currentColor"
-                                            stroke="currentColor"
-                                            strokeWidth="3"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                        <path
-                                            d="M19 13a1 1 0 100-2 1 1 0 000 2z"
-                                            fill="currentColor"
-                                            stroke="currentColor"
-                                            strokeWidth="3"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                        <path
-                                            d="M5 13a1 1 0 100-2 1 1 0 000 2z"
-                                            fill="currentColor"
-                                            stroke="currentColor"
-                                            strokeWidth="3"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </button>
-                                {/* Dropdown Menu */}
-                                {isDropdownOpen && (
-                                    <div className={styles.dropdown}>
-                                        <button
-                                            className={styles.dropdownItem}
-                                            onClick={() => {
-                                                onToggleStatus(product._id);
-                                                setIsDropdownOpen(false);
-                                            }}
-                                        >
-                                            <span className={styles.dropdownIcon}>
-                                                {product.isAvailable ? (
-                                                    <svg
-                                                        viewBox="0 0 24 24"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                    >
-                                                        <path
-                                                            d="M18 6L6 18M6 6l12 12"
-                                                            stroke="currentColor"
-                                                            strokeWidth="2"
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                        />
-                                                    </svg>
-                                                ) : (
-                                                    <svg
-                                                        viewBox="0 0 24 24"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                    >
-                                                        <path
-                                                            d="M5 13l4 4L19 7"
-                                                            stroke="currentColor"
-                                                            strokeWidth="2"
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                        />
-                                                    </svg>
-                                                )}
-                                            </span>
-                                            <div className={styles.dropdownText}>
-                                                <span>
-                                                    {product.isAvailable
-                                                        ? 'Deactivate'
-                                                        : 'Activate'}
-                                                </span>
-                                                <span className={styles.dropdownDescription}>
-                                                    {product.isAvailable
-                                                        ? 'Hide product from customers'
-                                                        : 'Make product visible to customers'}
-                                                </span>
-                                            </div>
-                                        </button>
-                                        <button
-                                            className={styles.dropdownItem}
-                                            onClick={() => {
-                                                onToggleDeliveryFee(product._id);
-                                                setIsDropdownOpen(false);
-                                            }}
-                                        >
-                                            <span className={styles.dropdownIcon}>
-                                                {product.hasDeliveryFee ? (
-                                                    <svg
-                                                        viewBox="0 0 24 24"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                    >
-                                                        <path
-                                                            d="M18 6L6 18M6 6l12 12"
-                                                            stroke="currentColor"
-                                                            strokeWidth="2"
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                        />
-                                                    </svg>
-                                                ) : (
-                                                    <svg
-                                                        viewBox="0 0 24 24"
-                                                        fill="none"
-                                                        xmlns="http://www.w3.org/2000/svg"
-                                                    >
-                                                        <path
-                                                            d="M5 13l4 4L19 7"
-                                                            stroke="currentColor"
-                                                            strokeWidth="2"
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                        />
-                                                    </svg>
-                                                )}
-                                            </span>
-                                            <div className={styles.dropdownText}>
-                                                <span>Free Delivery</span>
-                                                <span className={styles.dropdownDescription}>
-                                                    {product.hasDeliveryFee
-                                                        ? 'Disable free delivery'
-                                                        : 'Enable free delivery for this product'}
-                                                </span>
-                                            </div>
-                                        </button>
-                                        <button
-                                            className={`${styles.dropdownItem} ${styles.deleteItem}`}
-                                            onClick={handleDeleteClick}
-                                        >
-                                            <span className={styles.dropdownIcon}>
-                                                <svg
-                                                    viewBox="0 0 24 24"
-                                                    fill="none"
-                                                    xmlns="http://www.w3.org/2000/svg"
-                                                >
-                                                    <path
-                                                        d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"
-                                                        stroke="currentColor"
-                                                        strokeWidth="2"
-                                                        strokeLinecap="round"
-                                                        strokeLinejoin="round"
-                                                    />
-                                                </svg>
-                                            </span>
-                                            <div className={styles.dropdownText}>
-                                                <span>Delete</span>
-                                                <span className={styles.dropdownDescription}>
-                                                    Remove this product permanently
-                                                </span>
-                                            </div>
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                        <div className={styles.productHeader}>
-                            <p className={styles.productCode}>Code: {product.product_code}</p>
+                {/* Product Info */}
+                <div className={styles.productInfo}>
+                    <div className={styles.productHeader}>
+                        <h3 className={styles.productName}>{product.name}</h3>
+                        <div className={styles.optionsContainer} ref={dropdownRef}>
                             <button
                                 className={styles.optionsButton}
-                                onClick={copyLinkToWhatsapp}
+                                onClick={toggleDropdown}
                                 aria-label="Product options"
                                 aria-expanded={isDropdownOpen}
                             >
-                                {!copied ? (
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <path
-                                            d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                        />
-                                        <path
-                                            d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                        />
-                                        <path
-                                            d="M3 5h4m-2 2v-4"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
-                                ) : (
-                                    '✓'
-                                )}
-                            </button>
-                        </div>
-
-                        <div className={styles.productPrice}>
-                            {utils.formatCurrency(Number(product.price), language)}
-                        </div>
-                        <div className={styles.productMeta}>
-                            <div className={styles.productLocation}>
                                 <svg
                                     viewBox="0 0 24 24"
                                     fill="none"
                                     xmlns="http://www.w3.org/2000/svg"
                                 >
                                     <path
-                                        d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
+                                        d="M12 13a1 1 0 100-2 1 1 0 000 2z"
+                                        fill="currentColor"
                                         stroke="currentColor"
-                                        strokeWidth="2"
+                                        strokeWidth="3"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
                                     />
                                     <path
-                                        d="M12 13a3 3 0 100-6 3 3 0 000 6z"
+                                        d="M19 13a1 1 0 100-2 1 1 0 000 2z"
+                                        fill="currentColor"
+                                        stroke="currentColor"
+                                        strokeWidth="3"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                    <path
+                                        d="M5 13a1 1 0 100-2 1 1 0 000 2z"
+                                        fill="currentColor"
+                                        stroke="currentColor"
+                                        strokeWidth="3"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
+                                </svg>
+                            </button>
+                            {/* Dropdown Menu */}
+                            {isDropdownOpen && (
+                                <div className={styles.dropdown}>
+                                    <button
+                                        className={styles.dropdownItem}
+                                        onClick={() => {
+                                            onToggleStatus(product._id);
+                                            setIsDropdownOpen(false);
+                                        }}
+                                    >
+                                        <span className={styles.dropdownIcon}>
+                                            {product.isAvailable ? (
+                                                <svg
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M18 6L6 18M6 6l12 12"
+                                                        stroke="currentColor"
+                                                        strokeWidth="2"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                    />
+                                                </svg>
+                                            ) : (
+                                                <svg
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M5 13l4 4L19 7"
+                                                        stroke="currentColor"
+                                                        strokeWidth="2"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                    />
+                                                </svg>
+                                            )}
+                                        </span>
+                                        <div className={styles.dropdownText}>
+                                            <span>
+                                                {product.isAvailable
+                                                    ? t('products.product-card.toggle-activate')
+                                                    : t('products.product-card.toggle-deactivate')}
+                                            </span>
+                                            <span className={styles.dropdownDescription}>
+                                                {product.isAvailable
+                                                    ? t('products.product-card.toggle-activate-description')
+                                                    : t('products.product-card.toggle-deactivate-description')}
+                                            </span>
+                                        </div>
+                                    </button>
+                                    <button
+                                        className={styles.dropdownItem}
+                                        onClick={() => {
+                                            onToggleDeliveryFee(product._id);
+                                            setIsDropdownOpen(false);
+                                        }}
+                                    >
+                                        <span className={styles.dropdownIcon}>
+                                            {product.hasDeliveryFee ? (
+                                                <svg
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M18 6L6 18M6 6l12 12"
+                                                        stroke="currentColor"
+                                                        strokeWidth="2"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                    />
+                                                </svg>
+                                            ) : (
+                                                <svg
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M5 13l4 4L19 7"
+                                                        stroke="currentColor"
+                                                        strokeWidth="2"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                    />
+                                                </svg>
+                                            )}
+                                        </span>
+                                        <div className={styles.dropdownText}>
+                                            <span>{t('products.product-card.free-delivery')}</span>
+                                            <span className={styles.dropdownDescription}>
+                                                {product.hasDeliveryFee
+                                                    ? t('products.product-card.toggle-no-delivery-free')
+                                                    : t('products.product-card.toggle-delivery-free')}
+                                            </span>
+                                        </div>
+                                    </button>
+                                    <button
+                                        className={`${styles.dropdownItem} ${styles.deleteItem}`}
+                                        onClick={handleDeleteClick}
+                                    >
+                                        <span className={styles.dropdownIcon}>
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <path
+                                                    d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"
+                                                    stroke="currentColor"
+                                                    strokeWidth="2"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                />
+                                            </svg>
+                                        </span>
+                                        <div className={styles.dropdownText}>
+                                            <span>{t('products.product-card.delete')}</span>
+                                            <span className={styles.dropdownDescription}>
+                                                {t('products.product-card.delete.description') || 'Remove this product permanently'}
+                                            </span>
+                                        </div>
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                    <div className={styles.productHeader}>
+                        <p className={styles.productCode}>{t('products.product-card.product-code')} {product.product_code}</p>
+                        <button
+                            className={styles.optionsButton}
+                            onClick={copyLinkToWhatsapp}
+                            aria-label="Copy link to Whatsapp"
+                        >
+                            {!copied ? (
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <path
+                                        d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                    />
+                                    <path
+                                        d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                    />
+                                    <path
+                                        d="M3 5h4m-2 2v-4"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                    />
+                                </svg>
+                            ) : (
+                                '✓'
+                            )}
+                        </button>
+                    </div>
+
+                    <div className={styles.productPrice}>
+                        {utils.formatCurrency(Number(product.price), language)}
+                    </div>
+                    <div className={styles.productMeta}>
+                        <div className={styles.productLocation}>
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path
+                                    d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                                <path
+                                    d="M12 13a3 3 0 100-6 3 3 0 000 6z"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                            <span>{product.country}</span>
+                        </div>
+                        {product.hasDeliveryFee && (
+                            <div className={styles.freeDelivery}>
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <path
+                                        d="M16 16v1a2 2 0 01-2 2H3a2 2 0 01-2-2v-7a2 2 0 012-2h2m3-4H9a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-1m-1 4l-3 3m0 0l-3-3m3 3V3"
                                         stroke="currentColor"
                                         strokeWidth="2"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
                                     />
                                 </svg>
-                                <span>{product.country}</span>
+                                <span>{t('products.product-card.free-delivery')}</span>
                             </div>
-                            {product.hasDeliveryFee && (
-                                <div className={styles.freeDelivery}>
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <path
-                                            d="M16 16v1a2 2 0 01-2 2H3a2 2 0 01-2-2v-7a2 2 0 012-2h2m3-4H9a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-1m-1 4l-3 3m0 0l-3-3m3 3V3"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                    <span>Free Delivery</span>
-                                </div>
-                            )}
-                        </div>
-                        <div className={styles.regionTags}>
-                            {product.region.map((region, index) => (
-                                <span key={index} className={styles.regionTag}>
-                                    {region}
-                                </span>
-                            ))}
-                        </div>
-                        <Link
-                            href={`/dashboard/products/${product._id}`}
-                            className={styles.viewDetailsButton}
-                        >
-                            View Details
-                        </Link>
+                        )}
                     </div>
-                    {/* Delete Confirmation Modal */}
-                    {showDeleteConfirm && (
-                        <div className={styles.modalOverlay}>
-                            <div className={styles.modal} ref={deleteModalRef}>
-                                <h4 className={styles.modalTitle}>Delete Product</h4>
-                                <p className={styles.modalText}>
-                                    Are you sure you want to delete <strong>{product.name}</strong>?
-                                    This action cannot be undone.
-                                </p>
-                                <div className={styles.modalActions}>
-                                    <button className={styles.cancelButton} onClick={cancelDelete}>
-                                        Cancel
-                                    </button>
-                                    <button className={styles.deleteButton} onClick={confirmDelete}>
-                                        Delete
-                                    </button>
-                                </div>
+                    <div className={styles.regionTags}>
+                        {product.region.map((region, index) => (
+                            <span key={index} className={styles.regionTag}>
+                                {region}
+                            </span>
+                        ))}
+                    </div>
+                    <Link
+                        href={`/dashboard/products/${product._id}`}
+                        className={styles.viewDetailsButton}
+                    >
+                        {t('products.product-card.view-details')}
+                    </Link>
+                </div>
+                {/* Delete Confirmation Modal */}
+                {showDeleteConfirm && (
+                    <div className={styles.modalOverlay}>
+                        <div className={styles.modal} ref={deleteModalRef}>
+                            <h4 className={styles.modalTitle}>{t('products.product-card.delete.modal.title')}</h4>
+                            <p className={styles.modalText}>
+                                {t('products.product-card.delete.confirm')} 
+                                    <strong>{product.name}</strong> ?
+                                    {t('products.product-card.delete-warning')}
+                            </p>
+                            <div className={styles.modalActions}>
+                                <button className={styles.cancelButton} onClick={cancelDelete}>
+                                    {t('products.product-card.cancel')}
+                                </button>
+                                <button className={styles.deleteButton} onClick={confirmDelete}>
+                                    {t('products.product-card.confirm-delete')}
+                                </button>
                             </div>
                         </div>
-                    )}
-                </>
-            )}
-        </div>
-    );
+                    </div>
+                )}
+            </>
+        )}
+    </div>
+);
+
 }

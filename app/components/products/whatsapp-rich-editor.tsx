@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react';
 import styles from './whatsapp-rich-editor.module.css';
+import { useLanguage } from '../language-provider';
 
 interface WhatsAppRichEditorProps {
     value: string;
@@ -18,6 +19,7 @@ export default function WhatsAppRichEditor({
     error = false,
     rows = 5,
 }: WhatsAppRichEditorProps) {
+     const { t } = useLanguage();
     const [showPreview, setShowPreview] = useState(false);
     const editorRef = useRef<HTMLTextAreaElement>(null);
 
@@ -211,8 +213,9 @@ export default function WhatsAppRichEditor({
             )}
 
             <div className={styles.formatHelp}>
-                Format your text using WhatsApp styling: *bold*, _italic_, ~strikethrough~, and more
+                {t('products.whatsapp-rich.format-help')}
             </div>
+
         </div>
     );
 }

@@ -15,6 +15,7 @@ import { ProductFormDataType, ProductType } from '../services/types/products';
 import { ProductService } from '../services/product.service';
 import { UploadAnimation } from './utils/upload-animation';
 import utils from '../services/utils.service';
+import { useLanguage } from '../language-provider';
 
 // Define the initial form state
 const initialFormData: ProductFormDataType = {
@@ -45,6 +46,7 @@ export interface FAQError {
 }
 
 export default function AddProductForm() {
+     const { t } = useLanguage();
     const router = useRouter();
     const [formDataState, setFormDataState] = useState<ProductFormDataType>(initialFormData);
     const [errors, setErrors] = useState<Record<string, string>>({});
@@ -297,134 +299,145 @@ console.log({formDataState, cleanFormDataState:  utils.cleanObject(formDataState
     }
 
     return (
-        <div className={styles.addProductContainer}>
-            <div className={styles.header}>
-                <div className={styles.title}>Add New Product</div>
-                <span className={styles.subtitle}>
-                    Fill in the details to add a new product to your inventory
-                </span>
+    <div className={styles.addProductContainer}>
+        <div className={styles.header}>
+            <div className={styles.title}>
+                {t('products.add-product-form.header.title')}
             </div>
-
-            <div className={styles.formProgress}>
-                <div className={styles.progressSteps}>
-                    <div
-                        className={`${styles.progressStep} ${
-                            currentStep >= 1 ? styles.active : ''
-                        }`}
-                    >
-                        <div className={styles.stepNumber}>1</div>
-                        <span className={styles.stepLabel}>Basic Info</span>
-                    </div>
-                    <div className={styles.progressLine}></div>
-                    <div
-                        className={`${styles.progressStep} ${
-                            currentStep >= 2 ? styles.active : ''
-                        }`}
-                    >
-                        <div className={styles.stepNumber}>2</div>
-                        <span className={styles.stepLabel}>Delivery & Payment</span>
-                    </div>
-                    <div className={styles.progressLine}></div>
-                    <div
-                        className={`${styles.progressStep} ${
-                            currentStep >= 3 ? styles.active : ''
-                        }`}
-                    >
-                        <div className={styles.stepNumber}>3</div>
-                        <span className={styles.stepLabel}>Location</span>
-                    </div>
-                    <div className={styles.progressLine}></div>
-                    <div
-                        className={`${styles.progressStep} ${
-                            currentStep >= 4 ? styles.active : ''
-                        }`}
-                    >
-                        <div className={styles.stepNumber}>4</div>
-                        <span className={styles.stepLabel}>Additional Info</span>
-                    </div>
-                </div>
-            </div>
-
-            <form className={styles.form} onSubmit={handleSubmit}>
-                {currentStep === 1 && (
-                    <BasicInfoSection
-                        planLimit={userPlanLimit}
-                        formData={formDataState}
-                        onChange={handleChange}
-                        errors={errors}
-                    />
-                )}
-
-                {currentStep === 2 && (
-                    <DeliverySection
-                        planLimit={userPlanLimit}
-                        formData={formDataState}
-                        onChange={handleChange}
-                        errors={errors}
-                    />
-                )}
-
-                {currentStep === 3 && (
-                    <LocationSection
-                        planLimit={userPlanLimit}
-                        formData={formDataState}
-                        onChange={handleChange}
-                        errors={errors}
-                    />
-                )}
-
-                {currentStep === 4 && (
-                    <FaqSection
-                        planLimit={userPlanLimit}
-                        formData={formDataState}
-                        onChange={handleChange}
-                        errors={errors}
-                    />
-                )}
-
-                {currentStep === 5 && (
-                    <CategorySection
-                        planLimit={userPlanLimit}
-                        formData={formDataState}
-                        onChange={handleChange}
-                        errors={errors}
-                    />
-                )}
-
-                {errors.submit && <div className={styles.errorMessage}>{errors.submit}</div>}
-                {isSubmitting && <UploadAnimation />}
-
-                <div className={styles.formActions}>
-                    {currentStep <= 5 ? (
-                        <button
-                            type="button"
-                            className={styles.nextButton}
-                            onClick={handleNextStep}
-                        >
-                            {currentStep === 5 ? 'Upload Product' : 'Next'}
-                        </button>
-                    ) : (
-                        <button
-                            type="submit"
-                            className={styles.submitButton}
-                            disabled={isSubmitting}
-                        >
-                            {isSubmitting ? 'Adding Product...' : 'Upload Product'}
-                        </button>
-                    )}
-
-                    {currentStep > 1 && (
-                        <button
-                            type="button"
-                            className={styles.backButton}
-                            onClick={handlePrevStep}
-                            disabled={isSubmitting}
-                        >
-                            Back
-                        </button>
-                    )}
-                </div>
-            </form>
+            <span className={styles.subtitle}>
+                {t('products.add-product-form.header.subtitle')}
+            </span>
         </div>
-    );
+
+        <div className={styles.formProgress}>
+            <div className={styles.progressSteps}>
+                <div
+                    className={`${styles.progressStep} ${
+                        currentStep >= 1 ? styles.active : ''
+                    }`}
+                >
+                    <div className={styles.stepNumber}>1</div>
+                    <span className={styles.stepLabel}>
+                        {t('products.add-product-form.progress.steps.basicInfo')}
+                    </span>
+                </div>
+                <div className={styles.progressLine}></div>
+                <div
+                    className={`${styles.progressStep} ${
+                        currentStep >= 2 ? styles.active : ''
+                    }`}
+                >
+                    <div className={styles.stepNumber}>2</div>
+                    <span className={styles.stepLabel}>
+                        {t('products.add-product-form.progress.steps.deliveryPayment')}
+                    </span>
+                </div>
+                <div className={styles.progressLine}></div>
+                <div
+                    className={`${styles.progressStep} ${
+                        currentStep >= 3 ? styles.active : ''
+                    }`}
+                >
+                    <div className={styles.stepNumber}>3</div>
+                    <span className={styles.stepLabel}>
+                        {t('products.add-product-form.progress.steps.location')}
+                    </span>
+                </div>
+                <div className={styles.progressLine}></div>
+                <div
+                    className={`${styles.progressStep} ${
+                        currentStep >= 4 ? styles.active : ''
+                    }`}
+                >
+                    <div className={styles.stepNumber}>4</div>
+                    <span className={styles.stepLabel}>
+                        {t('products.add-product-form.progress.steps.additionalInfo')}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <form className={styles.form} onSubmit={handleSubmit}>
+            {currentStep === 1 && (
+                <BasicInfoSection
+                    planLimit={userPlanLimit}
+                    formData={formDataState}
+                    onChange={handleChange}
+                    errors={errors}
+                />
+            )}
+
+            {currentStep === 2 && (
+                <DeliverySection
+                    planLimit={userPlanLimit}
+                    formData={formDataState}
+                    onChange={handleChange}
+                    errors={errors}
+                />
+            )}
+
+            {currentStep === 3 && (
+                <LocationSection
+                    planLimit={userPlanLimit}
+                    formData={formDataState}
+                    onChange={handleChange}
+                    errors={errors}
+                />
+            )}
+
+            {currentStep === 4 && (
+                <FaqSection
+                    planLimit={userPlanLimit}
+                    formData={formDataState}
+                    onChange={handleChange}
+                    errors={errors}
+                />
+            )}
+
+            {currentStep === 5 && (
+                <CategorySection
+                    planLimit={userPlanLimit}
+                    formData={formDataState}
+                    onChange={handleChange}
+                    errors={errors}
+                />
+            )}
+
+            {errors.submit && <div className={styles.errorMessage}>{t('products.add-product-form.errors.submit')}</div>}
+            {isSubmitting && <UploadAnimation />}
+
+            <div className={styles.formActions}>
+                {currentStep <= 5 ? (
+                    <button
+                        type="button"
+                        className={styles.nextButton}
+                        onClick={handleNextStep}
+                    >
+                        {currentStep === 5 ? t('products.add-product-form.buttons.upload') : t('products.add-product-form.buttons.next')}
+                    </button>
+                ) : (
+                    <button
+                        type="submit"
+                        className={styles.submitButton}
+                        disabled={isSubmitting}
+                    >
+                        {isSubmitting ? t('products.add-product-form.buttons.adding') : t('products.add-product-form.buttons.upload')}
+                    </button>
+                )}
+
+                {currentStep > 1 && (
+                    <button
+                        type="button"
+                        className={styles.backButton}
+                        onClick={handlePrevStep}
+                        disabled={isSubmitting}
+                    >
+                        {t('products.add-product-form.buttons.back')}
+                    </button>
+                )}
+            </div>
+        </form>
+    </div>
+);
+
 }

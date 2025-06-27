@@ -7,6 +7,7 @@ import { ChevronDown, ChevronUp, Save, X } from 'lucide-react';
 import styles from './profile-forms.module.css';
 import { DeliveryAgent, UpdateUser } from '../services/types/auth';
 import { useAuthStore } from '@/app/store/useAuthStore';
+import { useLanguage } from '../language-provider';
 
 // interface ContactInfoData {
 //   primaryPhone: string
@@ -22,6 +23,7 @@ interface ContactInfoFormProps {
 }
 
 export default function ContactInfoForm({ data, isActive, onToggle }: ContactInfoFormProps) {
+     const { t } = useLanguage();
     const [isEditing, setIsEditing] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { update, isLoading } = useAuthStore();
@@ -50,98 +52,99 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
     };
 
     return (
-        <div className={styles.formSection}>
-            <div className={styles.sectionHeader} onClick={onToggle}>
-                <h3 className={styles.sectionTitle}>Contact Information</h3>
-                {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+    <div className={styles.formSection}>
+        <div className={styles.sectionHeader} onClick={onToggle}>
+            <h3 className={styles.sectionTitle}>{t('agent-profile.contact_information')}</h3>
+            {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+        </div>
+        {errorMessage && (
+            <div className={styles.errorMessage}>
+                <span>{errorMessage}</span>
             </div>
-            {errorMessage && (
-                <div className={styles.errorMessage}>
-                    <span>{errorMessage}</span>
-                </div>
-            )}
-            {isActive && (
-                <div className={styles.sectionContent}>
-                    <form onSubmit={handleSubmit} className={styles.form}>
-                        <div className={styles.formGrid}>
-                            <div className={styles.formGroup}>
-                                <label className={styles.label}>Primary Phone *</label>
-                                <input
-                                    type="tel"
-                                    value={formData.primaryPhone}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, primaryPhone: e.target.value })
-                                    }
-                                    disabled={!isEditing}
-                                    required
-                                    className={styles.input}
-                                    placeholder="+1234567890"
-                                />
-                            </div>
-
-                            <div className={styles.formGroup}>
-                                <label className={styles.label}>WhatsApp Number *</label>
-                                <input
-                                    type="tel"
-                                    value={formData.whatsapp}
-                                    onChange={(e) =>
-                                        setFormData({ ...formData, whatsapp: e.target.value })
-                                    }
-                                    disabled={!isEditing}
-                                    required
-                                    className={styles.input}
-                                    placeholder="+1234567890"
-                                />
-                            </div>
-                        </div>
+        )}
+        {isActive && (
+            <div className={styles.sectionContent}>
+                <form onSubmit={handleSubmit} className={styles.form}>
+                    <div className={styles.formGrid}>
                         <div className={styles.formGroup}>
-                            <label className={styles.label}>Address *</label>
-                            <textarea
-                                value={formData.address}
+                            <label className={styles.label}>{t('agent-profile.primary_phone')} *</label>
+                            <input
+                                type="tel"
+                                value={formData.primaryPhone}
                                 onChange={(e) =>
-                                    setFormData({ ...formData, address: e.target.value })
+                                    setFormData({ ...formData, primaryPhone: e.target.value })
                                 }
                                 disabled={!isEditing}
                                 required
-                                rows={3}
-                                className={styles.textarea}
-                                placeholder="Enter your full address"
+                                className={styles.input}
+                                placeholder={t('agent-profile.phone_placeholder')}
                             />
                         </div>
 
-                        <div className={styles.formActions}>
-                            {!isEditing ? (
+                        <div className={styles.formGroup}>
+                            <label className={styles.label}>{t('agent-profile.whatsapp_number')} *</label>
+                            <input
+                                type="tel"
+                                value={formData.whatsapp}
+                                onChange={(e) =>
+                                    setFormData({ ...formData, whatsapp: e.target.value })
+                                }
+                                disabled={!isEditing}
+                                required
+                                className={styles.input}
+                                placeholder={t('agent-profile.phone_placeholder')}
+                            />
+                        </div>
+                    </div>
+                    <div className={styles.formGroup}>
+                        <label className={styles.label}>{t('agent-profile.address')} *</label>
+                        <textarea
+                            value={formData.address}
+                            onChange={(e) =>
+                                setFormData({ ...formData, address: e.target.value })
+                            }
+                            disabled={!isEditing}
+                            required
+                            rows={3}
+                            className={styles.textarea}
+                            placeholder={t('agent-profile.address_placeholder')}
+                        />
+                    </div>
+
+                    <div className={styles.formActions}>
+                        {!isEditing ? (
+                            <button
+                                type="button"
+                                onClick={() => setIsEditing(true)}
+                                className={styles.editButton}
+                            >
+                                {t('agent-profile.edit_contact_info')}
+                            </button>
+                        ) : (
+                            <div className={styles.actionButtons}>
+                                <button
+                                    type="submit"
+                                    disabled={isLoading}
+                                    className={styles.saveButton}
+                                >
+                                    <Save size={16} />
+                                    {isLoading ? t('agent-profile.saving') : t('agent-profile.save_changes')}
+                                </button>
                                 <button
                                     type="button"
-                                    onClick={() => setIsEditing(true)}
-                                    className={styles.editButton}
+                                    onClick={handleCancel}
+                                    className={styles.cancelButton}
                                 >
-                                    Edit Contact Info
+                                    <X size={16} />
+                                    {t('agent-profile.cancel')}
                                 </button>
-                            ) : (
-                                <div className={styles.actionButtons}>
-                                    <button
-                                        type="submit"
-                                        disabled={isLoading}
-                                        className={styles.saveButton}
-                                    >
-                                        <Save size={16} />
-                                        {isLoading ? 'Saving...' : 'Save Changes'}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={handleCancel}
-                                        className={styles.cancelButton}
-                                    >
-                                        <X size={16} />
-                                        Cancel
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-                    </form>
-                </div>
-            )}
-        </div>
-    );
+                            </div>
+                        )}
+                    </div>
+                </form>
+            </div>
+        )}
+    </div>
+);
+
 }

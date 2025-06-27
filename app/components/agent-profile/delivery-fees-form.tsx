@@ -18,6 +18,7 @@ interface DeliveryFeesFormProps {
 }
 
 export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryFeesFormProps) {
+     const { t } = useLanguage();
     const [isEditing, setIsEditing] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { update, isLoading } = useAuthStore();
@@ -58,115 +59,95 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
     };
 
     return (
-        <div className={styles.formSection}>
-            <div className={styles.sectionHeader} onClick={onToggle}>
-                <h3 className={styles.sectionTitle}>Delivery Fees</h3>
-                {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+    <div className={styles.formSection}>
+        <div className={styles.sectionHeader} onClick={onToggle}>
+            <h3 className={styles.sectionTitle}>{t('shipping-fees.delivery_fees')}</h3>
+            {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+        </div>
+        {errorMessage && (
+            <div className={styles.errorMessage}>
+                <span>{errorMessage}</span>
             </div>
-            {errorMessage && (
-                <div className={styles.errorMessage}>
-                    <span>{errorMessage}</span>
-                </div>
-            )}
-            {isActive && (
-                <div className={styles.sectionContent}>
-                    <form onSubmit={handleSubmit} className={styles.form}>
-                        <div className={styles.formGrid}>
-                            <div className={styles.formGroup}>
-                                <label className={styles.label}>
-                                    Standard Delivery Fee (FCFA)*
-                                </label>
-                                <div className={styles.inputGroup}>
-                                    <input
-                                        type="number"
-                                        value={formData.delivery_fee.standard || 1000}
-                                        onChange={(e) => updateFee('standard', e.target.value)}
-                                        disabled={!isEditing}
-                                        required
-                                        min="500"
-                                        step="100"
-                                        className={styles.input}
-                                    />
-                                </div>
-                                <small className={styles.helpText}>
-                                    Minimum fee for standard delivery
-                                </small>
+        )}
+        {isActive && (
+            <div className={styles.sectionContent}>
+                <form onSubmit={handleSubmit} className={styles.form}>
+                    <div className={styles.formGrid}>
+                        <div className={styles.formGroup}>
+                            <label className={styles.label}>
+                                {t('shipping-fees.standard_delivery_fee')} (FCFA)*
+                            </label>
+                            <div className={styles.inputGroup}>
+                                <input
+                                    type="number"
+                                    value={formData.delivery_fee.standard || 1000}
+                                    onChange={(e) => updateFee('standard', e.target.value)}
+                                    disabled={!isEditing}
+                                    required
+                                    min="500"
+                                    step="100"
+                                    className={styles.input}
+                                />
                             </div>
-
-                            <div className={styles.formGroup}>
-                                <label className={styles.label}>Express Delivery Fee (FCFA)</label>
-                                <div className={styles.inputGroup}>
-                                    <input
-                                        type="number"
-                                        value={formData.delivery_fee.express}
-                                        onChange={(e) => updateFee('express', e.target.value)}
-                                        disabled={!isEditing}
-                                        required
-                                        min="1000"
-                                        step="100"
-                                        className={styles.input}
-                                    />
-                                </div>
-                                <small className={styles.helpText}>
-                                    Fee for express delivery service
-                                </small>
-                            </div>
+                            <small className={styles.helpText}>
+                                {t('shipping-fees.minimum_fee_standard')}
+                            </small>
                         </div>
 
-                        {/* <div className={styles.feeComparison}>
-                            <div className={styles.comparisonCard}>
-                                <h4>Standard Delivery</h4>
-                                <p className={styles.feeAmount}>
-                                    {utils.formatCurrency(formData.delivery_fee.standard, language)}
-                                </p>
-                                <p className={styles.feeDescription}>
-                                    Regular delivery within 2-3 business days
-                                </p>
+                        <div className={styles.formGroup}>
+                            <label className={styles.label}>{t('shipping-fees.express_delivery_fee')} (FCFA)</label>
+                            <div className={styles.inputGroup}>
+                                <input
+                                    type="number"
+                                    value={formData.delivery_fee.express}
+                                    onChange={(e) => updateFee('express', e.target.value)}
+                                    disabled={!isEditing}
+                                    required
+                                    min="1000"
+                                    step="100"
+                                    className={styles.input}
+                                />
                             </div>
-                            <div className={styles.comparisonCard}>
-                                <h4>Express Delivery</h4>
-                                <p className={styles.feeAmount}>
-                                    {utils.formatCurrency(formData.delivery_fee.express, language)}
-                                </p>
-                                <p className={styles.feeDescription}>
-                                    Fast delivery within 24 hours
-                                </p>
-                            </div>
-                        </div> */}
+                            <small className={styles.helpText}>
+                                {t('shipping-fees.fee_express_delivery')}
+                            </small>
+                        </div>
+                    </div>
 
-                        <div className={styles.formActions}>
-                            {!isEditing ? (
+                    <div className={styles.formActions}>
+                        {!isEditing ? (
+                            <button
+                                type="button"
+                                onClick={() => setIsEditing(true)}
+                                className={styles.editButton}
+                            >
+                                {t('shipping-fees.edit_delivery_fees')}
+                            </button>
+                        ) : (
+                            <div className={styles.actionButtons}>
+                                <button
+                                    type="submit"
+                                    disabled={isLoading}
+                                    className={styles.saveButton}
+                                >
+                                    <Save size={16} />
+                                    {isLoading ? t('shipping-fees.saving') : t('shipping-fees.save_changes')}
+                                </button>
                                 <button
                                     type="button"
-                                    onClick={() => setIsEditing(true)}
-                                    className={styles.editButton}
+                                    onClick={handleCancel}
+                                    className={styles.cancelButton}
                                 >
-                                    Edit Delivery Fees
+                                    <X size={16} />
+                                    {t('shipping-fees.cancel')}
                                 </button>
-                            ) : (
-                                <div className={styles.actionButtons}>
-                                    <button
-                                        type="submit"
-                                        disabled={isLoading}
-                                        className={styles.saveButton}
-                                    >
-                                        <Save size={16} />
-                                        {isLoading ? 'Saving...' : 'Save Changes'}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={handleCancel}
-                                        className={styles.cancelButton}
-                                    >
-                                        <X size={16} />
-                                        Cancel
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-                    </form>
-                </div>
-            )}
-        </div>
-    );
+                            </div>
+                        )}
+                    </div>
+                </form>
+            </div>
+        )}
+    </div>
+);
+
 }

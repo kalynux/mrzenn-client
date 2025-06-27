@@ -10,6 +10,7 @@ import {
 } from '../services/types/plans';
 import { PlanService } from '../services/plans.service';
 import { GATEWAY_STATUS } from '../services/types/utils';
+import { useLanguage } from '../language-provider';
 
 interface PaymentConfirmationModalProps {
     onClose: () => void;
@@ -20,6 +21,7 @@ interface PaymentConfirmationModalProps {
 }
 
 export default function PaymentConfirmationModal({ onClose, data }: PaymentConfirmationModalProps) {
+     const { t } = useLanguage();
     const [countdown, setCountdown] = useState(30);
     const [isChecking, setIsChecking] = useState(false);
     const [canCheck, setCanCheck] = useState(false);
@@ -125,64 +127,65 @@ export default function PaymentConfirmationModal({ onClose, data }: PaymentConfi
         }
     };
 
-    return (
-        <div className={styles.modalOverlay} onClick={onClose}>
-            <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-                <div className={styles.modalHeader}>
-                    <h2>Payment initiated</h2>
-                    <button className={styles.closeButton} onClick={onClose}>
-                        ×
-                    </button>
-                </div>
+   return (
+    <div className={styles.modalOverlay} onClick={onClose}>
+        <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+                <h2>{t('payment.pricing.payment_initiated')}</h2>
+                <button className={styles.closeButton} onClick={onClose}>
+                    ×
+                </button>
+            </div>
 
-                <div className={styles.modalBody}>
-                    <div className={styles.messageSection}>
-                        <h3>Your transaction has been initiated!</h3>
-                        <span>
-                            You will receive a payment request of{' '}
+            <div className={styles.modalBody}>
+                <div className={styles.messageSection}>
+                    <h3>{t('payment.pricing.transaction_initiated')}</h3>
+                    <span>
+                        {t('payment.pricing.payment_request_message')}{''}
                             {data.paymentResponse.gateway === 'MYCOOLPAY'
                                 ? data.paymentResponse.amount + data.paymentResponse.amount * 0.02
                                 : data.paymentResponse.amount}{' '}
                             on the phone # {data.paymentInfo.paymentInfo.phone}.
+                    </span>
+                    <span>{t('payment.pricing.payment_message_instruction')}</span>
+                </div>
+
+                <div className={styles.actionSection}>
+                    <button
+                        className={styles.dialButton}
+                        onClick={() => handleDialCode(data.paymentResponse.ussdCode)}
+                    >
+                        {t('payment.pricing.dial')} {data.paymentResponse.ussdCode}
+                    </button>
+                </div>
+
+                <div className={styles.statusSection}>
+                    {statusMessage && (
+                        <span
+                            className={`${styles.statusMessage} ${
+                                styles[statusMessage.toLowerCase()]
+                            }`}
+                        >
+                            {statusMessage}
                         </span>
-                        <span>If you receive a payment message, please hit button below</span>
-                    </div>
+                    )}
+                    <button
+                        className={`${styles.statusButton} ${!canCheck ? styles.disabled : ''}`}
+                        onClick={handlePaymentStatusCheck}
+                        disabled={!canCheck || isChecking}
+                    >
+                        {isChecking
+                            ? t('payment.pricing.checking')
+                            : `I have paid ${!canCheck ? `(${countdown})` : ''}`}  //
+                    </button>
 
-                    <div className={styles.actionSection}>
-                        <button
-                            className={styles.dialButton}
-                            onClick={() => handleDialCode(data.paymentResponse.ussdCode)}
-                        >
-                            Dial {data.paymentResponse.ussdCode}
-                        </button>
-                    </div>
-
-                    <div className={styles.statusSection}>
-                        {statusMessage && (
-                            <span
-                                className={`${styles.statusMessage} ${
-                                    styles[statusMessage.toLowerCase()]
-                                }`}
-                            >
-                                {statusMessage}
-                            </span>
-                        )}
-                        <button
-                            className={`${styles.statusButton} ${!canCheck ? styles.disabled : ''}`}
-                            onClick={handlePaymentStatusCheck}
-                            disabled={!canCheck || isChecking}
-                        >
-                            {isChecking
-                                ? 'Checking...'
-                                : `I have paid ${!canCheck ? `(${countdown})` : ''}`}
-                        </button>
-
-                        <p className={styles.processingNote}>
-                            It may take up to 5 minutes to process your payment.
-                        </p>
-                    </div>
+                    <p className={styles.processingNote}>
+                        {t('payment.pricing.processing_note')}
+                    </p>
                 </div>
             </div>
         </div>
-    );
+    </div>
+);
+
 }

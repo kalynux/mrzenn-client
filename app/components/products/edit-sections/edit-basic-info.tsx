@@ -9,6 +9,7 @@ import styles from './edit-sections.module.css';
 import Image from 'next/image';
 import { UpdateProductFormDataType, UpdateProductType } from '../../services/types/products';
 import { UserPlanLimitType } from '../../services/types/plans';
+import { useLanguage } from '../../language-provider';
 
 interface EditBasicInfoProps {
     formData: UpdateProductFormDataType;
@@ -141,9 +142,9 @@ export default function EditBasicInfo({
                 (_, i) =>
                     i !==
                     index -
-                        [...(formData.galleryPreviews || [])].filter((file) =>
-                            file.includes('firebase')
-                        ).length
+                    [...(formData.galleryPreviews || [])].filter((file) =>
+                        file.includes('firebase')
+                    ).length
             );
 
             onChange('gallery', remainigImages);
@@ -155,13 +156,15 @@ export default function EditBasicInfo({
         }, 0);
     };
 
+     const { t } = useLanguage();
+
     return (
         <div className={styles.formSection}>
-            <h2 className={styles.sectionTitle}>Basic Information</h2>
+            <h2 className={styles.sectionTitle}>{t('edit-sections.basic_information')}</h2>
 
             <div className={styles.formGroup}>
                 <label htmlFor="name" className={styles.label}>
-                    Product Name <span className={styles.required}>*</span>
+                    {t('edit-sections.product_name')} <span className={styles.required}>*</span>
                 </label>
                 <input
                     type="text"
@@ -169,14 +172,14 @@ export default function EditBasicInfo({
                     className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
                     value={formData.name}
                     onChange={(e) => onChange('name', e.target.value)}
-                    placeholder="Enter product name"
+                    placeholder={t('edit-sections.enter_product_name')}
                 />
                 {errors.name && <span className={styles.errorText}>{errors.name}</span>}
             </div>
 
             <div className={styles.formGroup}>
                 <label htmlFor="price" className={styles.label}>
-                    Price (FCFA)
+                    {t('edit-sections.price')} (FCFA)
                 </label>
                 <input
                     type="number"
@@ -184,19 +187,19 @@ export default function EditBasicInfo({
                     className={styles.input}
                     value={formData.price}
                     onChange={(e) => onChange('price', e.target.value)}
-                    placeholder="Enter price in FCFA"
+                    placeholder={t('edit-sections.enter_price')}
                     min="0"
                     step="1"
                 />
-                <p className={styles.helpText}>Leave blank if price varies or is negotiable</p>
+                <p className={styles.helpText}>{t('edit-sections.price_variation')}</p>
             </div>
 
             <div className={styles.formGroup}>
-                <label className={styles.label}>Main Product Image</label>
+                <label className={styles.label}>{t('edit-sections.main_product_image')}</label>
                 <div className={styles.currentImageContainer}>
                     <Image
                         src={formData.imagePreview || ''}
-                        alt="Current product image"
+                        alt={t('edit-sections.current_product_image')}
                         className={styles.currentImage}
                         width={100}
                         height={100}
@@ -207,9 +210,8 @@ export default function EditBasicInfo({
                             className={styles.changeImageButton}
                             onClick={() => mainImageInputRef.current?.click()}
                         >
-                            Change Image
-                        </button>
-                        {/* {formChangedData.image && (
+                            {t('edit-sections.change_image')}
+                             {/* {formChangedData.image && (
                             <button
                                 type="button"
                                 className={styles.cancelButton}
@@ -218,6 +220,7 @@ export default function EditBasicInfo({
                                 Cancel
                             </button>
                         )} */}
+                        </button>
                     </div>
                 </div>
                 <input
@@ -231,9 +234,10 @@ export default function EditBasicInfo({
 
             <div className={styles.formGroup}>
                 <label className={styles.label}>
-                    Gallery Images {isLoading && '| Loading images...'}
+                    {t('edit-sections.gallery_images')} {isLoading && '| ' + t('edit-sections.loading_images')}
                 </label>
-                {/* {!!maxLenthUploadable && (
+
+                 {/* {!!maxLenthUploadable && (
                     <div
                         className={styles.galleryUpload}
                         onClick={() => galleryInputRef.current?.click()}
@@ -295,10 +299,10 @@ export default function EditBasicInfo({
                         ))}
                     </div>
                 )} */}
+
                 {internError && <span className={styles.errorText}>{internError}</span>}
 
                 <div className={styles.galleryContainer}>
-                    {/* Current gallery images */}
                     {formData.galleryPreviews &&
                         formData.galleryPreviews.map((image, index) => (
                             <div key={`current-${index}`} className={styles.galleryItem}>
@@ -330,8 +334,7 @@ export default function EditBasicInfo({
                                 </button>
                             </div>
                         ))}
-
-                    {/* New gallery images */}
+{/* New gallery images */}
                     {/* {formData.galleryImages.map((image, index) => (
                         <div key={`new-${index}`} className={styles.galleryItem}>
                             <Image
@@ -363,7 +366,6 @@ export default function EditBasicInfo({
                             </button>
                         </div>
                     ))} */}
-
                     {!!maxLenthUploadable && !isLoading && (
                         <div
                             className={styles.addGalleryImage}
@@ -378,7 +380,7 @@ export default function EditBasicInfo({
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            <span>Add Image</span>
+                            <span>{t('edit-sections.add_image')}</span>
                         </div>
                     )}
                 </div>
@@ -394,12 +396,12 @@ export default function EditBasicInfo({
 
             <div className={styles.formGroup}>
                 <label htmlFor="description" className={styles.label}>
-                    Product Description <span className={styles.required}>*</span>
+                    {t('edit-sections.product_description')} <span className={styles.required}>*</span>
                 </label>
                 <WhatsAppRichEditor
                     value={formData.description || ''}
                     onChange={(value) => onChange('description', value)}
-                    placeholder="Enter detailed product description with WhatsApp formatting"
+                    placeholder={t('edit-sections.enter_product_description')}
                     error={!!errors.description}
                     rows={5}
                 />
@@ -407,8 +409,7 @@ export default function EditBasicInfo({
                     <span className={styles.errorText}>{errors.description}</span>
                 )}
                 <p className={styles.helpText}>
-                    Format your text using WhatsApp styling: *bold*, _italic_, ~strikethrough~, and
-                    more
+                    {t('edit-sections.formatting_help')}
                 </p>
             </div>
 
@@ -422,7 +423,7 @@ export default function EditBasicInfo({
                         className={styles.checkbox}
                     />
                     <label htmlFor="isAvailable" className={styles.checkboxLabel}>
-                        Product is available for purchase
+                        {t('edit-sections.product_available')}
                     </label>
                 </div>
             </div>
@@ -437,14 +438,14 @@ export default function EditBasicInfo({
                         className={styles.checkbox}
                     />
                     <label htmlFor="hasDeliveryFee" className={styles.checkboxLabel}>
-                        Price includes delivery fee
+                        {t('edit-sections.price_includes_delivery')}
                     </label>
                 </div>
                 <p className={styles.helpText}>
-                    If checked, the price includes delivery. If unchecked, delivery fee will be
-                    charged separately.
+                    {t('edit-sections.delivery_fee_explanation')}
                 </p>
             </div>
         </div>
     );
+6
 }

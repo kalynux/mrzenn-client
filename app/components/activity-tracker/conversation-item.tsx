@@ -4,6 +4,7 @@ import type React from 'react';
 import MessageList from './message-list';
 import styles from './conversation-item.module.css';
 import { GroupedConversations } from '../services/types/activity';
+import { useLanguage } from '../language-provider';
 
 // Types
 // interface Message {
@@ -38,6 +39,7 @@ export default function ConversationItem({
     onToggle,
     expand,
 }: ConversationItemProps) {
+     const { t } = useLanguage();
     // Format the timestamp for display²
     const isExpanded = expand === conversation.user.whatsapp;
     const formatTime = (isoString: string): string => {
@@ -146,8 +148,9 @@ export default function ConversationItem({
                         ))
                     ) : (
                         <div className={styles.emptyState}>
-                            <p>No messages found</p>
+                            <p>{t('activity-tracker.no_messages_found')}</p>
                         </div>
+
                     )}
                 </div>
             )}

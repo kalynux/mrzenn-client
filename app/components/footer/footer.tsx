@@ -14,7 +14,7 @@ export default function Footer() {
                 <div className={styles.footerGrid}>
                     <div className={styles.footerBrand}>
                         <div className={styles.footerLogo}>MrZenn Bot</div>
-                        <p>Revolutionize your business with our WhatsApp bot service.</p>
+                        <p>{t('footer.revolutionize')}</p> 
                         <div className={styles.socialIcons}>
                             <a href="https" aria-label="Whatsapp">
                                 <svg
@@ -48,19 +48,19 @@ export default function Footer() {
                     </div>
 
                     <div className={styles.footerLinks}>
-                        <h3>Quick Links</h3>
+                        <h3>{t('footer.quicklinks')}</h3>
                         <ul>
                             <li>
-                                <Link href="/#home">Home</Link>
+                                <Link href="/#home">{t('footer.home')}</Link>
                             </li>
                             <li>
-                                <Link href="/#features">Features</Link>
+                                <Link href="/#features">{t('footer.features')}</Link>
                             </li>
                             <li>
-                                <Link href="/#pricing">Pricing</Link>
+                                <Link href="/#pricing">{t('footer.pricing')}</Link>
                             </li>
                             <li>
-                                <Link href="/help">Help</Link>
+                                <Link href="/help">{t('footer.help')}</Link>
                             </li>
                         </ul>
                     </div>
@@ -84,7 +84,7 @@ export default function Footer() {
           </div> */}
 
                     <div className={styles.footerContact}>
-                        <h3>Contact Us</h3>
+                        <h3>{t('footer.contactus')}</h3>
                         <p>Email: info@mrzenn.com</p>
                         <p>Whatsapp: +237 652 705 926</p>
                     </div>

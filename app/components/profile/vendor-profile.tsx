@@ -9,8 +9,10 @@ import { useAuthStore } from '@/app/store/useAuthStore';
 import { UpdatePassword, UpdateUser } from '../services/types/auth';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useLanguage } from '../language-provider';
 
 export default function VendorProfile() {
+     const { t } = useLanguage();
     const router = useRouter();
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -104,7 +106,9 @@ export default function VendorProfile() {
 
             <div className={styles.profileSections}>
                 <section className={styles.profileSection}>
-                    <h2 className={styles.sectionTitle}>Profile Information</h2>
+                    <h2 className={styles.sectionTitle}>
+                        {t('profile.vendor-profile.profileInformation')}
+                    </h2>
                     <ProfileForm
                         profileData={user}
                         onSubmit={handleProfileUpdate}
@@ -113,7 +117,9 @@ export default function VendorProfile() {
                 </section>
 
                 <section className={styles.profileSection}>
-                    <h2 className={styles.sectionTitle}>Update Password</h2>
+                    <h2 className={styles.sectionTitle}>
+                        {t('profile.vendor-profile.updatePassword')}
+                    </h2>
                     <PasswordForm onSubmit={handlePasswordUpdate} isLoading={isLoading} />
                 </section>
             </div>
