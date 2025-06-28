@@ -110,7 +110,7 @@ export default function Footer() {
 
                 <div className={styles.footerBottom}>
                     <p>
-                        &copy; {currentYear} MrZenn Bot. {t('footer.rights')}.
+                        &copy; {currentYear} MrZenn Bot. {t('footer_rights')}.
                     </p>
                 </div>
             </div>

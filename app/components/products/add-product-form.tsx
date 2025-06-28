@@ -15,6 +15,8 @@ import { ProductFormDataType, ProductType } from '../services/types/products';
 import { ProductService } from '../services/product.service';
 import { UploadAnimation } from './utils/upload-animation';
 import utils from '../services/utils.service';
+import { useAuthStore } from '@/app/store/useAuthStore';
+import PlanSubscriptionModal from './plan-subscription-modal';
 
 // Define the initial form state
 const initialFormData: ProductFormDataType = {
@@ -51,6 +53,7 @@ export default function AddProductForm() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [currentStep, setCurrentStep] = useState(1);
     const [isSubmitted, setIsSubmitted] = useState(false);
+    const [showPlanNotice, setShowPlanNotice] = useState(false);
     const [savedProduct, setSavedProduct] = useState<ProductType>();
     const [userPlanLimit, setUserPlanLimit] = useState<UserPlanLimitType>({
         maxGalleryImages: 12,
@@ -58,11 +61,18 @@ export default function AddProductForm() {
         maxProducts: 25,
     });
     const { getPlan } = useUserPlanStore();
+    const { user } = useAuthStore();
 
     const fetchUserPlan = useCallback(async () => {
         const userPlan = await getPlan();
-        if ('error' in userPlan) {
-            console.error('Failed to fetch plan:', userPlan.error);
+        console.log({ userPlan });
+        if (
+            !userPlan ||
+            (typeof userPlan === 'object' && 'error' in userPlan) ||
+            !user ||
+            (userPlan && 'vendorId' in userPlan && userPlan.vendorId !== user._id)
+        ) {
+            setShowPlanNotice(true);
         } else {
             setUserPlanLimit({
                 maxGalleryImages: Number(userPlan.planId.options.imagesPerProduct),
@@ -70,7 +80,7 @@ export default function AddProductForm() {
                 maxProducts: Number(userPlan.planId.options.products),
             });
         }
-    }, [getPlan]);
+    }, [getPlan, userPlanLimit]);
 
     // Check if all required fields are filled to determine if the product is available
     useEffect(() => {
@@ -92,9 +102,7 @@ export default function AddProductForm() {
             ...prev,
             isAvailable: requiredFieldsFilled,
         }));
-        fetchUserPlan();
     }, [
-        fetchUserPlan,
         formDataState.name,
         formDataState.image,
         formDataState.description,
@@ -104,6 +112,10 @@ export default function AddProductForm() {
         formDataState.deliveryAgentId,
         formDataState.category,
     ]);
+
+    useEffect(() => {
+      fetchUserPlan();
+    }, [])
 
     // Handle form field changes
     const handleChange = (
@@ -283,6 +295,8 @@ export default function AddProductForm() {
             setIsSubmitting(false);
         }
     };
+
+    if (showPlanNotice) return <PlanSubscriptionModal />;
 
     // If the product was successfully submitted, show the success screen
     if (isSubmitted) {

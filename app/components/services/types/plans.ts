@@ -13,6 +13,7 @@ export interface MyPlanType {
     end_date?: Date;
     availability: boolean;
     last_charged?: Date;
+    vendorId: string;
 }
 
 export interface VendorPlanType {
@@ -108,4 +109,5 @@ export interface UserPlanState {
     userPlan: MyPlanType | null;
     isLoading: boolean;
     getPlan: () => Promise<{ error: boolean | string } | MyPlanType>;
+    clearPlan: () => void;
 }

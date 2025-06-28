@@ -168,6 +168,12 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                             product.isAvailable ? styles.active : styles.inactive
                         }`}
                     >
+                        <span
+                            style={{ fontSize: 'larger' }}
+                            className={product.isActive ? styles.active : styles.inactive}
+                        >
+                            ◉
+                        </span>{' '}
                         {product.isAvailable ? 'Active' : 'Inactive'}
                     </div>
                     {/* Product Image */}

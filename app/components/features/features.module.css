@@ -5,8 +5,14 @@
 .featuresTitle {
   text-align: center;
   font-size: 2.5rem;
-  margin-bottom: 3rem;
   color: var(--text-color);
+}
+
+.featuresSubTitle {
+  text-align: center;
+  font-size: medium;
+  width: 100%;
+  margin-bottom: 3rem;
 }
 
 .featureCards {

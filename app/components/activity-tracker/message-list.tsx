@@ -82,9 +82,7 @@ export default function MessageList({ product }: MessageListProps) {
             {groupedMessages.map((group, groupIndex) => (
                 <div key={groupIndex} className={styles.messageGroup}>
                     <div className={styles.dateHeader}>
-                        <span>
-                            {formatDate(group.date)} {groupIndex}
-                        </span>
+                        <span>{formatDate(group.date)}</span>
                     </div>
 
                     {group.messages.map((message, messageIndex) => {

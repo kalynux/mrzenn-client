@@ -75,7 +75,7 @@ export class ProductService extends HttpService {
             const reqData: SendParams = {
                 route: 'PRODUCTS',
                 method: 'PUT',
-                data: this.convertToFormData(dataToUpdate, backAction.addProduct),
+                data: this.convertToFormData(dataToUpdate, backAction.updateProduct),
                 backAction: backAction.updateProduct,
             };
 

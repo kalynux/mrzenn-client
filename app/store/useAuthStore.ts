@@ -131,16 +131,18 @@ export const useAuthStore = create<AuthState>()(
                 set({ isLoading: true });
 
                 try {
-                    const auth = new AuthService();
-                    await auth.logout();
-
-                    StorageService.removeToken();
                     set({
                         user: null,
                         isAuthenticated: false,
                         redirectPath: null,
                         role: null,
                     });
+
+                    const auth = new AuthService();
+                    await auth.logout();
+
+                    StorageService.removeToken();
+
                     return { error: false };
                 } catch (error) {
                     return { error: (error as Error).message };

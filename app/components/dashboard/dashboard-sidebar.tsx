@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import styles from './dashboard-sidebar.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
+import { useUserPlanStore } from '@/app/store/useUserPlan';
 
 export default function DashboardSidebar() {
     const pathname = usePathname();
@@ -12,6 +13,7 @@ export default function DashboardSidebar() {
     const sidebarRef = useRef<HTMLDivElement>(null);
     const [mediaQuery, setMediaQuery] = useState<MediaQueryList | null>(null);
     const { logout } = useAuthStore();
+    const { clearPlan } = useUserPlanStore();
 
     const toggleSidebar = () => {
         setIsCollapsed(!isCollapsed);
@@ -19,6 +21,7 @@ export default function DashboardSidebar() {
 
     const onLogout = async () => {
         const { error } = await logout();
+        clearPlan();
         if (!error) {
             if (mediaQuery && mediaQuery.matches) toggleSidebar();
         }

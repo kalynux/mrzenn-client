@@ -21,6 +21,7 @@ import { useUserPlanStore } from '@/app/store/useUserPlan';
 import { ProductService } from '../services/product.service';
 import { UploadAnimation } from './utils/upload-animation';
 import utils from '../services/utils.service';
+import { useAuthStore } from '@/app/store/useAuthStore';
 
 // Define the form data structure for editing
 // export interface UpdateProductType {
@@ -104,11 +105,21 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
     });
 
     const { getPlan } = useUserPlanStore();
+    const { user } = useAuthStore();
 
     const fetchUserPlan = useCallback(async () => {
         const userPlan = await getPlan();
-        if ('error' in userPlan) {
-            console.error('Failed to fetch plan:', userPlan.error);
+        console.log({ userPlan });
+        if (
+            'error' in userPlan ||
+            !user ||
+            ('vendorId' in userPlan && userPlan.vendorId !== user._id)
+        ) {
+            if ('error' in userPlan) {
+                console.error('Failed to fetch plan:', userPlan.error);
+            } else {
+                console.error('Failed to fetch plan');
+            }
         } else {
             setUserPlanLimit({
                 maxGalleryImages: Number(userPlan.planId.options.imagesPerProduct),
@@ -325,7 +336,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
         } catch (error) {
             console.error('Error updating product:', error);
             setErrors({
-                submit: 'Failed to update product. Please try again.',
+                submit: (error as Error).message || 'Failed to update product. Please try again.',
             });
         } finally {
             setIsSubmitting(false);

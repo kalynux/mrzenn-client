@@ -49,12 +49,12 @@
 }
 
 .topUpButton {
-  background: linear-gradient(135deg, #10b981, #059669);
+  background: linear-gradient(135deg, #aa25d3, #5c0596);
   color: white;
 }
 
 .topUpButton:hover {
-  background: linear-gradient(135deg, #059669, #047857);
+  background: linear-gradient(135deg, #5c0596, #590478);
 }
 
 .renewButton {

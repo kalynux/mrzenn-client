@@ -30,6 +30,9 @@ export const useUserPlanStore = create<UserPlanState>()(
                     return plan;
                 }
             },
+            clearPlan: () => {
+                set({ userPlan: null });
+            },
         }),
         {
             name: 'vendor-plan',

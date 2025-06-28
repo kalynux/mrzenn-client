@@ -2,6 +2,7 @@ export const backAction = {
     // plans
     getPlans: 'getPlans',
     getMyPlans: 'getMyPlans',
+    startFreeTrial: 'startFreeTrial',
     changePlanStatus: 'changePlanStatus',
     getPlanTransactions: 'getPlanTransactions',
     // activity
@@ -76,6 +77,7 @@ export const endPoint = {
     PLANS: {
         getPlans: '/plans',
         getMyPlans: '/my/plans',
+        startFreeTrial: '/plan/start-free-trial',
         changePlanStatus: '/my/plans/status',
         getPlanTransactions: '/my/plans/transactions',
     },

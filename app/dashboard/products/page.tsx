@@ -1,7 +1,7 @@
 import ProductListing from "@/app/components/products/product-listing"
 
 export const metadata = {
-  title: "Products - MzZenn Bot Dashboard",
+  title: "Products - MrZenn Bot Dashboard",
   description: "Manage your product listings",
 }
 

@@ -53,6 +53,24 @@ export class PlanService extends HttpService {
         }
     };
 
+    startFreeTrial = async (userPlanId: string): Promise<MyPlanType> => {
+        try {
+            const reqData: SendParams = {
+                route: 'PLANS',
+                method: 'POST',
+                data: { userPlanId },
+                backAction: backAction.startFreeTrial,
+            };
+
+            const { success, data, message } = await super.send(reqData);
+            console.log({ success, data, message });
+            if (!success) throw new Error(message);
+            return data;
+        } catch (error) {
+            throw error;
+        }
+    };
+
     changePlanStatus = async (
         userPlanId: string,
         newStatus: PLAN_STATUS

@@ -127,7 +127,7 @@
 
 .nextButton,
 .submitButton {
-  background-color: var(--primary-color, #25d366);
+  background-color: var(--primary-color, #aa25d3);
   color: white;
   border: none;
 }

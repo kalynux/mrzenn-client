@@ -64,7 +64,7 @@
 .select:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+  box-shadow: 0 0 0 3px rgba(159, 37, 211, 0.1);
 }
 
 .inputError {

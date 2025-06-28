@@ -17,10 +17,10 @@ interface CommandExample {
 // Command data
 const commands: Record<string, CommandExample> = {
     product: {
-        pattern: '@product: P-XXX-NNN-XN-000 (case-insensitive)',
-        description: 'Specifies a product using its unique code.',
-        example: '@product: P-ABC-123-A1-000',
-        validation: 'Where "X" are letters and "N" are number',
+        pattern: '@product: {category}-XXN',
+        description: 'Specifies a product using its unique code. (case-insensitive)',
+        example: '@product: FOOD-AB2',
+        validation: 'Where "X" are letters and "N" is a number',
     },
     address: {
         pattern: '@address: [Text]',
@@ -48,45 +48,53 @@ const commands: Record<string, CommandExample> = {
     },
     interested: {
         pattern: '@interested[: ProductCode]',
-        description: 'Indicates interest in a product (optionally specifies which).',
-        example: '@interested or @interested: P-XYZ-456-B2-000',
+        description:
+            'Indicates interest in a product (optionally specifies which product by code).',
+        example: '@interested or @interested: FASHION-AX4',
         validation: 'Same as product code if provided',
     },
     homeDelivery: {
         pattern: '@home_delivery[: ProductCode]',
         description: 'Specifies home delivery preference with optional product.',
-        example: '@home_delivery or @home_delivery: P-DEF-789-C3-000',
+        example: '@home_delivery or @home_delivery: FASHION-AX4',
+        validation: 'Same as product code if provided',
     },
     pickup: {
         pattern: '@pickup[: ProductCode]',
         description: 'Specifies pickup preference with optional product.',
-        example: '@pickup or @pickup: P-DEF-789-C3-000',
+        example: '@pickup or @pickup: FASHION-AX4',
+        validation: 'Same as product code if provided',
     },
     moreOptions: {
         pattern: '@more_options[: ProductCode]',
         description: 'Navigation command with optional product context.',
-        example: '@more_options: P-GHI-012-D4-000',
+        example: '@more_options or @more_options: FOOD-AB1',
+        validation: 'Same as product code if provided',
     },
     gallery: {
         pattern: '@gallery[: ProductCode]',
         description: 'Navigation command to view product gallery with optional product context.',
-        example: '@gallery: P-GHI-012-D4-000',
+        example: '@gallery or @gallery: FOOD-AB1',
+        validation: 'Same as product code if provided',
     },
     faq: {
         pattern: '@faq[: ProductCode]',
         description: 'Navigation command to view FAQs with optional product context.',
-        example: '@faq: P-GHI-012-D4-000',
+        example: '@faq or @faq: FOOD-AB1',
+        validation: 'Same as product code if provided',
     },
     vendorContact: {
         pattern: '@vendor_contact[: ProductCode]',
         description: 'Navigation command to contact vendor with optional product context.',
-        example: '@vendor_contact: P-GHI-012-D4-000',
+        example: '@vendor_contact or @vendor_contact: FOOD-AB1',
+        validation: 'Same as product code if provided',
     },
     moreFromVendor: {
         pattern: '@more_from_vendor[: ProductCode]',
         description:
             'Navigation command to view more products from vendor with optional product context.',
-        example: '@more_from_vendor: P-GHI-012-D4-000',
+        example: '@more_from_vendor or @more_from_vendor: FOOD-AB1',
+        validation: 'Same as product code if provided',
     },
     help: {
         pattern: '@help',
@@ -98,10 +106,17 @@ const commands: Record<string, CommandExample> = {
 
 // Group commands by category
 const commandCategories = {
-    'Basic Commands': ['product', 'address', 'name', 'telephone', 'language', 'help'],
-    'Product Interest': ['interested'],
+    'Basic Commands': ['product', 'language', 'help'],
+    'Product Options': [
+        'interested',
+        'moreOptions',
+        'gallery',
+        'faq',
+        'vendorContact',
+        'moreFromVendor',
+    ],
     'Delivery Options': ['homeDelivery', 'pickup'],
-    'Navigation Commands': ['moreOptions', 'gallery', 'faq', 'vendorContact', 'moreFromVendor'],
+    // 'Navigation Commands': [],
 };
 
 export default function HelpSupport() {
@@ -111,10 +126,7 @@ export default function HelpSupport() {
         <div className={styles.container}>
             <div className={styles.header}>
                 <h1>Help & Support</h1>
-                <p>
-                    Learn how to interact with our bot using the commands below. You can also submit
-                    your request directly from this page.
-                </p>
+                <p>Learn how to interact with our bot using the commands below.</p>
             </div>
 
             <div className={styles.content}>

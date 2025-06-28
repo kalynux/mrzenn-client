@@ -50,7 +50,7 @@ export default function SuccessPopup({
                             fill="none"
                             xmlns="http://www.w3.org/2000/svg"
                         >
-                            <circle cx="12" cy="12" r="10" fill="#10B981" />
+                            <circle cx="12" cy="12" r="10" fill="#aa25d3" />
                             <path
                                 d="m9 12 2 2 4-4"
                                 stroke="white"

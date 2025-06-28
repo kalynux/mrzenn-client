@@ -5,6 +5,8 @@ import { useState, type FormEvent, type ChangeEvent } from 'react';
 import styles from './profile-form.module.css';
 import { UpdateUser, User } from '../services/types/auth';
 import utils from '../services/utils.service';
+import { useLanguage } from '../language-provider';
+import { Language } from '@/app/types/language';
 
 interface ProfileFormProps {
     profileData: User;
@@ -13,11 +15,14 @@ interface ProfileFormProps {
 }
 
 export default function ProfileForm({ profileData, onSubmit, isLoading }: ProfileFormProps) {
+    const { t, setLanguage } = useLanguage();
     const [formData, setFormData] = useState<User>(profileData);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
     // Handle form input changes
-    const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const handleChange = (
+        e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+    ) => {
         const { name, value, type } = e.target;
         const phoneType = ['primaryPhone', 'whatsapp'];
         // Handle checkbox inputs
@@ -48,39 +53,6 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
             });
         }
     };
-
-    // Validate form data
-    // const validateForm = (): boolean => {
-    //     const newErrors: Record<string, string> = {};
-
-    //     // Required fields validation
-    //     if (!formData.name.trim()) {
-    //         newErrors.name = 'Name is required';
-    //     }
-
-    //     if (!formData.primaryPhone.trim()) {
-    //         newErrors.primaryPhone = 'Primary phone number is required';
-    //     } else if (!/^\+?[0-9]{10,15}$/.test(formData.primaryPhone.trim())) {
-    //         newErrors.primaryPhone = 'Enter a valid phone number';
-    //     }
-
-    //     if (!formData.whatsapp.trim()) {
-    //         newErrors.whatsapp = 'WhatsApp number is required';
-    //     } else if (!/^\+?[0-9]{10,15}$/.test(formData.whatsapp.trim())) {
-    //         newErrors.whatsapp = 'Enter a valid WhatsApp number';
-    //     }
-
-    //     if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-    //         newErrors.email = 'Enter a valid email address';
-    //     }
-
-    //     if (!formData.address.trim()) {
-    //         newErrors.address = 'Address is required';
-    //     }
-
-    //     setErrors(newErrors);
-    //     return Object.keys(newErrors).length === 0;
-    // };
 
     // Handle form submission
     const handleSubmit = async (e: FormEvent) => {
@@ -202,7 +174,10 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
                     id="language"
                     name="language"
                     value={formData.language}
-                    onChange={handleChange}
+                    onChange={(e) => {
+                        handleChange(e);
+                        setLanguage(e.target.value as Language);
+                    }}
                     className={styles.select}
                     disabled={isLoading}
                 >

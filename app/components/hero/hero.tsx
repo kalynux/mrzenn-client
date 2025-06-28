@@ -11,8 +11,8 @@ export default function Hero() {
         <section id="home" className={styles.hero}>
             <div className={`container ${styles.heroContainer}`}>
                 <div className={styles.heroContent}>
-                    <h1 className={styles.heroTitle}>{t('hero.title')}</h1>
-                    <p className={styles.heroSubtitle}>{t('hero.subtitle')}</p>
+                    <h1 className={styles.heroTitle}>{t('hero_title')}</h1>
+                    <p className={styles.heroSubtitle}>{t('hero_subtitle')}</p>
                     {t('connect_as')}: 
                     <div className={styles.cta_container}>
                         <button className={styles.heroButton}>
@@ -26,7 +26,7 @@ export default function Hero() {
                 <div className={styles.heroImage}>
                     <div className={styles.imageWrapper}>
                         <div className={styles.chatBubble}>
-                            <span>👋 {t('hero.subtitle')}</span>
+                            <span>👋 {t('hero_subtitle_chat')}</span>
                         </div>
                         <div className={styles.phone}>
                             <div className={styles.phoneInner}>
@@ -38,13 +38,13 @@ export default function Hero() {
                                     >
                                         <path
                                             d="M16 30.5C23.9036 30.5 30.5 23.9036 30.5 16C30.5 8.09644 23.9036 1.5 16 1.5C8.09644 1.5 1.5 8.09644 1.5 16C1.5 23.9036 8.09644 30.5 16 30.5Z"
-                                            fill="#25D366"
+                                            fill="#aa25d3"
                                         />
                                         <path
                                             fillRule="evenodd"
                                             clipRule="evenodd"
                                             d="M16 30.5C23.9036 30.5 30.5 23.9036 30.5 16C30.5 8.09644 23.9036 1.5 16 1.5C8.09644 1.5 1.5 8.09644 1.5 16C1.5 23.9036 8.09644 30.5 16 30.5ZM16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32Z"
-                                            fill="#25D366"
+                                            fill="#aa25d3"
                                         />
                                         <path
                                             fillRule="evenodd"

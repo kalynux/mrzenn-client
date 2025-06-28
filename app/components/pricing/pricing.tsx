@@ -73,13 +73,13 @@ export default function Pricing({ planId }: PricingPageProps) {
 
     useEffect(() => {
         fetchPlans();
-    }, [fetchPlans]);
+    }, []);
 
     return (
         <section id="pricing" className={`section ${styles.pricing}`}>
             <div className="container">
-                <h2 className={styles.pricingTitle}>{t('pricing.title')}</h2>
-                <p className={styles.pricingDescription}>{t('pricing.description')}</p>
+                <h2 className={styles.pricingTitle}>{t('pricing_title')}</h2>
+                <p className={styles.pricingDescription}>{t('pricing_description')}</p>
 
                 {loading ? (
                     <section id="pricing" className={`section ${styles.pricing}`}>
@@ -248,9 +248,7 @@ export default function Pricing({ planId }: PricingPageProps) {
                                         className={styles.planButton}
                                         onClick={() => handleStartTrial(plan)}
                                     >
-                                        {plan.name === 'Zenn-Auto'
-                                            ? 'Start Pay-as-you-go'
-                                            : 'Start Free Trial'}
+                                        Start 3-Days Trial
                                     </button>
                                 </div>
                             ))}

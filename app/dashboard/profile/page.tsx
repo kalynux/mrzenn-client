@@ -1,7 +1,7 @@
 import VendorProfile from '../../components/profile/vendor-profile';
 
 export const metadata = {
-    title: 'Vendor Profile - MzZenn Bot Dashboard',
+    title: 'Vendor Profile - MrZenn Bot Dashboard',
     description: 'View and update your vendor profile information',
 };
 

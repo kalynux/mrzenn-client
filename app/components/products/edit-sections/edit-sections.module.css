@@ -282,7 +282,7 @@
 .selectedAgent {
   margin-top: 1rem;
   padding: 0.75rem;
-  background-color: rgba(37, 211, 102, 0.1);
+  background-color: rgba(159, 37, 211, 0.1);
   border-radius: 4px;
   display: flex;
   align-items: center;

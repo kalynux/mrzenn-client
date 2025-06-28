@@ -59,13 +59,13 @@ export default function ProductListing() {
     // Fetch products on component mount
     useEffect(() => {
         fetchProducts();
-    }, [fetchProducts]);
+    }, []);
 
     return (
         <div className={styles.productListing}>
             <div className={styles.header}>
                 <h1 className={styles.title}>
-                    Products {products.length && `(${products.length})`}
+                    Products {products.length ? `(${products.length})` : ''}
                 </h1>
                 <p className={styles.subtitle}>Manage your product listings</p>
                 <Link href="/dashboard/products/add" className={styles.addButton}>

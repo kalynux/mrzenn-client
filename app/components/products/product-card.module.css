@@ -23,15 +23,15 @@
     font-size: 0.75rem;
     font-weight: 500;
     z-index: 1;
+    background-color: white;
 }
 
-.statusBadge.active {
-    background-color: rgba(37, 211, 102, 0.1);
+.active {
     color: var(--primary-color);
 }
 
-.statusBadge.inactive {
-    background-color: rgba(229, 57, 53, 0.1);
+.inactive {
+    /* background-color: rgba(229, 57, 53, 0.1); */
     color: #e53935;
 }
 

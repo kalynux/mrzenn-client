@@ -17,7 +17,7 @@
 .successIcon {
   width: 80px;
   height: 80px;
-  background-color: rgba(37, 211, 102, 0.1);
+  background-color: rgba(159, 37, 211, 0.1);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -117,13 +117,13 @@
 }
 
 .whatsappButton {
-  background-color: #25d366;
+  background-color: #aa25d3;
   color: white;
   border: none;
 }
 
 .whatsappButton:hover {
-  background-color: #128c7e;
+  background-color: #55128c;
 }
 
 .whatsappButton svg {

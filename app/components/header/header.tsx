@@ -34,16 +34,16 @@ export default function Header() {
                 <nav className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}>
                     <ul className={styles.navList}>
                         <li className={styles.navItem}>
-                            <Link href="/connect">{t('nav.connect')}</Link>
+                            <Link href="/connect">{t('nav_connect')}</Link>
                         </li>
                         <li className={styles.navItem}>
-                            <Link href="/#features">{t('nav.features')}</Link>
+                            <Link href="/#features">{t('nav_features')}</Link>
                         </li>
                         <li className={styles.navItem}>
-                            <Link href="/#pricing">{t('nav.pricing')}</Link>
+                            <Link href="/#pricing">{t('nav_pricing')}</Link>
                         </li>
                         <li className={styles.navItem}>
-                            <Link href="/help">{t('nav.help')}</Link>
+                            <Link href="/help">{t('nav_help')}</Link>
                         </li>
                     </ul>
 
@@ -71,7 +71,7 @@ export default function Header() {
                         <button
                             className={styles.themeToggle}
                             onClick={toggleTheme}
-                            aria-label={t('theme.toggle')}
+                            aria-label={t('theme_toggle')}
                         >
                             {theme === 'light' ? '🌙' : '☀️'}
                         </button>

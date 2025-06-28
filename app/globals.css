@@ -1,7 +1,7 @@
 :root {
   /* WhatsApp-inspired colors - Light Theme */
-  --primary-color: #25d366;
-  --secondary-color: #128c7e;
+  --primary-color: #aa25d3;
+  --secondary-color: #55128c;
   --text-color: #333333;
   --secondary-text-color: #6d6d6d;
   /* --background-color: #ffffff;
@@ -10,7 +10,7 @@
   --card-background: #ffffff;
   --card-background-2: #ececec;
   --border-color: #d3d3d3;
-  --header-background: #075e54;
+  --header-background: #2e075e;
   --header-text: #ffffff;
   --footer-background: #273443;
   --footer-text: #ffffff;
@@ -36,12 +36,15 @@
   --error-background: #fff1f1;
   --error-border: #ffdddd;
   --input-background: #f5f7fa;
+  --chat-background: #e5e4d5;
 }
 
 [data-theme="dark"] {
   /* WhatsApp-inspired colors - Dark Theme */
-  --primary-color: #25d366;
-  --secondary-color: #128c7e;
+  --primary-color-test: #25d366z;
+  --secondary-color-test: #128c7ez;
+  --primary-color: #aa25d3;
+  --secondary-color: #55128c;
   --text-color: #f0f0f0;
   --secondary-text-color: #b8b8b8;
   --background-color: #121b22;
@@ -74,6 +77,7 @@
   --error-background: #432222;
   --error-border: #633434;
   --input-background: #343c46;
+  --chat-background: #111813;
 }
 
 * {

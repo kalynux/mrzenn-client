@@ -132,7 +132,7 @@
 .whatsappButton {
     flex: 1;
     padding: 0.875rem 1.5rem;
-    background: linear-gradient(135deg, #25d366, #128c7e);
+    background: linear-gradient(135deg, #aa25d3, #55128c);
     color: white;
     border: none;
     border-radius: 8px;

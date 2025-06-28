@@ -2,7 +2,7 @@
 
 import type React from 'react';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import styles from './payment-modal.module.css';
 import { PaymentInfo, PlanType } from '../services/types/plans';
 import utils from '../services/utils.service';
@@ -30,6 +30,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [showConfirmation, setShowConfirmation] = useState(false);
     const [transactionData, setTransactionData] = useState<any>(null);
+    const [isTrial, setIsTrial] = useState(false);
     const { language } = useLanguage();
 
     const validateForm = () => {
@@ -94,15 +95,39 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
         }
     };
 
+    const checkUserPlan = useCallback(async () => {
+        try {
+            setLoading(true);
+            const planService = new PlanService();
+            const data = await planService.getMyPlans();
+            if (!data) {
+                setIsTrial(true);
+                const data = await planService.startFreeTrial(plan._id);
+                if (data) {
+                    alert(
+                        `Your Free-Trial to ZENN-${
+                            data.plan_type
+                        } has successfully been activated!${
+                            data.end_date ? ' - End: ' + data.end_date : ''
+                        }`
+                    );
+                    return onClose();
+                }
+            }
+        } catch (error) {
+            alert((error as Error).message || 'An error occured while subcribing. Try again');
+        } finally {
+            setLoading(false);
+        }
+    }, [isTrial]);
+
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({
             ...prev,
             [name]:
                 name === 'amount'
-                    ? Number(value) <= 999
-                        ? 1000
-                        : Number(value)
+                    ? Number(value)
                     : name === 'phone'
                     ? value.toString().startsWith('+')
                         ? value
@@ -120,6 +145,10 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
             }));
         }
     };
+
+    useEffect(() => {
+        checkUserPlan();
+    }, []);
 
     return (
         <div className={styles.modalOverlay} onClick={onClose}>
@@ -196,7 +225,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                         {errors.email && <span className={styles.errorText}>{errors.email}</span>}
                     </div>
 
-                    {isAutoPlan && (
+                    {isAutoPlan && !isTrial && (
                         <div className={styles.formGroup}>
                             <label htmlFor="amount">Amount ({plan.currency || 'FCFA'}) *</label>
                             <input
@@ -208,7 +237,8 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                                 className={`${styles.formControl} ${
                                     errors.amount ? styles.error : ''
                                 }`}
-                                min="100"
+                                min="1000"
+                                step="500"
                                 disabled={!isAutoPlan}
                             />
                             {errors.amount && (
@@ -227,7 +257,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                             Cancel
                         </button>
                         <button type="submit" className={styles.submitButton} disabled={loading}>
-                            {loading ? 'Processing...' : 'Process Payment'}
+                            {loading ? 'Processing...' : isTrial ? 'Subscribe' : 'Process Payment'}
                         </button>
                     </div>
                 </form>
