@@ -80,7 +80,7 @@ export default function SettingsForm({ data, isActive, onToggle }: SettingsFormP
                                 </label>
                             </div>
 
-                            <div className={styles.settingItem}>
+                            {/* <div className={styles.settingItem}>
                                 <div className={styles.settingInfo}>
                                     <h4 className={styles.settingTitle}>Active Status</h4>
                                     <p className={styles.settingDescription}>
@@ -99,7 +99,7 @@ export default function SettingsForm({ data, isActive, onToggle }: SettingsFormP
                                     />
                                     <span className={styles.toggleSlider}></span>
                                 </label>
-                            </div>
+                            </div> */}
                         </div>
 
                         <div className={styles.formActions}>

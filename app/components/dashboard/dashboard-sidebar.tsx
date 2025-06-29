@@ -6,6 +6,8 @@ import { usePathname } from 'next/navigation';
 import styles from './dashboard-sidebar.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import { useUserPlanStore } from '@/app/store/useUserPlan';
+import { appInfo } from '@/app/data/appInfo';
+import Image from 'next/image';
 
 export default function DashboardSidebar() {
     const pathname = usePathname();
@@ -71,8 +73,18 @@ export default function DashboardSidebar() {
         >
             <div className={styles.sidebarHeader}>
                 <div className={styles.logo}>
-                    <span className={styles.logoIcon}>M</span>
-                    {!isCollapsed && <span className={styles.logoText}>MrZenn</span>}
+                    <Link href={'/#home'}>
+                        <span className={styles.logoIcon}>
+                            <Image
+                                src={appInfo.logo || '/placeholder.svg'}
+                                alt={appInfo.title}
+                                // className={styles}
+                                width={45}
+                                height={45}
+                            />
+                        </span>
+                    </Link>
+                    {!isCollapsed && <span className={styles.logoText}>{appInfo.name}</span>}
                 </div>
                 <button
                     className={styles.collapseButton}

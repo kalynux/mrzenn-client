@@ -1,5 +1,6 @@
 import Footer from '../components/footer/footer';
 import Header from '../components/header/header';
+import { appInfo } from '../data/appInfo';
 
 export default async function PrivacyPage() {
     return (
@@ -479,7 +480,7 @@ export default async function PrivacyPage() {
                         <p>
                             By email:
                             <a
-                                href="mailto:mrzennbot@gmail.com"
+                                href={`mailto:${appInfo.supportEmails[0]}`}
                                 rel="external nofollow noopener"
                                 target="_blank"
                             >
@@ -491,7 +492,7 @@ export default async function PrivacyPage() {
                         <p>
                             By visiting this page on our website:
                             <a
-                                href="https://www.mrzenn.com/help"
+                                href={`${appInfo.appLink}/help`}
                                 rel="external nofollow noopener"
                                 target="_blank"
                             >
@@ -503,7 +504,7 @@ export default async function PrivacyPage() {
                         <p>
                             By whatsapp number:
                             <a
-                                href="https://wa.me/237621236023"
+                                href={`https://wa.me/${appInfo.whatsappSupportNumbers[0]}`}
                                 rel="external nofollow noopener"
                                 target="_blank"
                             >

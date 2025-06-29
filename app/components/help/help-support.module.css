@@ -74,11 +74,17 @@
     color: var(--foreground);
 }
 
-.formSection {
+.contactSection {
     background-color: var(--background-secondary);
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     padding: 1.5rem;
+}
+
+.gridSection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
 }
 
 /* Dark mode styles */

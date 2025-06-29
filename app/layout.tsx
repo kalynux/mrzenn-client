@@ -16,7 +16,7 @@ export const metadata: Metadata = {
         type: appInfo.type,
         images: [
             {
-                url: appInfo.link + '/favicon.ico',
+                url: appInfo.link + appInfo.favicon,
                 width: 1200,
                 height: 630,
             },
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: appInfo.title,
         description: appInfo.description,
-        images: [appInfo.link + '/favicon.ico'],
+        images: [appInfo.link + appInfo.favicon],
     },
 };
 

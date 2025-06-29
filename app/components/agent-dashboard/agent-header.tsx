@@ -1,11 +1,14 @@
 'use client';
 
 import { useState } from 'react';
-import { Bell, Search, Sun, Moon, User, LogOut, Package } from 'lucide-react';
+import { Bell, Search, Sun, Moon, User, LogOut } from 'lucide-react';
 import { useTheme } from '../theme-provider';
 import styles from './agent-header.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
+import Link from 'next/link';
+import { appInfo } from '@/app/data/appInfo';
 
 export default function AgentHeader() {
     const router = useRouter();
@@ -24,7 +27,16 @@ export default function AgentHeader() {
         </div> */}
 
                 <div className={styles.logo}>
-                    <Package className={styles.logoIcon} />
+                    <Link href={'/#home'}>
+                        <span className={styles.logoIcon}>
+                            <Image
+                                src={appInfo.logo || '/placeholder.svg'}
+                                alt={appInfo.title}
+                                width={45}
+                                height={45}
+                            />
+                        </span>
+                    </Link>
                     <span className={styles.logoText}>Agent Portal</span>
                 </div>
 

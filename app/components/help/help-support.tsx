@@ -4,6 +4,8 @@ import { useState } from 'react';
 import CommandDisplay from './command-display';
 import RequestForm from './request-form';
 import styles from './help-support.module.css';
+import ContactCard from '../contacts/contact-card';
+import { appInfo } from '@/app/data/appInfo';
 
 // Define the command data structure
 interface CommandExample {
@@ -159,9 +161,19 @@ export default function HelpSupport() {
                     </div>
                 </div>
 
-                {/* <div className={styles.formSection}>
-                    <RequestForm commands={commands} />
-                </div> */}
+                <div className={styles.contactSection}>
+                    <h3>Contact Us</h3>
+                    {/* <RequestForm commands={commands} /> */}
+                    <div className={styles.gridSection}>
+                        <ContactCard type="email" value={appInfo.supportEmails[0]} />
+                        <ContactCard type="whatsapp" value={appInfo.whatsappSupportNumbers[0]} />
+                        <ContactCard
+                            type="hours"
+                            value="Mon-Fri: 9:00 AM - 6:00 PM"
+                            clickable={false}
+                        />
+                    </div>
+                </div>
             </div>
         </div>
     );

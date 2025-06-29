@@ -7,6 +7,7 @@ import { ChevronDown, ChevronUp, Save, X, Plus, Minus } from 'lucide-react';
 import styles from './profile-forms.module.css';
 import { DeliveryAgent, RegisterDeliveryAgent, UpdateUser } from '../services/types/auth';
 import { useAuthStore } from '@/app/store/useAuthStore';
+import { cameroonRegions } from '../constants/countries.constant';
 
 // interface ProfessionalInfoData {
 //   region: string[]
@@ -14,13 +15,17 @@ import { useAuthStore } from '@/app/store/useAuthStore';
 // }
 
 interface ProfessionalInfoFormProps {
-    data: DeliveryAgent
+    data: DeliveryAgent;
     // onUpdate: (updates: Partial<DeliveryAgent>) => void
     isActive: boolean;
     onToggle: () => void;
 }
 
-export default function ProfessionalInfoForm({ data, isActive, onToggle }: ProfessionalInfoFormProps) {
+export default function ProfessionalInfoForm({
+    data,
+    isActive,
+    onToggle,
+}: ProfessionalInfoFormProps) {
     const [isEditing, setIsEditing] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { update, isLoading } = useAuthStore();
@@ -50,6 +55,7 @@ export default function ProfessionalInfoForm({ data, isActive, onToggle }: Profe
     };
 
     const addRegion = () => {
+        setErrorMessage(null);
         if (formData.region.every((region) => region.trim().length > 0)) {
             setFormData({ ...formData, region: [...(formData.region || []), ''] });
         } else {
@@ -58,11 +64,13 @@ export default function ProfessionalInfoForm({ data, isActive, onToggle }: Profe
     };
 
     const removeRegion = (index: number) => {
+        setErrorMessage(null);
         const newRegions = (formData.region || []).filter((_, i) => i !== index);
         setFormData({ ...formData, region: newRegions });
     };
 
     const updateRegion = (index: number, value: string) => {
+        setErrorMessage(null);
         const newRegions = [...formData.region];
         newRegions[index] = value;
         setFormData({ ...formData, region: newRegions });
@@ -74,7 +82,7 @@ export default function ProfessionalInfoForm({ data, isActive, onToggle }: Profe
                 <h3 className={styles.sectionTitle}>Professional Information</h3>
                 {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
             </div>
-{errorMessage && (
+            {errorMessage && (
                 <div className={styles.errorMessage}>
                     <span>{errorMessage}</span>
                 </div>
@@ -86,15 +94,32 @@ export default function ProfessionalInfoForm({ data, isActive, onToggle }: Profe
                             <label className={styles.label}>Service Regions *</label>
                             {formData.region.map((region, index) => (
                                 <div key={index} className={styles.regionInput}>
-                                    <input
-                                        type="text"
+                                    <select
                                         value={region}
-                                        onChange={(e) => updateRegion(index, e.target.value)}
+                                        onChange={(e) =>
+                                            updateRegion(index, e.target.value)
+                                        }
                                         disabled={!isEditing}
                                         required
-                                        className={styles.input}
-                                        placeholder="Enter region name"
-                                    />
+                                        className={styles.select}
+                                        aria-placeholder="Select a region"
+                                    >
+                                        <option value="">Select a region...</option>
+                                        {cameroonRegions.map((reg) => (
+                                            <option
+                                                key={reg}
+                                                value={reg}
+                                                disabled={
+                                                    formData.region.includes(reg) &&
+                                                    formData.region[index] !== reg
+                                                }
+                                            >
+                                                {reg}
+                                            </option>
+                                        ))}
+                                        {/* <option value="fr">Français</option>
+                                        <option value="en">English</option> */}
+                                    </select>
                                     {isEditing && formData.region.length > 1 && (
                                         <button
                                             type="button"

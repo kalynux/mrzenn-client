@@ -48,7 +48,7 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
     };
 
     const updateFee = (type: 'standard' | 'express', value: string) => {
-        const numValue = Number.parseFloat(value) || 0;
+        const numValue = Number.parseFloat(value);
         setFormData({
             ...formData,
             delivery_fee: {
@@ -80,12 +80,11 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
                                 <div className={styles.inputGroup}>
                                     <input
                                         type="number"
-                                        value={formData.delivery_fee.standard || 1000}
+                                        value={formData.delivery_fee.standard}
                                         onChange={(e) => updateFee('standard', e.target.value)}
                                         disabled={!isEditing}
                                         required
                                         min="500"
-                                        step="100"
                                         className={styles.input}
                                     />
                                 </div>
@@ -104,7 +103,6 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
                                         disabled={!isEditing}
                                         required
                                         min="1000"
-                                        step="100"
                                         className={styles.input}
                                     />
                                 </div>
@@ -113,27 +111,6 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
                                 </small>
                             </div>
                         </div>
-
-                        {/* <div className={styles.feeComparison}>
-                            <div className={styles.comparisonCard}>
-                                <h4>Standard Delivery</h4>
-                                <p className={styles.feeAmount}>
-                                    {utils.formatCurrency(formData.delivery_fee.standard, language)}
-                                </p>
-                                <p className={styles.feeDescription}>
-                                    Regular delivery within 2-3 business days
-                                </p>
-                            </div>
-                            <div className={styles.comparisonCard}>
-                                <h4>Express Delivery</h4>
-                                <p className={styles.feeAmount}>
-                                    {utils.formatCurrency(formData.delivery_fee.express, language)}
-                                </p>
-                                <p className={styles.feeDescription}>
-                                    Fast delivery within 24 hours
-                                </p>
-                            </div>
-                        </div> */}
 
                         <div className={styles.formActions}>
                             {!isEditing ? (

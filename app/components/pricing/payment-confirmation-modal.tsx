@@ -145,7 +145,7 @@ export default function PaymentConfirmationModal({ onClose, data }: PaymentConfi
                                 : data.paymentResponse.amount}{' '}
                             on the phone # {data.paymentInfo.paymentInfo.phone}.
                         </span>
-                        <span>If you receive a payment message, please hit button below</span>
+                        <span>If you do not receive a payment message, please hit button below</span>
                     </div>
 
                     <div className={styles.actionSection}>
