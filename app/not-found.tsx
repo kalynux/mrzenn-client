@@ -84,8 +84,8 @@ export default function NotFound() {
                 <div className={styles.textContent}>
                     <h1 className={styles.headline}>Oops! Page Not Found</h1>
                     <p className={styles.description}>
-                        The page you're looking for seems to have wandered off into the digital
-                        wilderness. Don't worry though – we'll help you find your way back!
+                        The page you&apos;re looking for seems to have wandered off into the digital
+                        wilderness. Don&apos;t worry though – we&apos;ll help you find your way back!
                     </p>
                 </div>
 
@@ -142,7 +142,7 @@ export default function NotFound() {
                 {/* Additional Help */}
                 <div className={styles.helpSection}>
                     <p className={styles.helpText}>
-                        Still can't find what you're looking for?
+                        Still can&apos;t find what you&apos;re looking for?
                         <Link href="/help" className={styles.helpLink}>
                             Contact our support team
                         </Link>
