@@ -79,13 +79,13 @@ export default function MessageList({ product }: MessageListProps) {
                 </div>
             </div>
 
-            {groupedMessages.map((group, groupIndex) => (
+            {groupedMessages.reverse().map((group, groupIndex) => (
                 <div key={groupIndex} className={styles.messageGroup}>
                     <div className={styles.dateHeader}>
                         <span>{formatDate(group.date)}</span>
                     </div>
 
-                    {group.messages.map((message, messageIndex) => {
+                    {group.messages.reverse().map((message, messageIndex) => {
                         return (
                             <div key={messageIndex} className={`${styles.messageItem}`}>
                                 <div className={styles.messageContent}>
