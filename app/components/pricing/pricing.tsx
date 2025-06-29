@@ -73,7 +73,7 @@ export default function Pricing({ planId }: PricingPageProps) {
 
     useEffect(() => {
         fetchPlans();
-    }, []);
+    }, [fetchPlans]);
 
     return (
         <section id="pricing" className={`section ${styles.pricing}`}>

@@ -119,7 +119,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
         } finally {
             setLoading(false);
         }
-    }, [isTrial]);
+    }, [onClose, plan._id]);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
@@ -148,7 +148,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
 
     useEffect(() => {
         checkUserPlan();
-    }, []);
+    }, [checkUserPlan]);
 
     return (
         <div className={styles.modalOverlay} onClick={onClose}>

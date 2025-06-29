@@ -78,7 +78,7 @@ export default function DashboardSidebar() {
                             <Image
                                 src={appInfo.logo || '/placeholder.svg'}
                                 alt={appInfo.title}
-                                // className={styles}
+                                className={styles.logoImage}
                                 width={45}
                                 height={45}
                             />

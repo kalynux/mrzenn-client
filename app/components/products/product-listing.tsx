@@ -59,7 +59,7 @@ export default function ProductListing() {
     // Fetch products on component mount
     useEffect(() => {
         fetchProducts();
-    }, []);
+    }, [fetchProducts]);
 
     return (
         <div className={styles.productListing}>

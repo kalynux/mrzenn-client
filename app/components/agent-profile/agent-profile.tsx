@@ -18,93 +18,6 @@ export default function AgentProfile() {
     const router = useRouter();
     const [activeSection, setActiveSection] = useState<string | null>(null);
     const { user, logout, isLoading } = useAuthStore();
-    // const [successMessage, setSuccessMessage] = useState<string | null>(null);
-    // const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-    // Handle profile update
-    // const updateAgentData = async (updatedData: UpdateUser) => {
-    //     // setIsLoading(true);
-    //     setSuccessMessage(null);
-    //     setErrorMessage(null);
-
-    //     const { error } = await update(updatedData);
-
-    //     if (!error) {
-    //         setSuccessMessage('Profile updated successfully');
-    //     } else {
-    //         setErrorMessage(
-    //             typeof error === 'string' && error
-    //                 ? error
-    //                 : 'Failed to update profile. Please try again.'
-    //         );
-    //     }
-    // };
-
-    // // Handle password update
-    // const handlePasswordUpdate = async (data: UpdatePassword) => {
-    //     // setIsLoading(true);
-    //     setSuccessMessage(null);
-    //     setErrorMessage(null);
-
-    //     // setIsLoading(true);
-    //     setSuccessMessage(null);
-    //     setErrorMessage(null);
-
-    //     const { error } = await updatePassword(data);
-
-    //     if (!error) {
-    //         setSuccessMessage('Password updated successfully');
-    //     } else {
-    //         setErrorMessage(
-    //             typeof error === 'string' && error
-    //                 ? error
-    //                 : 'Failed to update password. Please try again.'
-    //         );
-    //     }
-    //     return { error };
-    // };
-
-    // useEffect(() => {
-    //     if (successMessage || errorMessage) {
-    //         const timer = setTimeout(() => {
-    //             setSuccessMessage(null);
-    //             setErrorMessage(null);
-    //         }, 5000);
-    //         return () => clearTimeout(timer);
-    //     }
-    // }, [successMessage, errorMessage]);
-
-    // console.log({ user });
-    // if (!user) return null;
-
-    // useEffect(() => {
-    //     fetchAgentData();
-    // }, []);
-
-    // const fetchAgentData = async () => {
-    //     try {
-    //         const authService = new AuthService();
-    //         // const response = await fetch('/api/agent/profile');
-    //         // if (response.ok) {
-    //         //     const data = await response.json();
-    //         // }
-    //         setAgentData(mockData);
-    //     } catch (error) {
-    //         console.error('Error fetching agent data:', error);
-    //     } finally {
-    //         setLoading(false);
-    //     }
-    // };
-
-    // const updateAgentData = (updates: Partial<AgentData>) => {
-    //     if (user) {
-    //         setAgentData({ ...user, ...updates });
-    //     }
-    // };
-
-    // useEffect(() => {
-    //     if (!user || user.role !== 'DELIVERY_AGENT') logout();
-    // }, [user]);
 
     const handleLogout = async () => {
         if (isLoading) return;
@@ -116,15 +29,6 @@ export default function AgentProfile() {
         setActiveSection(activeSection === section ? null : section);
     };
 
-    // if (isLoading) {
-    //     return (
-    //         <div className={styles.loading}>
-    //             <div className={styles.spinner}></div>
-    //             <p>Loading profile...</p>
-    //         </div>
-    //     );
-    // }
-
     if (!user || user.role !== 'DELIVERY_AGENT') {
         return (
             <div onClick={handleLogout} className="redirectContainer">
@@ -134,17 +38,6 @@ export default function AgentProfile() {
             </div>
         );
     }
-
-    // if (!agentData) {
-    //     return (
-    //         <div className={styles.error}>
-    //             <p>Failed to load profile data</p>
-    //             <button onClick={fetchAgentData} className={styles.retryButton}>
-    //                 Retry
-    //             </button>
-    //         </div>
-    //     );
-    // }
 
     return (
         <div className={styles.profileContainer}>

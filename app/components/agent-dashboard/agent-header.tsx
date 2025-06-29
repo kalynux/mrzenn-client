@@ -32,6 +32,7 @@ export default function AgentHeader() {
                             <Image
                                 src={appInfo.logo || '/placeholder.svg'}
                                 alt={appInfo.title}
+                                className={styles.logoImage}
                                 width={45}
                                 height={45}
                             />

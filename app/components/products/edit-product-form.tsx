@@ -22,6 +22,7 @@ import { ProductService } from '../services/product.service';
 import { UploadAnimation } from './utils/upload-animation';
 import utils from '../services/utils.service';
 import { useAuthStore } from '@/app/store/useAuthStore';
+import PlanSubscriptionModal from "./plan-subscription-modal";
 
 // Define the form data structure for editing
 // export interface UpdateProductType {
@@ -97,6 +98,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
     const [currentStep, setCurrentStep] = useState(1);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [hasChanges, setHasChanges] = useState(false);
+    const [showPlanNotice, setShowPlanNotice] = useState(false);
     const [successMessage, setSuccessMessage] = useState('');
     const [userPlanLimit, setUserPlanLimit] = useState<UserPlanLimitType>({
         maxGalleryImages: 12,
@@ -111,15 +113,12 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
         const userPlan = await getPlan();
         console.log({ userPlan });
         if (
-            'error' in userPlan ||
+            !userPlan ||
+            (typeof userPlan === 'object' && 'error' in userPlan) ||
             !user ||
-            ('vendorId' in userPlan && userPlan.vendorId !== user._id)
+            (userPlan && 'vendorId' in userPlan && userPlan.vendorId !== user._id)
         ) {
-            if ('error' in userPlan) {
-                console.error('Failed to fetch plan:', userPlan.error);
-            } else {
-                console.error('Failed to fetch plan');
-            }
+            setShowPlanNotice(true);
         } else {
             setUserPlanLimit({
                 maxGalleryImages: Number(userPlan.planId.options.imagesPerProduct),
@@ -127,62 +126,11 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                 maxProducts: Number(userPlan.planId.options.products),
             });
         }
-    }, [getPlan]);
+    }, [getPlan, user]);
 
     useEffect(() => {
         fetchUserPlan();
     }, [fetchUserPlan]);
-
-    // useEffect(() => {
-    //     setFormChangedData({
-    //         name: product.name,
-    //         price: product.price.toString(),
-    //         description: product.description || '',
-    //         isAvailable: product.isAvailable,
-    //         hasDeliveryFee: product.hasDeliveryFee,
-    //         image: null,
-    //         currentImage: product.image,
-    //         galleryImages: [],
-    //         currentGalleryImages: product.gallery_images || [],
-    //         delivery: {
-    //             pickup: product.delivery_methods.pickup,
-    //             pickupAddress: product.delivery_methods.pickup_address || '',
-    //             homeDelivery: product.delivery_methods.home_delivery,
-    //             deliveryAgentId: product.delivery_methods.delivery_agent?.id || '',
-    //             deliveryAgentName: product.delivery_methods.delivery_agent?.name || '',
-    //         },
-    //         payment: {
-    //             cash: product.payment_options.cash,
-    //             bankTransfer: product.payment_options.bank_transfer,
-    //             mobileMoney: product.payment_options.mobile_money,
-    //         },
-    //         country: product.country,
-    //         region: product.region,
-    //         faqs:
-    //             product.faqs?.map((faq) => ({
-    //                 ...faq,
-    //                 question: faq.question,
-    //                 answer: faq.answer,
-    //             })) || [],
-    //     });
-    // }, [product]);
-
-    // Handle form field changes
-
-    // const handleChange = (field: keyof UpdateProductType, value: any) => {
-    //     setFormData((prev) => ({
-    //         ...prev,
-    //         [field]: value,
-    //     }));
-
-    //     // Clear error for this field
-    //     if (errors[field]) {
-    //         setErrors((prev) => ({
-    //             ...prev,
-    //             [field]: '',
-    //         }));
-    //     }
-    // };
 
     const handleChange = (
         field: keyof UpdateProductFormDataType,
@@ -342,6 +290,8 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
             setIsSubmitting(false);
         }
     };
+
+    if (showPlanNotice) return <PlanSubscriptionModal />;
 
     return (
         <div className={styles.editProductContainer}>

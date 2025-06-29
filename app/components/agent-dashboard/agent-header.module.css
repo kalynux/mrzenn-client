@@ -61,6 +61,10 @@
   color: var(--primary);
 }
 
+.logoImage {
+  border-radius: 50%;
+}
+
 .logoText {
   font-size: 1.25rem;
   font-weight: 600;

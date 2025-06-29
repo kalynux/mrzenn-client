@@ -102,7 +102,6 @@ export default function ProfessionalInfoForm({
                                         disabled={!isEditing}
                                         required
                                         className={styles.select}
-                                        aria-placeholder="Select a region"
                                     >
                                         <option value="">Select a region...</option>
                                         {cameroonRegions.map((reg) => (

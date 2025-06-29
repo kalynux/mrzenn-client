@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, cache } from 'react';
 import ProductSummary from './product-summary';
 import OrderForm from './order-form';
 import styles from './delivery-form.module.css';
@@ -8,6 +8,8 @@ import { ProductType } from '../services/types/products';
 import { ProductService } from '../services/product.service';
 import { Language } from '@/app/types/language';
 import { useLanguage } from '../language-provider';
+import { Metadata } from 'next';
+import { appInfo } from '@/app/data/appInfo';
 
 interface DeliveryFormProps {
     productId: string;
@@ -16,6 +18,46 @@ interface DeliveryFormProps {
         tel: string;
         name: string;
         lang?: Language;
+    };
+}
+
+const getProduct = cache(async (productId: string) => {
+    const productService = new ProductService();
+    return await productService.getProductById(productId);
+});
+
+export async function generateMetadata({
+    productId,
+    initialData,
+}: DeliveryFormProps): Promise<Metadata> {
+    const product = await getProduct(productId);
+    const url = new URL(`${appInfo.appLink}/user/delivery/${product._id}`);
+    url.searchParams.set('code', product.product_code);
+    url.searchParams.set('tel', initialData.tel);
+    url.searchParams.set('name', initialData.name || '');
+    url.searchParams.set('lang', initialData.lang || '');
+    return {
+        title: `Order - ${product.name}`,
+        description: product.description,
+        openGraph: {
+            title: product.name,
+            description: product.description,
+            url: url.toString(),
+            type: appInfo.type,
+            images: [
+                {
+                    url: product.image[0],
+                    width: 1200,
+                    height: 630,
+                },
+            ],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: product.name,
+            description: product.description,
+            images: [product.image[0]],
+        },
     };
 }
 
@@ -30,8 +72,8 @@ export default function DeliveryForm({ productId, initialData }: DeliveryFormPro
             setLoading(true);
             setError(null);
 
-            const productService = new ProductService();
-            const productData = await productService.getProductById(productId);
+            // const productService = new ProductService();
+            const productData = await getProduct(productId);
             setProduct(productData);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'An error occurred');

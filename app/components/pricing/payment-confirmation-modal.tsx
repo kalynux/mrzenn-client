@@ -145,13 +145,16 @@ export default function PaymentConfirmationModal({ onClose, data }: PaymentConfi
                                 : data.paymentResponse.amount}{' '}
                             on the phone # {data.paymentInfo.paymentInfo.phone}.
                         </span>
-                        <span>If you do not receive a payment message, please hit button below</span>
+                        <span>
+                            If you do not receive a payment message, please hit button below
+                        </span>
                     </div>
 
                     <div className={styles.actionSection}>
                         <button
-                            className={styles.dialButton}
+                            className={`${styles.dialButton} ${isChecking ? styles.disabled : ''}`}
                             onClick={() => handleDialCode(data.paymentResponse.ussdCode)}
+                            disabled={isChecking}
                         >
                             Dial {data.paymentResponse.ussdCode}
                         </button>
@@ -168,7 +171,9 @@ export default function PaymentConfirmationModal({ onClose, data }: PaymentConfi
                             </span>
                         )}
                         <button
-                            className={`${styles.statusButton} ${!canCheck ? styles.disabled : ''}`}
+                            className={`${styles.statusButton} ${
+                                !canCheck || isChecking ? styles.disabled : ''
+                            }`}
                             onClick={handlePaymentStatusCheck}
                             disabled={!canCheck || isChecking}
                         >

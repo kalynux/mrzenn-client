@@ -80,7 +80,7 @@ export default function AddProductForm() {
                 maxProducts: Number(userPlan.planId.options.products),
             });
         }
-    }, [getPlan, userPlanLimit]);
+    }, [getPlan, user]);
 
     // Check if all required fields are filled to determine if the product is available
     useEffect(() => {
@@ -115,7 +115,7 @@ export default function AddProductForm() {
 
     useEffect(() => {
       fetchUserPlan();
-    }, [])
+    }, [fetchUserPlan])
 
     // Handle form field changes
     const handleChange = (
