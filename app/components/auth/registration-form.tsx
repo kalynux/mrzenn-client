@@ -15,7 +15,7 @@ import { useLanguage } from '../language-provider';
 
 export default function RegistrationForm() {
     const router = useRouter();
-    const { register, isLoading, redirectPath, role } = useAuthStore();
+    const { register, isLoading, redirectPath, role, setRedirectPath } = useAuthStore();
     const { t, language } = useLanguage();
     const [formData, setFormData] = useState({
         name: '',
@@ -105,6 +105,7 @@ export default function RegistrationForm() {
                         : '/dashboard'
                     : '/dashboard'
             );
+            setRedirectPath(null);
         } else {
             setSubmitError(
                 typeof result.error === 'string' && result.error

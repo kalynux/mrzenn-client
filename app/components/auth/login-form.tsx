@@ -14,7 +14,7 @@ import { useLanguage } from '../language-provider';
 
 export default function LoginForm() {
     const router = useRouter();
-    const { login, isLoading, redirectPath, role } = useAuthStore();
+    const { login, isLoading, redirectPath, role, setRedirectPath } = useAuthStore();
     const { t, language } = useLanguage();
     const [formData, setFormData] = useState({
         whatsapp: '',
@@ -70,6 +70,7 @@ export default function LoginForm() {
                         : '/dashboard'
                     : '/dashboard'
             );
+            setRedirectPath(null);
         } else {
             setSubmitError(
                 typeof error === 'string' && error ? error : 'INVALID_WHATSAPP_PASSWORD'

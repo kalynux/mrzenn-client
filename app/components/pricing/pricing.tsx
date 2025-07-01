@@ -54,10 +54,10 @@ export default function Pricing({ planId }: PricingPageProps) {
         }
     };
 
-    const handleCloseModal = () => {
+    const handleCloseModal = (e?: boolean) => {
         setShowPaymentModal(false);
         setSelectedPlan(null);
-        router.push('/dashboard');
+        if (e) router.push('/dashboard');
     };
 
     const formatDuration = (duration: number) => {

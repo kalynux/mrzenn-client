@@ -58,6 +58,7 @@ export default function ConnectPage() {
                         : '/dashboard'
                     : '/dashboard'
             );
+            setRedirectPath(null);
         }
     }, [isAuthenticated, router, user, redirectPath]);
 

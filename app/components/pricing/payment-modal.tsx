@@ -13,7 +13,7 @@ import { PlanService } from '../services/plans.service';
 
 interface PaymentModalProps {
     plan: PlanType;
-    onClose: () => void;
+    onClose: (e?: boolean) => void;
 }
 
 export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
@@ -112,7 +112,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                             data.end_date ? ' - End: ' + data.end_date : ''
                         }`
                     );
-                    return onClose();
+                    return onClose(true);
                 }
             }
         } catch (error) {
@@ -152,11 +152,17 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
     }, [checkUserPlan]);
 
     return (
-        <div className={styles.modalOverlay} onClick={onClose}>
+        <div
+            className={styles.modalOverlay}
+            onClick={() => !loading && !showConfirmation && onClose()}
+        >
             <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.modalHeader}>
                     <h2>Payment Information</h2>
-                    <button className={styles.closeButton} onClick={onClose}>
+                    <button
+                        className={styles.closeButton}
+                        onClick={() => !loading && !showConfirmation && onClose()}
+                    >
                         ×
                     </button>
                 </div>
@@ -257,7 +263,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                     <div className={styles.formActions}>
                         <button
                             type="button"
-                            onClick={onClose}
+                            onClick={() => !loading && !showConfirmation && onClose()}
                             className={styles.cancelButton}
                             disabled={loading}
                         >
@@ -269,11 +275,11 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                     </div>
                 </form>
             </div>
-            {showConfirmation && (
+            {showConfirmation && transactionData && (
                 <PaymentConfirmationModal
                     onClose={() => {
                         setShowConfirmation(false);
-                        onClose();
+                        onClose(true);
                     }}
                     data={transactionData}
                 />
