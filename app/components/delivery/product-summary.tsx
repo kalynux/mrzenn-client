@@ -8,7 +8,7 @@ interface ProductSummaryProps {
 }
 
 export default function ProductSummary({ product }: ProductSummaryProps) {
-    const { language } = useLanguage();
+    const { language, t } = useLanguage();
     return (
         <div className={styles.productCard}>
             <div className={styles.imageContainer}>
@@ -23,7 +23,9 @@ export default function ProductSummary({ product }: ProductSummaryProps) {
 
             <div className={styles.productInfo}>
                 <span className={styles.productName}>{product.name}</span>
-                <span className={styles.productCode}>Product Code: {product.product_code}</span>
+                <span className={styles.productCode}>
+                    {t('product_code_label')}: {product.product_code}
+                </span>
                 <span className={styles.productPrice}>
                     {utils.formatCurrency(Number(product.price), language)}
                 </span>

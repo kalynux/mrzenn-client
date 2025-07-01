@@ -266,7 +266,7 @@ export const translations: Translations = {
         fr: 'Erreur lors du chargement des plans',
     },
     retry: {
-        en: 'Retry',
+        en: 'Try Again',
         fr: 'Réessayer',
     },
     promotion: {
@@ -349,6 +349,427 @@ export const translations: Translations = {
         en: 'Save',
         fr: 'Économisez',
     },
+    // 404 PAGE
+    oop_page_not_found: {
+        en: 'Oops! Page Not Found',
+        fr: 'Oups ! Page non trouvée',
+    },
+    oop_page_not_found_desc: {
+        en: "The page you're looking for seems to have gotten lost in the digital jungle. Don't panic – we'll guide you back on track!",
+        fr: "La page que vous cherchez semble s'être égarée dans la jungle numérique. Pas de panique – on va vous guider pour retrouver votre chemin !",
+    },
+    oop_page_ound: {
+        en: 'Save',
+        fr: 'Économisez',
+    },
+    go_back_button: {
+        en: 'Go Back',
+        fr: 'Retour', // (French example)
+    },
+    still_cant_find_text: {
+        en: "Still can't find what you're looking for? ",
+        fr: 'Vous ne trouvez toujours pas ce que vous cherchez ? ',
+    },
+    contact_support_link: {
+        en: 'Contact our support team',
+        fr: "Contactez notre équipe d'assistance",
+    },
+    quick_links_title: {
+        en: 'Where would you like to go?',
+        fr: 'Où souhaitez-vous aller ?',
+    },
+    quick_link_home_label: {
+        en: 'Homepage',
+        fr: 'Accueil',
+    },
+    quick_link_home_desc: {
+        en: 'Return to our main page',
+        fr: 'Retour à la page principale',
+    },
+    quick_link_login_label: {
+        en: 'Login',
+        fr: 'Connexion',
+    },
+    quick_link_login_desc: {
+        en: 'Sign in to your account',
+        fr: 'Connectez-vous à votre compte',
+    },
+    quick_link_agent_label: {
+        en: 'Agent Dashboard',
+        fr: 'Tableau de bord agent',
+    },
+    quick_link_agent_desc: {
+        en: 'Access your agent dashboard',
+        fr: 'Accédez à votre espace agent',
+    },
+    quick_link_dashboard_label: {
+        en: 'Dashboard',
+        fr: 'Tableau de bord',
+    },
+    quick_link_dashboard_desc: {
+        en: 'Access your vendor dashboard',
+        fr: 'Accédez à votre espace vendeur',
+    },
+    // DELIVERY FORM PAGE
+    error_loading_product_title: {
+        en: 'Error Loading Product',
+        fr: 'Erreur lors du chargement du produit', // French example
+    },
+    loading_product_details: {
+        en: 'Loading product details',
+        fr: 'Chargement des détails du produit',
+    },
+    product_not_found_title: {
+        en: 'Product Not Found',
+        fr: 'Produit introuvable',
+    },
+    product_not_found_message: {
+        en: 'The requested product could not be found.',
+        fr: 'Le produit demandé est introuvable.',
+    },
+    product_code_label: {
+        en: 'Product Code',
+        fr: 'Code produit',
+    },
+    delivery_info_title: {
+        en: 'Delivery Information',
+        fr: 'Informations de livraison',
+    },
+    delivery_info_subtitle: {
+        en: 'Please provide your delivery details',
+        fr: 'Veuillez fournir vos informations de livraison',
+    },
+    full_name_label: {
+        en: 'Full Name',
+        fr: 'Nom complet',
+    },
+    name_placeholder: {
+        en: 'Enter your full name',
+        fr: 'Entrez votre nom complet',
+    },
+    whatsapp_label: {
+        en: 'Whatsapp (+237...)',
+        fr: 'Whatsapp (+237...)',
+    },
+    whatsapp_placeholder: {
+        en: 'Enter your whatsapp number',
+        fr: 'Entrez votre numéro WhatsApp',
+    },
+    phone_label: {
+        en: 'Phone Number (+237...)',
+        fr: 'Numéro de téléphone (+237...)',
+    },
+    phone_placeholder: {
+        en: 'Enter your phone call number',
+        fr: "Entrez votre numéro d'appel",
+    },
+    delivery_address_label: {
+        en: 'Delivery Address',
+        fr: 'Adresse de livraison',
+    },
+    delivery_address_placeholder: {
+        en: 'Enter your complete delivery address',
+        fr: 'Entrez votre adresse de livraison complète',
+    },
+    quantity_label: {
+        en: 'Quantity',
+        fr: 'Quantité',
+    },
+    delivery_type_label: {
+        en: 'Delivery Type',
+        fr: 'Type de livraison',
+    },
+    standard_delivery_option: {
+        en: 'Standard Delivery',
+        fr: 'Livraison standard',
+    },
+    express_delivery_option: {
+        en: 'Express Delivery',
+        fr: 'Livraison express',
+    },
+    notes_label: {
+        en: 'Additional Notes',
+        fr: 'Notes supplémentaires',
+    },
+    notes_placeholder: {
+        en: 'Any special instructions or notes for delivery',
+        fr: 'Des instructions spéciales ou notes pour la livraison',
+    },
+    order_total_title: {
+        en: 'Order Total',
+        fr: 'Total de la commande',
+    },
+    product: {
+        en: 'Product',
+        fr: 'Produit',
+    },
+    delivery_fee_label: {
+        en: 'Delivery Fee',
+        fr: 'Frais de livraison',
+    },
+    free_label: {
+        en: 'FREE',
+        fr: 'GRATUIT',
+    },
+    total_label: {
+        en: 'Total',
+        fr: 'Total',
+    },
+    form_error_message: {
+        en: 'There is an error, please verify your information',
+        fr: 'Il y a une erreur, veuillez vérifier vos informations',
+    },
+    processing_order: {
+        en: 'Processing Order...',
+        fr: 'Traitement de la commande...',
+    },
+    complete_order: {
+        en: 'Complete Order',
+        fr: 'Finaliser la commande',
+    },
+    order_success_title: {
+        en: 'Order Submitted Successfully!',
+        fr: 'Commande soumise avec succès !',
+    },
+    order_success_message: {
+        en: 'Your order has been received and is being processed.',
+        fr: 'Votre commande a été reçue et est en cours de traitement.',
+    },
+    order_details_title: {
+        en: 'Order Details',
+        fr: 'Détails de la commande',
+    },
+    order_code_label: {
+        en: 'Order Code',
+        fr: 'Code de commande',
+    },
+    product_label: {
+        en: 'Product',
+        fr: 'Produit',
+    },
+    order_notification_message: {
+        en: 'Your order was sent to our Delivery Agent who will reach out to you shortly at',
+        fr: 'Votre commande a été envoyée à notre agent de livraison qui vous contactera bientôt au',
+    },
+    go_home_button: {
+        en: 'Go to Homepage',
+        fr: "Aller à l'accueil",
+    },
+    open_whatsapp_button: {
+        en: 'Open WhatsApp',
+        fr: 'Ouvrir WhatsApp',
+    },
+    order_failed_title: {
+        en: 'Order Submission Failed',
+        fr: 'Échec de la soumission de la commande',
+    },
+    order_failed_message: {
+        en: 'We encountered an issue while processing your order.',
+        fr: 'Nous avons rencontré un problème lors du traitement de votre commande.',
+    },
+    error_details_title: {
+        en: 'Error Details',
+        fr: "Détails de l'erreur",
+    },
+    suggestions_title: {
+        en: 'What you can do:',
+        fr: 'Ce que vous pouvez faire :',
+    },
+    suggestion_check_connection: {
+        en: 'Check your internet connection',
+        fr: 'Vérifiez votre connexion internet',
+    },
+    suggestion_verify_fields: {
+        en: 'Verify all form fields are filled correctly',
+        fr: 'Vérifiez que tous les champs sont correctement remplis',
+    },
+    suggestion_try_again: {
+        en: 'Try submitting the order again',
+        fr: 'Essayez de soumettre à nouveau la commande',
+    },
+    suggestion_contact_support: {
+        en: 'Contact support if the problem persists',
+        fr: 'Contactez le support si le problème persiste',
+    },
+    return_to_form_button: {
+        en: 'Return to Form',
+        fr: 'Retour au formulaire',
+    },
+    cancel_button: {
+        en: 'Cancel',
+        fr: 'Annuler',
+    },
+    // CONNECT PAGE
+    connect_dashboard_message: {
+        en: 'Connect to your dashboard',
+        fr: 'Connectez-vous à votre tableau de bord',
+    },
+    login_tab: {
+        en: 'Login',
+        fr: 'Connexion',
+    },
+    register_tab: {
+        en: 'Register',
+        fr: 'Inscription',
+    },
+    forgot_password_link: {
+        en: 'Forgot your password?',
+        fr: 'Mot de passe oublié ?',
+    },
+    login_form_title: {
+        en: 'Login to Your Account',
+        fr: 'Connectez-vous à votre compte',
+    },
+    connect_whatsapp_label: {
+        en: 'WhatsApp Number',
+        fr: 'Numéro WhatsApp',
+    },
+    role_label: {
+        en: 'Login as a',
+        fr: 'Se connecter en tant que',
+    },
+    vendor_option: {
+        en: 'Vendor',
+        fr: 'Vendeur',
+    },
+    delivery_agent_option: {
+        en: 'Delivery agent',
+        fr: 'Agent de livraison',
+    },
+    password_label: {
+        en: 'Password',
+        fr: 'Mot de passe',
+    },
+    password_placeholder: {
+        en: 'Enter your password',
+        fr: 'Entrez votre mot de passe',
+    },
+    login_button: {
+        en: 'Login',
+        fr: 'Connexion',
+    },
+    reset_password_title: {
+        en: 'Reset Password',
+        fr: 'Réinitialiser le mot de passe',
+    },
+    reset_token_title: {
+        en: 'Password Reset Token',
+        fr: 'Jeton de réinitialisation',
+    },
+    reset_password_instructions: {
+        en: 'Enter your WhatsApp number to receive a password reset token.',
+        fr: 'Entrez votre numéro WhatsApp pour recevoir un jeton de réinitialisation.',
+    },
+    whatsapp_number_label: {
+        en: 'WhatsApp Number',
+        fr: 'Numéro WhatsApp',
+    },
+    get_token_button: {
+        en: 'Get Reset Token',
+        fr: 'Obtenir le jeton',
+    },
+    no_token_title: {
+        en: 'No token found',
+        fr: 'Aucun jeton trouvé',
+    },
+    close_button: {
+        en: 'Close',
+        fr: 'Fermer',
+    },
+    token_copied_message: {
+        en: 'Token copied!',
+        fr: 'Jeton copié !',
+    },
+    next_steps_title: {
+        en: 'Next Steps',
+        fr: 'Prochaines étapes',
+    },
+    copy_token_step: {
+        en: 'Copy the token above',
+        fr: 'Copiez le jeton ci-dessus',
+    },
+    open_whatsapp_step: {
+        en: 'Open WhatsApp using the button below',
+        fr: 'Ouvrez WhatsApp avec le bouton ci-dessous',
+    },
+    send_token_step: {
+        en: 'Send the token to complete password reset',
+        fr: 'Envoyez le jeton pour compléter la réinitialisation',
+    },
+    token_expiry_message: {
+        en: 'Token expires in 10 minutes.',
+        fr: 'Le jeton expire dans 10 minutes.',
+    },
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    //
+    create_account_title: {
+        en: 'Create Your Account',
+        fr: 'Créez votre compte',
+    },
+    language_label: {
+        en: 'Preferred Language',
+        fr: 'Langue préférée',
+    },
+    primary_phone_label: {
+        en: 'Primary Phone',
+        fr: 'Téléphone principal',
+    },
+    email_label: {
+        en: 'Email (Optional)',
+        fr: 'Email (Optionnel)',
+    },
+    email_placeholder: {
+        en: 'your.email@example.com',
+        fr: 'votre.email@exemple.com',
+    },
+    address_label: {
+        en: 'Address',
+        fr: 'Adresse',
+    },
+    address_placeholder: {
+        en: 'Enter your complete address',
+        fr: 'Entrez votre adresse complète',
+    },
+    register_as_label: {
+        en: 'Register as a*',
+        fr: "S'inscrire en tant que*",
+    },
+    register_password_placeholder: {
+        en: 'Enter password',
+        fr: 'Entrez le mot de passe',
+    },
+    confirm_password_label: {
+        en: 'Confirm Password *',
+        fr: 'Confirmez le mot de passe *',
+    },
+    confirm_password_placeholder: {
+        en: 'Retype password',
+        fr: 'Retapez le mot de passe',
+    },
+    agree_to_terms_text: {
+        en: 'I agree to the',
+        fr: "Je suis d'accord avec les",
+    },
+    privacy_terms_link: {
+        en: 'Privacy Terms',
+        fr: 'Conditions de confidentialité',
+    },
+    create_account_button: {
+        en: 'Create Account',
+        fr: 'Créer un compte',
+    },
+
     /////////////
     // ERROR MESSAGES
     ERROR_UNEXPECTED_SNA: {
@@ -362,5 +783,84 @@ export const translations: Translations = {
     ERROR_NETWORK_UO: {
         en: 'Network error: Please check your internet and try again.',
         fr: 'Erreur réseau : Veuillez vérifier votre connexion Internet et réessayer.',
+    },
+    AN_ERROR_OCCURRED: {
+        en: 'An unexpected error occurred. Please try again, if it persist contact our support team.',
+        fr: 'Une erreur inattendue est survenue. Veuillez réessayer, si le problème persiste, contactez notre équipe de support.',
+    },
+    INVALID_WHATSAPP_PASSWORD: {
+        en: 'Invalid WhatsApp number or password. Please try again, if it persist contact our support team.',
+        fr: 'Numéro ou mot de passe WhatsApp invalide. Veuillez réessayer, si le problème persiste, contactez notre équipe de support.',
+    },
+};
+
+export const formValidationTranslation = {
+    name_required: {
+        en: 'Name is required',
+        fr: 'Le nom est requis',
+    },
+    name_min_length: {
+        en: 'Name must be at least 3 characters',
+        fr: 'Le nom doit contenir au moins 3 caractères',
+    },
+    whatsapp_required: {
+        en: 'Your whatsapp number is required',
+        fr: 'Votre numéro WhatsApp est requis',
+    },
+    whatsapp_invalid: {
+        en: 'Please provide a valid whatsapp number',
+        fr: 'Veuillez fournir un numéro WhatsApp valide',
+    },
+    phone_invalid: {
+        en: 'Please provide a valid phone number',
+        fr: 'Veuillez fournir un numéro de téléphone valide',
+    },
+    address_required: {
+        en: 'Address is required',
+        fr: "L'adresse est requise",
+    },
+    address_too_short: {
+        en: 'Please provide a complete address (too short)',
+        fr: 'Veuillez fournir une adresse complète (trop courte)',
+    },
+    quantity_min: {
+        en: 'Quantity must be at least 1',
+        fr: "La quantité doit être d'au moins 1",
+    },
+    quantity_max: {
+        en: 'Quantity cannot exceed',
+        fr: 'La quantité ne peut pas dépasser',
+    },
+    password_required: {
+        en: 'Password is required',
+        fr: 'Le mot de passe est requis',
+    },
+    primary_phone_required: {
+        en: 'Primary phone number is required',
+        fr: 'Le numéro de téléphone principal est requis',
+    },
+    email_invalid: {
+        en: 'Please enter a valid email address',
+        fr: 'Veuillez entrer une adresse email valide',
+    },
+    password_invalid: {
+        en: 'Password must be 4–16 characters and only contain letters, numbers, or these symbols: !@#$%^&*_+=.,?-',
+        fr: 'Le mot de passe doit contenir 4–16 caractères et ne peut contenir que des lettres, chiffres ou ces symboles : !@#$%^&*_+=.,?-',
+    },
+    password_mismatch: {
+        en: 'Passwords do not match',
+        fr: 'Les mots de passe ne correspondent pas',
+    },
+    terms_not_accepted: {
+        en: 'You must agree to the terms and conditions',
+        fr: 'Vous devez accepter les conditions générales',
+    },
+    current_password_required: {
+        en: 'Current password is required',
+        fr: 'Le mot de passe actuel est requis',
+    },
+    new_password_required: {
+        en: 'New password is required',
+        fr: 'Le nouveau mot de passe est requis',
     },
 };

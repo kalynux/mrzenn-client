@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ChangeEvent } from 'react';
 import styles from './password-form.module.css';
 import { UpdatePassword } from '../services/types/auth';
 import utils from '../services/utils.service';
+import { useLanguage } from '../language-provider';
 
 interface PasswordFormProps {
     onSubmit: (data: UpdatePassword) => Promise<{ error: boolean | string }>;
@@ -11,6 +12,7 @@ interface PasswordFormProps {
 }
 
 export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps) {
+    const { t, language } = useLanguage();
     const [passwordData, setPasswordData] = useState<UpdatePassword>({
         password: '',
         newPassword: '',
@@ -52,11 +54,14 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
 
-        const validation = utils.validateUpdatePasswordForm({
-            password: passwordData.password,
-            newPassword: passwordData.newPassword,
-            confirmPassword: passwordData.confirmPassword || '',
-        });
+        const validation = utils.validateUpdatePasswordForm(
+            {
+                password: passwordData.password,
+                newPassword: passwordData.newPassword,
+                confirmPassword: passwordData.confirmPassword || '',
+            },
+            language
+        );
 
         if (!validation.isValid) {
             setErrors(validation.errors);

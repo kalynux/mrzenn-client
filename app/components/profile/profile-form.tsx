@@ -15,7 +15,7 @@ interface ProfileFormProps {
 }
 
 export default function ProfileForm({ profileData, onSubmit, isLoading }: ProfileFormProps) {
-    const { t, setLanguage } = useLanguage();
+    const { t, setLanguage, language } = useLanguage();
     const [formData, setFormData] = useState<User>(profileData);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -57,13 +57,16 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
     // Handle form submission
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
-        const validation = utils.validateUserUpdateForm({
-            name: formData.name ?? '',
-            primaryPhone: formData.primaryPhone ?? '',
-            whatsapp: formData.whatsapp ?? '',
-            email: formData.email ?? '',
-            address: formData.address ?? '',
-        });
+        const validation = utils.validateUserUpdateForm(
+            {
+                name: formData.name ?? '',
+                primaryPhone: formData.primaryPhone ?? '',
+                whatsapp: formData.whatsapp ?? '',
+                email: formData.email ?? '',
+                address: formData.address ?? '',
+            },
+            language
+        );
 
         if (!validation.isValid) {
             setErrors(validation.errors);

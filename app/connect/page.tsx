@@ -13,12 +13,14 @@ import Link from 'next/link';
 import { RoleType } from '../components/services/types/auth';
 import Image from 'next/image';
 import { appInfo } from '../data/appInfo';
+import { useLanguage } from '../components/language-provider';
 
 export default function ConnectPage() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const { isAuthenticated, setRedirectPath, setRole, authUser, user, redirectPath, role } =
         useAuthStore();
+    const { t } = useLanguage();
     const [isLoading, setIsLoading] = useState(true);
 
     const checkAndSetAuth = useCallback(async () => {
@@ -84,9 +86,9 @@ export default function ConnectPage() {
                                 width={100}
                                 height={100}
                             />
-                            <h1 className={styles.title}>MrZenn Bot</h1>
+                            <h1 className={styles.title}>{appInfo.name}</h1>
                         </Link>
-                        <p className={styles.subtitle}>Connect to your vendor dashboard</p>
+                        <p className={styles.subtitle}>{t('connect_dashboard_message')}</p>
                     </div>
                     <AuthContainer />
                 </div>

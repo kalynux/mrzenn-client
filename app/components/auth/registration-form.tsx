@@ -11,10 +11,12 @@ import { useAuthStore } from '@/app/store/useAuthStore';
 import utils from '../services/utils.service';
 import { appInfo } from '@/app/data/appInfo';
 import { RoleType } from '../services/types/auth';
+import { useLanguage } from '../language-provider';
 
 export default function RegistrationForm() {
     const router = useRouter();
     const { register, isLoading, redirectPath, role } = useAuthStore();
+    const { t, language } = useLanguage();
     const [formData, setFormData] = useState({
         name: '',
         primaryPhone: '',
@@ -28,8 +30,8 @@ export default function RegistrationForm() {
         agreeToTerms: false,
     });
     const [showPassword, setShowPassword] = useState({
-        password: true,
-        confirmPassword: true,
+        password: false,
+        confirmPassword: false,
     });
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [submitError, setSubmitError] = useState('');
@@ -64,7 +66,7 @@ export default function RegistrationForm() {
         e.preventDefault();
         setSubmitError('');
 
-        const validation = utils.validateRegistrationForm(formData);
+        const validation = utils.validateRegistrationForm(formData, language);
 
         if (!validation.isValid) {
             setErrors(validation.errors);
@@ -107,21 +109,21 @@ export default function RegistrationForm() {
             setSubmitError(
                 typeof result.error === 'string' && result.error
                     ? result.error
-                    : 'Registration failed. Please check your information and try again.'
+                    : 'AN_ERROR_OCCURRED'
             );
         }
     };
 
     return (
         <form className={styles.registrationForm} onSubmit={handleSubmit}>
-            <h2 className={styles.formTitle}>Create Your Account</h2>
+            <h2 className={styles.formTitle}>{t('create_account_title')}</h2>
 
-            {submitError && <div className={styles.errorMessage}>{submitError}</div>}
+            {submitError && <div className={styles.errorMessage}>{t(submitError)}</div>}
 
             <div className={styles.inputRow}>
                 <div className={styles.inputGroup}>
                     <label htmlFor="name" className={styles.label}>
-                        Full Name *
+                        {t('full_name_label')} *
                     </label>
                     <input
                         type="text"
@@ -130,7 +132,7 @@ export default function RegistrationForm() {
                         value={formData.name}
                         onChange={handleInputChange}
                         className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
-                        placeholder="Enter your full name"
+                        placeholder={t('name_placeholder')}
                         disabled={isLoading}
                     />
                     {errors.name && <span className={styles.fieldError}>{errors.name}</span>}
@@ -138,7 +140,7 @@ export default function RegistrationForm() {
 
                 <div className={styles.inputGroup}>
                     <label htmlFor="language" className={styles.label}>
-                        Preferred Language *
+                        {t('language_label')} *
                     </label>
                     <select
                         id="language"
@@ -161,7 +163,7 @@ export default function RegistrationForm() {
             <div className={styles.inputRow}>
                 <div className={styles.inputGroup}>
                     <label htmlFor="primaryPhone" className={styles.label}>
-                        Primary Phone *
+                        {t('primary_phone_label')} *
                     </label>
                     <input
                         type="tel"
@@ -182,7 +184,7 @@ export default function RegistrationForm() {
 
                 <div className={styles.inputGroup}>
                     <label htmlFor="whatsapp" className={styles.label}>
-                        WhatsApp Number *
+                        {t('connect_whatsapp_label')} *
                     </label>
                     <input
                         type="tel"
@@ -202,7 +204,7 @@ export default function RegistrationForm() {
 
             <div className={styles.inputGroup}>
                 <label htmlFor="email" className={styles.label}>
-                    Email (Optional)
+                    {t('email_label')}
                 </label>
                 <input
                     type="email"
@@ -211,7 +213,7 @@ export default function RegistrationForm() {
                     value={formData.email}
                     onChange={handleInputChange}
                     className={`${styles.input} ${errors.email ? styles.inputError : ''}`}
-                    placeholder="your.email@example.com"
+                    placeholder={t('email_placeholder')}
                     disabled={isLoading}
                 />
                 {errors.email && <span className={styles.fieldError}>{errors.email}</span>}
@@ -219,7 +221,7 @@ export default function RegistrationForm() {
 
             <div className={styles.inputGroup}>
                 <label htmlFor="address" className={styles.label}>
-                    Address *
+                    {t('address_label')} *
                 </label>
                 <textarea
                     id="address"
@@ -227,7 +229,7 @@ export default function RegistrationForm() {
                     value={formData.address}
                     onChange={handleInputChange}
                     className={`${styles.textarea} ${errors.address ? styles.inputError : ''}`}
-                    placeholder="Enter your complete address"
+                    placeholder={t('address_placeholder')}
                     rows={3}
                     disabled={isLoading}
                 />
@@ -235,7 +237,7 @@ export default function RegistrationForm() {
             </div>
             <div className={styles.inputGroup}>
                 <label htmlFor="role" className={styles.label}>
-                    Register as a*
+                    {t('register_as_label')}
                 </label>
                 <select
                     id="role"
@@ -246,10 +248,10 @@ export default function RegistrationForm() {
                     disabled={isLoading}
                 >
                     <option className={styles.option} value="VENDOR">
-                        Vendor
+                        {t('vendor_option')}
                     </option>
                     <option className={styles.option} value="DELIVERY_AGENT">
-                        Delivery agent
+                        {t('delivery_agent_option')}
                     </option>
                 </select>
             </div>
@@ -257,7 +259,7 @@ export default function RegistrationForm() {
             <div className={styles.inputRow}>
                 <div className={styles.inputGroup}>
                     <label htmlFor="password" className={styles.label}>
-                        Password *
+                        {t('password_label')} *
                     </label>
                     <div className={styles.passwordInputWrapper}>
                         <input
@@ -269,7 +271,7 @@ export default function RegistrationForm() {
                             className={`${styles.input} ${
                                 errors.password ? styles.inputError : ''
                             }`}
-                            placeholder="Enter password"
+                            placeholder={t('register_password_placeholder')}
                             disabled={isLoading}
                         />
                         <button
@@ -329,7 +331,7 @@ export default function RegistrationForm() {
 
                 <div className={styles.inputGroup}>
                     <label htmlFor="confirmPassword" className={styles.label}>
-                        Confirm Password *
+                        {t('confirm_password_label')}
                     </label>
                     <div className={styles.passwordInputWrapper}>
                         <input
@@ -341,9 +343,10 @@ export default function RegistrationForm() {
                             className={`${styles.input} ${
                                 errors.confirmPassword ? styles.inputError : ''
                             }`}
-                            placeholder="Retype password"
+                            placeholder={t('confirm_password_placeholder')}
                             disabled={isLoading}
                         />
+
                         <button
                             type="button"
                             className={styles.passwordToggle}
@@ -413,9 +416,9 @@ export default function RegistrationForm() {
                         disabled={isLoading}
                     />
                     <span className={styles.checkboxText}>
-                        I agree to the{' '}
+                        {t('agree_to_terms_text')}{' '}
                         <a href={appInfo.link + '/privacy'} className={styles.link}>
-                            Privacy Terms
+                            {t('privacy_terms_link')}
                         </a>{' '}
                         *
                     </span>
@@ -426,7 +429,11 @@ export default function RegistrationForm() {
             </div>
 
             <button type="submit" className={styles.submitButton} disabled={isLoading}>
-                {isLoading ? <span className={styles.buttonSpinner}></span> : 'Create Account'}
+                {isLoading ? (
+                    <span className={styles.buttonSpinner}></span>
+                ) : (
+                    t('create_account_button')
+                )}
             </button>
         </form>
     );

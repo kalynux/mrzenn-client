@@ -36,7 +36,7 @@ export default function Pricing({ planId }: PricingPageProps) {
                 setShowPaymentModal(true);
             }
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'An error occurred');
+            setError(err instanceof Error ? err.message : 'AN_ERROR_OCCURRED');
         } finally {
             setLoading(false);
         }
@@ -94,7 +94,7 @@ export default function Pricing({ planId }: PricingPageProps) {
                         <div className="container">
                             <div className={styles.error}>
                                 <p>
-                                    {t('error_loading_plans')}: {t(error) || error}
+                                    {t('error_loading_plans')}: {t(error)}
                                 </p>
                                 <button onClick={fetchPlans} className={styles.retryButton}>
                                     {t('retry')}

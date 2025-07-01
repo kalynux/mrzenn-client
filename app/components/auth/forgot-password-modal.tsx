@@ -8,6 +8,8 @@ import styles from './forgot-password-modal.module.css';
 import utils from '../services/utils.service';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import { RoleType } from '../services/types/auth';
+import { useLanguage } from '../language-provider';
+import { formValidationTranslation } from '@/app/data/translation';
 
 interface ForgotPasswordModalProps {
     onClose: () => void;
@@ -15,9 +17,9 @@ interface ForgotPasswordModalProps {
 
 export default function ForgotPasswordModal({ onClose }: ForgotPasswordModalProps) {
     const { resetPassword, role: userRole } = useAuthStore();
+    const { t, language } = useLanguage();
     const [step, setStep] = useState<'input' | 'token'>('input');
     const [whatsappNumber, setWhatsappNumber] = useState('');
-    const [token, setToken] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
     const [role, setRole] = useState<RoleType>(userRole || 'VENDOR');
@@ -27,7 +29,7 @@ export default function ForgotPasswordModal({ onClose }: ForgotPasswordModalProp
         setError('');
 
         if (!utils.isValidPhoneNumber(whatsappNumber)) {
-            setError('Please enter a valid WhatsApp number');
+            setError(formValidationTranslation.whatsapp_invalid[language]);
             return;
         }
 
@@ -39,12 +41,10 @@ export default function ForgotPasswordModal({ onClose }: ForgotPasswordModalProp
             if (!error) {
                 setStep('token');
             } else {
-                setError(
-                    typeof error === 'string' && error ? error : 'Failed to generate reset token'
-                );
+                setError(typeof error === 'string' && error ? error : 'AN_ERROR_OCCURRED');
             }
         } catch (err) {
-            setError((err as Error).message || 'Network error. Please try again.');
+            setError((err as Error).message || 'AN_ERROR_OCCURRED');
         } finally {
             setIsLoading(false);
         }
@@ -61,7 +61,7 @@ export default function ForgotPasswordModal({ onClose }: ForgotPasswordModalProp
             <div className={styles.modal}>
                 <div className={styles.header}>
                     <h2 className={styles.title}>
-                        {step === 'input' ? 'Reset Password' : 'Password Reset Token'}
+                        {step === 'input' ? t('reset_password_title') : t('reset_token_title')}
                     </h2>
                     <button
                         className={styles.closeButton}
@@ -75,21 +75,20 @@ export default function ForgotPasswordModal({ onClose }: ForgotPasswordModalProp
                 <div className={styles.content}>
                     {step === 'input' ? (
                         <form onSubmit={handleSubmit} className={styles.form}>
-                            <p className={styles.description}>
-                                Enter your WhatsApp number to receive a password reset token.
-                            </p>
+                            <p className={styles.description}>{t('reset_password_instructions')}</p>
 
-                            {error && <div className={styles.error}>{error}</div>}
+                            {error && <div className={styles.error}>{t(error)}</div>}
 
                             <div className={styles.inputGroup}>
                                 <label htmlFor="whatsappNumber" className={styles.label}>
-                                    WhatsApp Number
+                                    {t('whatsapp_number_label')} *
                                 </label>
                                 <input
                                     type="tel"
                                     id="whatsappNumber"
                                     value={whatsappNumber}
-                                    onChange={(e) =>
+                                    onChange={(e) => {
+                                        setError('')
                                         setWhatsappNumber(
                                             e.target.value.toString().startsWith('+')
                                                 ? e.target.value
@@ -97,7 +96,7 @@ export default function ForgotPasswordModal({ onClose }: ForgotPasswordModalProp
                                                 ? `+${e.target.value}`
                                                 : ''
                                         )
-                                    }
+                                    }}
                                     className={styles.input}
                                     placeholder="+1234567890"
                                     disabled={isLoading}
@@ -107,7 +106,7 @@ export default function ForgotPasswordModal({ onClose }: ForgotPasswordModalProp
 
                             <div className={styles.inputGroup}>
                                 <label htmlFor="role" className={styles.label}>
-                                    Role*
+                                    {t('role_label')} *
                                 </label>
                                 <select
                                     id="role"
@@ -118,10 +117,10 @@ export default function ForgotPasswordModal({ onClose }: ForgotPasswordModalProp
                                     disabled={isLoading}
                                 >
                                     <option className={styles.option} value="VENDOR">
-                                        Vendor
+                                        {t('vendor_option')}
                                     </option>
                                     <option className={styles.option} value="DELIVERY_AGENT">
-                                        Delivery agent
+                                        {t('delivery_agent_option')}
                                     </option>
                                 </select>
                             </div>
@@ -133,7 +132,7 @@ export default function ForgotPasswordModal({ onClose }: ForgotPasswordModalProp
                                     className={styles.cancelButton}
                                     disabled={isLoading}
                                 >
-                                    Cancel
+                                    {t('cancel_button')}
                                 </button>
                                 <button
                                     type="submit"
@@ -143,16 +142,13 @@ export default function ForgotPasswordModal({ onClose }: ForgotPasswordModalProp
                                     {isLoading ? (
                                         <span className={styles.spinner}></span>
                                     ) : (
-                                        'Get Reset Token'
+                                        t('get_token_button')
                                     )}
                                 </button>
                             </div>
                         </form>
                     ) : (
-                        <TokenDisplay
-                            whatsappNumber={whatsappNumber}
-                            onClose={onClose}
-                        />
+                        <TokenDisplay whatsappNumber={whatsappNumber} onClose={onClose} />
                     )}
                 </div>
             </div>

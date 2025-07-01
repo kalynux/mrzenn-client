@@ -1,3 +1,4 @@
+import { formValidationTranslation } from '@/app/data/translation';
 import { Language } from '@/app/types/language';
 import libphonenumber from 'google-libphonenumber';
 
@@ -64,17 +65,17 @@ class UtilityService {
         return passwordRegex.test(password);
     };
 
-    validateLoginForm = (whatsapp: string, password: string): ValidationResult => {
+    validateLoginForm = (whatsapp: string, password: string, lang: Language): ValidationResult => {
         const errors: Record<string, string> = {};
 
         if (!whatsapp.trim()) {
-            errors.whatsapp = 'WhatsApp number is required';
+            errors.whatsapp = formValidationTranslation.whatsapp_required[lang];
         } else if (!this.isValidPhoneNumber(whatsapp)) {
-            errors.whatsapp = 'Please enter a valid WhatsApp number (e.g., +1234567890)';
+            errors.whatsapp = formValidationTranslation.whatsapp_invalid[lang];
         }
 
         if (!password.trim()) {
-            errors.password = 'Password is required';
+            errors.password = formValidationTranslation.password_required[lang];
         }
 
         return {
@@ -83,59 +84,61 @@ class UtilityService {
         };
     };
 
-    validateRegistrationForm = (data: {
-        name: string;
-        primaryPhone: string;
-        whatsapp: string;
-        email: string;
-        address: string;
-        password: string;
-        confirmPassword: string;
-        agreeToTerms: boolean;
-    }): ValidationResult => {
+    validateRegistrationForm = (
+        data: {
+            name: string;
+            primaryPhone: string;
+            whatsapp: string;
+            email: string;
+            address: string;
+            password: string;
+            confirmPassword: string;
+            agreeToTerms: boolean;
+        },
+        lang: Language
+    ): ValidationResult => {
         const errors: Record<string, string> = {};
 
         if (!data.name.trim()) {
-            errors.name = 'Name is required';
+            errors.name = formValidationTranslation.name_required[lang];
         } else if (data.name.length < 2) {
-            errors.name = 'Name must be at least 2 characters';
+            errors.name = formValidationTranslation.name_min_length[lang];
         }
 
         if (!data.primaryPhone.trim()) {
-            errors.primaryPhone = 'Primary phone number is required';
+            errors.primaryPhone = formValidationTranslation.primary_phone_required[lang];
         } else if (!this.isValidPhoneNumber(data.primaryPhone)) {
-            errors.primaryPhone = 'Please enter a valid phone number (e.g., +1234567890)';
+            errors.primaryPhone = formValidationTranslation.phone_invalid[lang];
         }
 
         if (!data.whatsapp.trim()) {
-            errors.whatsapp = 'WhatsApp number is required';
+            errors.whatsapp = formValidationTranslation.whatsapp_required[lang];
         } else if (!this.isValidPhoneNumber(data.whatsapp)) {
-            errors.whatsapp = 'Please enter a valid WhatsApp number (e.g., +1234567890)';
+            errors.whatsapp = formValidationTranslation.whatsapp_invalid[lang];
         }
 
         if (data.email && !this.validateEmail(data.email)) {
-            errors.email = 'Please enter a valid email address';
+            errors.email = formValidationTranslation.email_invalid[lang];
         }
 
         if (!data.address.trim()) {
-            errors.address = 'Address is required';
+            errors.address = formValidationTranslation.address_required[lang];
         } else if (data.address.length < 10) {
-            errors.address = 'Please provide a complete address';
+            errors.address = formValidationTranslation.address_too_short[lang];
         }
 
         if (!data.password) {
-            errors.password = 'Password is required';
+            errors.password = formValidationTranslation.password_required[lang];
         } else if (!this.validatePassword(data.password)) {
-            errors.password =
-                'Password must be 4–16 characters and only contain letters, numbers, or these symbols: !@#$%^&*_+=.,?-';
+            errors.password = formValidationTranslation.password_invalid[lang];
         }
 
         if (data.password !== data.confirmPassword) {
-            errors.confirmPassword = 'Passwords do not match';
+            errors.confirmPassword = formValidationTranslation.password_mismatch[lang];
         }
 
         if (!data.agreeToTerms) {
-            errors.agreeToTerms = 'You must agree to the terms and conditions';
+            errors.agreeToTerms = formValidationTranslation.terms_not_accepted[lang];
         }
 
         return {
@@ -144,41 +147,44 @@ class UtilityService {
         };
     };
 
-    validateUserUpdateForm = (data: {
-        name: string;
-        primaryPhone: string;
-        whatsapp: string;
-        email: string;
-        address: string;
-    }): ValidationResult => {
+    validateUserUpdateForm = (
+        data: {
+            name: string;
+            primaryPhone: string;
+            whatsapp: string;
+            email: string;
+            address: string;
+        },
+        lang: Language
+    ): ValidationResult => {
         const errors: Record<string, string> = {};
 
         if (!data.name.trim()) {
-            errors.name = 'Name is required';
+            errors.name = formValidationTranslation.name_required[lang];
         } else if (data.name.length < 2) {
-            errors.name = 'Name must be at least 2 characters';
+            errors.name = formValidationTranslation.name_min_length[lang];
         }
 
         if (!data.primaryPhone.trim()) {
-            errors.primaryPhone = 'Primary phone number is required';
+            errors.primaryPhone = formValidationTranslation.primary_phone_required[lang];
         } else if (!this.isValidPhoneNumber(data.primaryPhone)) {
-            errors.primaryPhone = 'Please enter a valid phone number (e.g., +1234567890)';
+            errors.primaryPhone = formValidationTranslation.phone_invalid[lang];
         }
 
         if (!data.whatsapp.trim()) {
-            errors.whatsapp = 'WhatsApp number is required';
+            errors.whatsapp = formValidationTranslation.whatsapp_required[lang];
         } else if (!this.isValidPhoneNumber(data.whatsapp)) {
-            errors.whatsapp = 'Please enter a valid WhatsApp number (e.g., +1234567890)';
+            errors.whatsapp = formValidationTranslation.whatsapp_invalid[lang];
         }
 
         if (data.email && !this.validateEmail(data.email)) {
-            errors.email = 'Please enter a valid email address';
+            errors.email = formValidationTranslation.email_invalid[lang];
         }
 
         if (!data.address.trim()) {
-            errors.address = 'Address is required';
+            errors.address = formValidationTranslation.address_required[lang];
         } else if (data.address.length < 10) {
-            errors.address = 'Please provide a complete address';
+            errors.address = formValidationTranslation.address_too_short[lang];
         }
 
         // if (!data.password) {
@@ -202,26 +208,28 @@ class UtilityService {
         };
     };
 
-    validateUpdatePasswordForm = (data: {
-        password: string;
-        newPassword: string;
-        confirmPassword: string;
-    }): ValidationResult => {
+    validateUpdatePasswordForm = (
+        data: {
+            password: string;
+            newPassword: string;
+            confirmPassword: string;
+        },
+        lang: Language
+    ): ValidationResult => {
         const errors: Record<string, string> = {};
 
         if (!data.password) {
-            errors.password = 'Current password is required';
+            errors.password = formValidationTranslation.current_password_required[lang];
         }
 
         if (!data.newPassword) {
-            errors.newPassword = 'New password is required';
+            errors.newPassword = formValidationTranslation.new_password_required[lang];
         } else if (!this.validatePassword(data.newPassword)) {
-            errors.password =
-                'Password must be 4–16 characters and only contain letters, numbers, or these symbols: !@#$%^&*_+=.,?-';
+            errors.newPassword = formValidationTranslation.password_invalid[lang];
         }
 
         if (data.newPassword !== data.confirmPassword) {
-            errors.confirmPassword = 'Passwords do not match';
+            errors.confirmPassword = formValidationTranslation.password_mismatch[lang];
         }
 
         return {

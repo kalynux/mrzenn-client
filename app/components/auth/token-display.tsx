@@ -5,6 +5,7 @@ import styles from './token-display.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import { appInfo } from '@/app/data/appInfo';
 import { CopyIcon } from 'lucide-react';
+import { useLanguage } from '../language-provider';
 
 interface TokenDisplayProps {
     whatsappNumber: string;
@@ -13,14 +14,15 @@ interface TokenDisplayProps {
 
 export default function TokenDisplay({ whatsappNumber, onClose }: TokenDisplayProps) {
     const { resetToken: token } = useAuthStore();
+    const { t } = useLanguage();
     const [copied, setCopied] = useState(false);
 
     if (!token) {
         return (
             <div className={styles.container}>
-                <h3 className={styles.title}>No token found</h3>
+                <h3 className={styles.title}>{t('no_token_title')}</h3>
                 <button onClick={onClose} className={styles.closeButton}>
-                    Close
+                    {t('close_button')}
                 </button>
             </div>
         );
@@ -48,13 +50,6 @@ export default function TokenDisplay({ whatsappNumber, onClose }: TokenDisplayPr
                 <div className={styles.tokenIcon}>🔑</div>
             </div>
 
-            {/* <h3 className={styles.title}>Your Reset Token</h3>
-
-            <p className={styles.description}>
-                Copy the token below and send it via WhatsApp to initiate the password reset
-                process.
-            </p> */}
-
             <div onClick={handleCopyToken} className={styles.tokenContainer}>
                 <div className={styles.tokenDisplay}>
                     <div className={styles.token}>{token}</div>
@@ -62,36 +57,34 @@ export default function TokenDisplay({ whatsappNumber, onClose }: TokenDisplayPr
                         {copied ? (
                             <span className={styles.checkIcon}>✓</span>
                         ) : (
-                            // <span className={styles.copyIcon}>
                             <CopyIcon size={14} className={styles.copyIcon} />
-                            // </span>
                         )}
                     </button>
                 </div>
-                {copied && <span className={styles.copiedText}>Token copied!</span>}
+                {copied && <span className={styles.copiedText}>{t('token_copied_message')}</span>}
             </div>
 
             <div className={styles.instructions}>
-                <h4 className={styles.instructionsTitle}>Next Steps:</h4>
+                <h4 className={styles.instructionsTitle}>{t('next_steps_title')} :</h4>
                 <ol className={styles.instructionsList}>
-                    <li>Copy the token above</li>
-                    <li>Open WhatsApp using the button below</li>
-                    <li>Send the token to complete password reset</li>
+                    <li>{t('copy_token_step')}</li>
+                    <li>{t('open_whatsapp_step')}</li>
+                    <li>{t('send_token_step')}</li>
                 </ol>
             </div>
 
             <div className={styles.actions}>
                 <button onClick={handleOpenWhatsApp} className={styles.whatsappButton}>
                     <span className={styles.whatsappIcon}>💬</span>
-                    Open WhatsApp
+                    {t('open_whatsapp_button')}
                 </button>
                 <button onClick={onClose} className={styles.closeButton}>
-                    Close
+                    {t('close_button')}
                 </button>
             </div>
 
             <div className={styles.footer}>
-                <p className={styles.footerText}>Token expires in 10 minutes.</p>
+                <p className={styles.footerText}>{t('token_expiry_message')}</p>
             </div>
         </div>
     );

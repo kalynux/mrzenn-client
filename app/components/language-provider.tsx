@@ -24,7 +24,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     };
 
     const t = (key: string) => {
-        return !!translations[key] ? translations[key][language] : undefined;
+        return !!translations[key] ? translations[key][language] : key;
     };
 
     return (

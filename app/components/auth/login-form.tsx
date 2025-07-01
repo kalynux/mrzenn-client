@@ -10,10 +10,12 @@ import styles from './login-form.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import utils from '../services/utils.service';
 import ForgotPasswordModal from './forgot-password-modal';
+import { useLanguage } from '../language-provider';
 
 export default function LoginForm() {
     const router = useRouter();
     const { login, isLoading, redirectPath, role } = useAuthStore();
+    const { t, language } = useLanguage();
     const [formData, setFormData] = useState({
         whatsapp: '',
         password: '',
@@ -38,7 +40,6 @@ export default function LoginForm() {
                     : value,
         }));
 
-        // Clear error when user starts typing
         if (errors[name]) {
             setErrors((prev) => ({ ...prev, [name]: '' }));
         }
@@ -48,7 +49,7 @@ export default function LoginForm() {
         e.preventDefault();
         setSubmitError('');
 
-        const validation = utils.validateLoginForm(formData.whatsapp, formData.password);
+        const validation = utils.validateLoginForm(formData.whatsapp, formData.password, language);
 
         if (!validation.isValid) {
             setErrors(validation.errors);
@@ -71,9 +72,7 @@ export default function LoginForm() {
             );
         } else {
             setSubmitError(
-                typeof error === 'string' && error
-                    ? error
-                    : 'Invalid WhatsApp number or password. Please try again.'
+                typeof error === 'string' && error ? error : 'INVALID_WHATSAPP_PASSWORD'
             );
         }
     };
@@ -86,11 +85,11 @@ export default function LoginForm() {
     return (
         <>
             <form className={styles.loginForm} onSubmit={handleSubmit}>
-                <h2 className={styles.formTitle}>Login to Your Account</h2>
-                {submitError && <div className={styles.errorMessage}>{submitError}</div>}
+                <h2 className={styles.formTitle}>{t('login_form_title')}</h2>
+                {submitError && <div className={styles.errorMessage}>{t(submitError)}</div>}
                 <div className={styles.inputGroup}>
                     <label htmlFor="whatsapp" className={styles.label}>
-                        WhatsApp Number *
+                        {t('connect_whatsapp_label')} *
                     </label>
                     <input
                         type="tel"
@@ -108,7 +107,7 @@ export default function LoginForm() {
                 </div>
                 <div className={styles.inputGroup}>
                     <label htmlFor="role" className={styles.label}>
-                        Login as a*
+                        {t('role_label')} *
                     </label>
                     <select
                         id="role"
@@ -119,16 +118,16 @@ export default function LoginForm() {
                         disabled={isLoading}
                     >
                         <option className={styles.option} value="VENDOR">
-                            Vendor
+                            {t('vendor_option')}
                         </option>
                         <option className={styles.option} value="DELIVERY_AGENT">
-                            Delivery agent
+                            {t('delivery_agent_option')}
                         </option>
                     </select>
                 </div>
                 <div className={styles.inputGroup}>
                     <label htmlFor="password" className={styles.label}>
-                        Password *
+                        {t('password_label')} *
                     </label>
                     <div className={styles.passwordInputWrapper}>
                         <input
@@ -140,7 +139,7 @@ export default function LoginForm() {
                             className={`${styles.input} ${
                                 errors.password ? styles.inputError : ''
                             }`}
-                            placeholder="Enter your password"
+                            placeholder={t('password_placeholder')}
                             disabled={isLoading}
                         />
                         <button
@@ -193,11 +192,11 @@ export default function LoginForm() {
                     )}
                 </div>
                 <button type="submit" className={styles.submitButton} disabled={isLoading}>
-                    {isLoading ? <span className={styles.buttonSpinner}></span> : 'Login'}
+                    {isLoading ? <span className={styles.buttonSpinner}></span> : t('login_button')}
                 </button>
                 <div className={styles.forgotPassword}>
                     <a href="#" className={styles.link} onClick={handleForgotPasswordClick}>
-                        Forgot your password?
+                        {t('forgot_password_link')}
                     </a>
                 </div>
             </form>

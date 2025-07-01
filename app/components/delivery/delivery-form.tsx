@@ -62,7 +62,7 @@ export async function generateMetadata({
 }
 
 export default function DeliveryForm({ productId, initialData }: DeliveryFormProps) {
-    const { setLanguage, language } = useLanguage();
+    const { setLanguage, language, t } = useLanguage();
     const [product, setProduct] = useState<ProductType | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -76,7 +76,7 @@ export default function DeliveryForm({ productId, initialData }: DeliveryFormPro
             const productData = await getProduct(productId);
             setProduct(productData);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'An error occurred');
+            setError(err instanceof Error ? err.message : 'AN_ERROR_OCCURRED');
         } finally {
             setLoading(false);
         }
@@ -93,7 +93,7 @@ export default function DeliveryForm({ productId, initialData }: DeliveryFormPro
         return (
             <div className={styles.loadingContainer}>
                 <div className={styles.loadingSpinner}></div>
-                <p>Loading product details...</p>
+                <p>{t('loading_product_details')}...</p>
             </div>
         );
     }
@@ -102,10 +102,12 @@ export default function DeliveryForm({ productId, initialData }: DeliveryFormPro
         return (
             <div className={styles.errorContainer}>
                 <div className={styles.errorIcon}>⚠️</div>
-                <h3>Error Loading Product</h3>
-                <p>{error}</p>
+                <h3>{t('error_loading_product_title')}</h3>
+                <p>
+                    {t('error_loading_plans')}: {t(error)}
+                </p>
                 <button onClick={fetchProduct} className={styles.retryButton}>
-                    Try Again
+                    {t('retry')}
                 </button>
             </div>
         );
@@ -115,8 +117,8 @@ export default function DeliveryForm({ productId, initialData }: DeliveryFormPro
         return (
             <div className={styles.errorContainer}>
                 <div className={styles.errorIcon}>📦</div>
-                <h3>Product Not Found</h3>
-                <p>The requested product could not be found.</p>
+                <h3>{t('product_not_found_title')}</h3>
+                <p>{t('product_not_found_message')}</p>
             </div>
         );
     }

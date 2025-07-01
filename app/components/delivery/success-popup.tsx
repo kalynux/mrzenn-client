@@ -16,13 +16,9 @@ interface SuccessPopupProps {
     };
 }
 
-export default function SuccessPopup({
-    isOpen,
-    whatsapp,
-    orderDetails,
-}: SuccessPopupProps) {
+export default function SuccessPopup({ isOpen, whatsapp, orderDetails }: SuccessPopupProps) {
     const router = useRouter();
-    const { language } = useLanguage();
+    const { language, t } = useLanguage();
 
     if (!isOpen) return null;
 
@@ -60,27 +56,25 @@ export default function SuccessPopup({
                             />
                         </svg>
                     </div>
-                    <h2 className={styles.title}>Order Submitted Successfully!</h2>
-                    <p className={styles.subtitle}>
-                        Your order has been received and is being processed.
-                    </p>
+                    <h2 className={styles.title}>{t('order_success_title')}</h2>
+                    <p className={styles.subtitle}>{t('order_success_message')}</p>
                 </div>
 
                 <div className={styles.content}>
                     <div className={styles.orderInfo}>
-                        <h3 className={styles.orderTitle}>Order Details</h3>
+                        <h3 className={styles.orderTitle}>{t('order_details_title')}</h3>
                         <div className={styles.orderDetail}>
-                            <span className={styles.label}>Order Code:</span>
+                            <span className={styles.label}>{t('order_code_label')}:</span>
                             <span className={styles.value}>{orderDetails.orderCode}</span>
                         </div>
                         <div className={styles.orderDetail}>
-                            <span className={styles.label}>Product:</span>
+                            <span className={styles.label}>{t('product_label')}:</span>
                             <span className={styles.value}>
                                 {utils.shorternString(orderDetails.productName, 24)}
                             </span>
                         </div>
                         <div className={styles.orderDetail}>
-                            <span className={styles.label}>Total:</span>
+                            <span className={styles.label}>{t('total_label')}:</span>
                             <span className={styles.value}>
                                 {utils.formatCurrency(orderDetails.total, language)}
                             </span>
@@ -106,8 +100,7 @@ export default function SuccessPopup({
                             </svg>
                         </div>
                         <div className={styles.notificationText}>
-                            Your order was send to our Delivery Agent who will reach to you shortly
-                            at <strong>{whatsapp}</strong>
+                            {t('order_notification_message')} <strong>{whatsapp}</strong>
                         </div>
                     </div>
                 </div>
@@ -129,13 +122,13 @@ export default function SuccessPopup({
                                 fill="currentColor"
                             />
                         </svg>
-                        Open WhatsApp
+                        {t('open_whatsapp_button')}
                     </button>
                     <button
                         onClick={handleGoHome}
                         className={`${styles.button} ${styles.homeButton}`}
                     >
-                        Go to Homepage
+                        {t('go_home_button')}
                     </button>
                 </div>
 

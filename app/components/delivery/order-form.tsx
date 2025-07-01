@@ -11,6 +11,7 @@ import { DeliveryFormData, DeliveryInfo } from '../services/types/delivery';
 import { DeliveryService } from '../services/delivery.service';
 import SuccessPopup from './success-popup';
 import ErrorPopup from './error-popup';
+import { formValidationTranslation } from '@/app/data/translation';
 
 interface OrderFormProps {
     product: ProductType;
@@ -33,7 +34,7 @@ interface OrderFormProps {
 
 export default function OrderForm({ product, initialData }: OrderFormProps) {
     const maxQuantity = 1000000;
-    const { language } = useLanguage();
+    const { language, t } = useLanguage();
     const [formData, setFormData] = useState<DeliveryFormData>({
         name: initialData.name || '',
         whatsapp: initialData.tel.includes('+') ? initialData.tel : `+${initialData.tel}` || '',
@@ -62,31 +63,33 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
         const newErrors: Partial<Omit<DeliveryFormData, 'quantity'> & { quantity: string }> = {};
 
         if (!formData.name.trim()) {
-            newErrors.name = 'Name is required';
-        } else if (formData.name.length < 2) {
-            newErrors.name = 'Name must be at least 2 characters';
+            newErrors.name = formValidationTranslation.name_required[language];
+        } else if (formData.name.length < 3) {
+            newErrors.name = formValidationTranslation.name_min_length[language];
         }
 
         if (!formData.whatsapp.trim()) {
-            newErrors.whatsapp = 'Your whatsapp is required';
+            newErrors.whatsapp = formValidationTranslation.whatsapp_required[language];
         } else if (!utils.isValidPhoneNumber(formData.whatsapp)) {
-            newErrors.whatsapp = 'Please provide a valid whatsapp number';
+            newErrors.whatsapp = formValidationTranslation.whatsapp_invalid[language];
         }
 
         if (formData.phone && !utils.isValidPhoneNumber(formData.phone)) {
-            newErrors.phone = 'Please provide a valid phone number';
+            newErrors.phone = formValidationTranslation.phone_invalid[language];
         }
 
         if (!formData.address.trim()) {
-            newErrors.address = 'Address is required';
+            newErrors.address = formValidationTranslation.address_required[language];
         } else if (formData.address.length < 5) {
-            newErrors.address = 'Please provide a complete address (too short)';
+            newErrors.address = formValidationTranslation.address_too_short[language];
         }
 
         if (!formData.quantity || formData.quantity < 1) {
-            newErrors.quantity = 'Quantity must be at least 1';
+            newErrors.quantity = formValidationTranslation.quantity_min[language];
         } else if (formData.quantity > maxQuantity) {
-            newErrors.quantity = `Quantity cannot exceed ${maxQuantity}`;
+            newErrors.quantity = `${
+                formValidationTranslation.quantity_max[language]
+            } ${maxQuantity.toString()}`;
         }
         // trim data
         formData.whatsapp = formData.whatsapp.trim().replace(/\s+/g, '');
@@ -145,10 +148,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
             setSubmissionState('success');
             setFormDisabled(true);
         } catch (error) {
-            console.log('Error submitting order:', error);
-            setSubmissionError(
-                error instanceof Error ? error.message : 'An unexpected error occurred'
-            );
+            setSubmissionError(error instanceof Error ? error.message : 'AN_ERROR_OCCURRED');
             setSubmissionState('error');
         } finally {
             setIsSubmitting(false);
@@ -188,14 +188,14 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h2 className={styles.title}>Delivery Information</h2>
-                <p className={styles.subtitle}>Please provide your delivery details</p>
+                <h2 className={styles.title}>{t('delivery_info_title')}</h2>
+                <p className={styles.subtitle}>{t('delivery_info_subtitle')}</p>
             </div>
 
             <form onSubmit={handleSubmit} className={styles.form}>
                 <div className={styles.formGroup}>
                     <label htmlFor="name" className={styles.label}>
-                        Full Name *
+                        {t('full_name_label')} *
                     </label>
                     <input
                         type="text"
@@ -203,7 +203,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                         value={formData.name}
                         onChange={(e) => handleInputChange('name', e.target.value)}
                         className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
-                        placeholder="Enter your full name"
+                        placeholder={t('name_placeholder')}
                         disabled={formDisabled || isSubmitting}
                     />
                     {errors.name && <span className={styles.errorText}>{errors.name}</span>}
@@ -211,7 +211,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                 <div className={styles.formRow}>
                     <div className={styles.formGroup}>
                         <label htmlFor="whatsapp" className={styles.label}>
-                            Whatsapp (+237...)*
+                            {t('whatsapp_label')} *
                         </label>
                         <input
                             type="tel"
@@ -221,7 +221,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                             className={`${styles.input} ${
                                 errors.whatsapp ? styles.inputError : ''
                             }`}
-                            placeholder="Enter your whatsapp number"
+                            placeholder={t('whatsapp_placeholder')}
                             disabled={formDisabled || isSubmitting}
                         />
                         {errors.whatsapp && (
@@ -230,7 +230,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                     </div>
                     <div className={styles.formGroup}>
                         <label htmlFor="phone" className={styles.label}>
-                            Phone Number (+237...)
+                            {t('phone_label')}
                         </label>
                         <input
                             type="tel"
@@ -238,7 +238,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                             value={formData.phone}
                             onChange={(e) => handleInputChange('phone', e.target.value)}
                             className={`${styles.input} ${errors.phone ? styles.inputError : ''}`}
-                            placeholder="Enter your phone call number"
+                            placeholder={t('phone_placeholder')}
                             disabled={formDisabled || isSubmitting}
                         />
                         {errors.phone && <span className={styles.errorText}>{errors.phone}</span>}
@@ -247,14 +247,14 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
 
                 <div className={styles.formGroup}>
                     <label htmlFor="address" className={styles.label}>
-                        Delivery Address *
+                        {t('delivery_address_label')} *
                     </label>
                     <textarea
                         id="address"
                         value={formData.address}
                         onChange={(e) => handleInputChange('address', e.target.value)}
                         className={`${styles.textarea} ${errors.address ? styles.inputError : ''}`}
-                        placeholder="Enter your complete delivery address"
+                        placeholder={t('delivery_address_placeholder')}
                         rows={3}
                         disabled={formDisabled || isSubmitting}
                     />
@@ -264,7 +264,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                 <div className={styles.formRow}>
                     <div className={styles.formGroup}>
                         <label htmlFor="quantity" className={styles.label}>
-                            Quantity *
+                            {t('quantity_label')} *
                         </label>
                         <input
                             type="number"
@@ -287,7 +287,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                     {product.deliveryAgentId && !product.hasDeliveryFee && (
                         <div className={styles.formGroup}>
                             <label htmlFor="deliveryType" className={styles.label}>
-                                Delivery Type
+                                {t('delivery_type_label')}
                             </label>
                             <select
                                 id="deliveryType"
@@ -302,7 +302,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                                 disabled={formDisabled || isSubmitting}
                             >
                                 <option value="standard">
-                                    Standard Delivery (
+                                    {t('standard_delivery_option')} (
                                     {typeof product.deliveryAgentId !== 'string'
                                         ? utils.formatCurrency(
                                               product.deliveryAgentId?.delivery_fee.standard,
@@ -312,7 +312,7 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                                     )
                                 </option>
                                 <option value="express">
-                                    Express Delivery (
+                                    {t('express_delivery_option')} (
                                     {typeof product.deliveryAgentId !== 'string'
                                         ? utils.formatCurrency(
                                               product.deliveryAgentId?.delivery_fee.express,
@@ -328,23 +328,25 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
 
                 <div className={styles.formGroup}>
                     <label htmlFor="notes" className={styles.label}>
-                        Additional Notes
+                        {t('notes_label')}
                     </label>
                     <textarea
                         id="notes"
                         value={formData.notes}
                         onChange={(e) => handleInputChange('notes', e.target.value)}
                         className={styles.textarea}
-                        placeholder="Any special instructions or notes for delivery"
+                        placeholder={t('notes_placeholder')}
                         rows={3}
                         disabled={formDisabled || isSubmitting}
                     />
                 </div>
 
                 <div className={styles.orderSummary}>
-                    <h3 className={styles.summaryTitle}>Order Total</h3>
+                    <h3 className={styles.summaryTitle}>{t('order_total_title')}</h3>
                     <div className={styles.summaryRow}>
-                        <span>Product ({formData.quantity}x)</span>
+                        <span>
+                            {t('product')} ({formData.quantity}x)
+                        </span>
                         <span>
                             {utils.formatCurrency(
                                 Number(product.price) * formData.quantity,
@@ -354,10 +356,10 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                     </div>
                     {product.deliveryAgentId && formData.deliveryType && (
                         <div className={styles.summaryRow}>
-                            <span>Delivery Fee</span>
+                            <span>{t('delivery_fee_label')}</span>
                             <span>
                                 {product.hasDeliveryFee
-                                    ? 'FREE'
+                                    ? t('free_label')
                                     : typeof product.deliveryAgentId !== 'string'
                                     ? utils.formatCurrency(
                                           product.deliveryAgentId.delivery_fee[
@@ -370,22 +372,18 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
                         </div>
                     )}
                     <div className={`${styles.summaryRow} ${styles.summaryTotal}`}>
-                        <span>Total</span>
+                        <span>{t('total_label')}</span>
                         <span>{utils.formatCurrency(calculateTotal(), language)}</span>
                     </div>
                 </div>
 
-                {hasError && (
-                    <span className={styles.errorText}>
-                        There is an error, please verify your information
-                    </span>
-                )}
+                {hasError && <span className={styles.errorText}>{t('form_error_message')}</span>}
                 <button
                     type="submit"
                     disabled={formDisabled || isSubmitting}
                     className={`${styles.submitButton} ${isSubmitting ? styles.submitting : ''}`}
                 >
-                    {isSubmitting ? 'Processing Order...' : 'Complete Order'}
+                    {isSubmitting ? t('processing_order') : t('complete_order')}
                 </button>
             </form>
             <SuccessPopup

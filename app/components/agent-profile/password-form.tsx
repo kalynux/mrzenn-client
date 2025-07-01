@@ -7,6 +7,7 @@ import { ChevronDown, ChevronUp, Save, X, Eye, EyeOff } from 'lucide-react';
 import styles from './profile-forms.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import utils from '../services/utils.service';
+import { useLanguage } from '../language-provider';
 
 interface PasswordFormProps {
     isActive: boolean;
@@ -15,6 +16,7 @@ interface PasswordFormProps {
 
 export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) {
     const { updatePassword, isLoading } = useAuthStore();
+    const { t, language } = useLanguage();
     const [formData, setFormData] = useState({
         password: '',
         newPassword: '',
@@ -52,11 +54,14 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
         setErrors({});
         setErrorMessage(null);
 
-        const validation = utils.validateUpdatePasswordForm({
-            password: formData.password,
-            newPassword: formData.newPassword,
-            confirmPassword: formData.confirmPassword || '',
-        });
+        const validation = utils.validateUpdatePasswordForm(
+            {
+                password: formData.password,
+                newPassword: formData.newPassword,
+                confirmPassword: formData.confirmPassword || '',
+            },
+            language
+        );
 
         if (!validation.isValid) {
             setErrors(validation.errors);

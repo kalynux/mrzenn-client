@@ -18,6 +18,7 @@ interface PaymentModalProps {
 
 export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
     const isAutoPlan = plan.type === 'AUTO';
+    const { t } = useLanguage();
     const { user } = useAuthStore();
     const [formData, setFormData] = useState({
         paymentType: 'MOBILE' as 'MOMO' | 'OM' | 'MOBILE',
@@ -163,7 +164,13 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                 <div className={styles.planSummary}>
                     <span>{plan.name}</span> ●{' '}
                     <span className={styles.planPrice}>
-                        {utils.formatCurrency(plan.promotion_price, language)}
+                        {utils.formatCurrency(
+                            plan.promotion ? plan.promotion_price : plan.actual_price,
+                            language
+                        )}
+                        {plan.name === 'Zenn-Auto' && (
+                            <span className={styles.perConversation}>/{t('conversation')}</span>
+                        )}
                     </span>
                 </div>
 

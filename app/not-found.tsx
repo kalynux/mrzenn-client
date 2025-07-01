@@ -16,8 +16,10 @@ import {
     GitGraph,
 } from 'lucide-react';
 import styles from './not-found.module.css';
+import { useLanguage } from './components/language-provider';
 
 export default function NotFound() {
+    const { t } = useLanguage();
     // const [searchQuery, setSearchQuery] = useState('');
     const [isAnimated, setIsAnimated] = useState(false);
     const router = useRouter();
@@ -38,26 +40,26 @@ export default function NotFound() {
         {
             href: '/',
             icon: Home,
-            label: 'Homepage',
-            description: 'Return to our main page',
+            label: 'quick_link_home_label',
+            description: 'quick_link_home_desc',
         },
         {
             href: '/connect',
             icon: Users,
-            label: 'Login',
-            description: 'Sign in to your account',
+            label: 'quick_link_login_label',
+            description: 'quick_link_login_desc',
         },
         {
             href: '/agent-dashboard',
             icon: Package,
-            label: 'Agent Dashboard',
-            description: 'Access your agent dashboard',
+            label: 'quick_link_agent_label',
+            description: 'quick_link_agent_desc',
         },
         {
             href: '/dashboard',
             icon: GitGraph,
-            label: 'Dashboard',
-            description: 'Access your vendor dashboard',
+            label: 'quick_link_dashboard_label',
+            description: 'quick_link_dashboard_desc',
         },
     ];
 
@@ -82,11 +84,8 @@ export default function NotFound() {
 
                 {/* Main Content */}
                 <div className={styles.textContent}>
-                    <h1 className={styles.headline}>Oops! Page Not Found</h1>
-                    <p className={styles.description}>
-                        The page you&apos;re looking for seems to have wandered off into the digital
-                        wilderness. Don&apos;t worry though – we&apos;ll help you find your way back!
-                    </p>
+                    <h1 className={styles.headline}>{t('oop_page_not_found')}</h1>
+                    <p className={styles.description}>{t('oop_page_not_found_desc')}</p>
                 </div>
 
                 {/* Search Bar */}
@@ -108,7 +107,7 @@ export default function NotFound() {
 
                 {/* Quick Links */}
                 <div className={styles.quickLinks}>
-                    <h2 className={styles.quickLinksTitle}>Where would you like to go?</h2>
+                    <h2 className={styles.quickLinksTitle}>{t('quick_links_title')}</h2>
                     <div className={styles.linksGrid}>
                         {quickLinks.map((link, index) => {
                             const IconComponent = link.icon;
@@ -124,8 +123,10 @@ export default function NotFound() {
                                         <IconComponent />
                                     </div>
                                     <div className={styles.linkContent}>
-                                        <h3 className={styles.linkLabel}>{link.label}</h3>
-                                        <p className={styles.linkDescription}>{link.description}</p>
+                                        <h3 className={styles.linkLabel}>{t(link.label)}</h3>
+                                        <p className={styles.linkDescription}>
+                                            {t(link.description)}
+                                        </p>
                                     </div>
                                 </Link>
                             );
@@ -136,15 +137,15 @@ export default function NotFound() {
                 {/* Back Button */}
                 <button onClick={() => router.back()} className={styles.backButton}>
                     <ArrowLeft className={styles.backIcon} />
-                    Go Back
+                    {t('go_back_button')}
                 </button>
 
                 {/* Additional Help */}
                 <div className={styles.helpSection}>
                     <p className={styles.helpText}>
-                        Still can&apos;t find what you&apos;re looking for?
+                        {t('still_cant_find_text')}
                         <Link href="/help" className={styles.helpLink}>
-                            Contact our support team
+                            {t('contact_support_link')}
                         </Link>
                     </p>
                 </div>

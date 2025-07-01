@@ -28,7 +28,7 @@ export default function PlanManagement() {
             setUserPlan(planData);
         } catch (err) {
             setError(
-                err instanceof Error ? err.message : 'An error occurred. Please try again later'
+                err instanceof Error ? err.message : 'AN_ERROR_OCCURRED'
             );
         } finally {
             setLoading(false);
@@ -45,7 +45,7 @@ export default function PlanManagement() {
             setUserPlan((prev) => (prev && planData ? { ...prev, status: planData.status } : prev));
         } catch (err) {
             setError(
-                err instanceof Error ? err.message : 'An error occurred. Please try again later'
+                err instanceof Error ? err.message : 'AN_ERROR_OCCURRED'
             );
         }
     };
