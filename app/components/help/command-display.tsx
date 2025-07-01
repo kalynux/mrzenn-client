@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import styles from './command-display.module.css';
+import { useLanguage } from '../language-provider';
 
 interface CommandExample {
     pattern: string;
@@ -18,6 +19,7 @@ interface CommandDisplayProps {
 }
 
 export default function CommandDisplay({ name, command }: CommandDisplayProps) {
+    const { t } = useLanguage();
     const [isExpanded, setIsExpanded] = useState(false);
     const [hasCopied, setHasCopied] = useState(false);
 
@@ -25,17 +27,13 @@ export default function CommandDisplay({ name, command }: CommandDisplayProps) {
     const formatCommandName = (name: string) => {
         return name
             .replace(/([A-Z])/g, ' $1') // Add space before capital letters
-            .replace(/^./, (str) => str.toUpperCase()) // Capitalize first letter
-            .replace('Home Delivery', 'Home Delivery')
-            .replace('More Options', 'More Options')
-            .replace('More From Vendor', 'More From Vendor')
-            .replace('Vendor Contact', 'Vendor Contact');
+            .replace(/^./, (str) => str.toUpperCase()); // Capitalize first letter
     };
 
     return (
         <div className={styles.commandCard}>
             <div className={styles.commandHeader} onClick={() => setIsExpanded(!isExpanded)}>
-                <h3>{formatCommandName(name)}</h3>
+                <h3>{t(name)}</h3>
                 <button
                     className={`${styles.expandButton} ${isExpanded ? styles.expanded : ''}`}
                     aria-label={isExpanded ? 'Collapse command details' : 'Expand command details'}
@@ -46,38 +44,38 @@ export default function CommandDisplay({ name, command }: CommandDisplayProps) {
 
             <div className={`${styles.commandDetails} ${isExpanded ? styles.expanded : ''}`}>
                 <div className={styles.detailRow}>
-                    <span className={styles.detailLabel}>Pattern:</span>
+                    <span className={styles.detailLabel}>{t('pattern_label')}:</span>
                     <code className={styles.codeBlock}>{command.pattern}</code>
                 </div>
 
                 <div className={styles.detailRow}>
-                    <span className={styles.detailLabel}>Description:</span>
-                    <span>{command.description}</span>
+                    <span className={styles.detailLabel}>{t('description_label')}:</span>
+                    <span>{t(command.description)}</span>
                 </div>
 
                 <div className={styles.detailRow}>
-                    <span className={styles.detailLabel}>Example:</span>
+                    <span className={styles.detailLabel}>{t('example_label')}:</span>
                     <code className={styles.codeBlock}>{command.example}</code>
                 </div>
 
                 {command.validation && (
                     <div className={styles.detailRow}>
-                        <span className={styles.detailLabel}>Validation:</span>
-                        <span>{command.validation}</span>
+                        <span className={styles.detailLabel}>{t('validation_label')}:</span>
+                        <span>{t(command.validation)}</span>
                     </div>
                 )}
 
                 {command.transformation && (
                     <div className={styles.detailRow}>
-                        <span className={styles.detailLabel}>Transformation:</span>
+                        <span className={styles.detailLabel}>{t('transformation_label')}:</span>
                         <span>{command.transformation}</span>
                     </div>
                 )}
 
                 {command.note && (
                     <div className={styles.detailRow}>
-                        <span className={styles.detailLabel}>Note:</span>
-                        <span className={styles.note}>{command.note}</span>
+                        <span className={styles.detailLabel}>{t('note_label')}:</span>
+                        <span className={styles.note}>{t(command.note)}</span>
                     </div>
                 )}
 
@@ -93,7 +91,7 @@ export default function CommandDisplay({ name, command }: CommandDisplayProps) {
                         }, 5000);
                     }}
                 >
-                    {hasCopied ? 'Copied ✓' : 'Copy Command'}
+                    {hasCopied ? t('copied_success') : t('copy_command')}
                 </button>
             </div>
         </div>

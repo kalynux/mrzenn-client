@@ -700,19 +700,6 @@ export const translations: Translations = {
         en: 'Token expires in 10 minutes.',
         fr: 'Le jeton expire dans 10 minutes.',
     },
-    //
-    //
-    //
-    //
-    //
-    //
-    //
-    //
-    //
-    //
-    //
-    //
-    //
     create_account_title: {
         en: 'Create Your Account',
         fr: 'Créez votre compte',
@@ -768,6 +755,236 @@ export const translations: Translations = {
     create_account_button: {
         en: 'Create Account',
         fr: 'Créer un compte',
+    },
+    // HELP PAGE
+    help_support_title: {
+        en: 'Help & Support',
+        fr: 'Aide & Support',
+    },
+    bot_interaction_guide: {
+        en: 'Learn how to interact with our bot using the commands below.',
+        fr: 'Découvrez comment interagir avec notre bot en utilisant les commandes ci-dessous.',
+    },
+    pattern_label: {
+        en: 'Pattern',
+        fr: 'Modèle',
+    },
+    description_label: {
+        en: 'Description',
+        fr: 'Description',
+    },
+    example_label: {
+        en: 'Example',
+        fr: 'Exemple',
+    },
+    validation_label: {
+        en: 'Validation',
+        fr: 'Validation',
+    },
+    transformation_label: {
+        en: 'Transformation',
+        fr: 'Transformation',
+    },
+    note_label: {
+        en: 'Note',
+        fr: 'Remarque',
+    },
+    copied_success: {
+        en: 'Copied ✓',
+        fr: 'Copié ✓',
+    },
+    copy_command: {
+        en: 'Copy Command',
+        fr: 'Copier la commande',
+    },
+    // COMMANDS
+    product_description: {
+        en: 'Specifies a product using its unique code. (case-insensitive)',
+        fr: 'Spécifie un produit avec son code unique. (non sensible à la casse)',
+    },
+    product_validation: {
+        en: 'Where "X" are letters and "N" is a number',
+        fr: 'Où "X" sont des lettres et "N" est un nombre',
+    },
+    address_description: {
+        en: 'Provides an address (1-30 characters).',
+        fr: 'Fournit une adresse (1-30 caractères).',
+    },
+    address_validation: {
+        en: 'Alphanumeric with basic punctuation (1-30 chars)',
+        fr: 'Alphanumérique avec ponctuation basique (1-30 caractères)',
+    },
+    name_description: {
+        en: 'Specifies a name (1-30 characters).',
+        fr: 'Spécifie un nom (1-30 caractères).',
+    },
+    name_validation: {
+        en: 'Letters and spaces only (1-30 chars)',
+        fr: 'Lettres et espaces uniquement (1-30 caractères)',
+    },
+    telephone_description: {
+        en: 'Provides a phone number in international format.',
+        fr: 'Fournit un numéro de téléphone en format international.',
+    },
+    telephone_validation: {
+        en: 'Must include the country code',
+        fr: 'Doit inclure le code pays',
+    },
+    language_description: {
+        en: 'Sets language preference.',
+        fr: 'Définit la préférence linguistique.',
+    },
+    language_validation: {
+        en: "Only 'en' or 'fr' if provided",
+        fr: "Seulement 'en' ou 'fr' si fourni",
+    },
+    interested_description: {
+        en: 'Indicates interest in a product (optionally specifies which product by code).',
+        fr: 'Indique un intérêt pour un produit (peut spécifier le produit par son code).',
+    },
+    interested_validation: {
+        en: 'Same as product code if provided',
+        fr: 'Identique au code produit si fourni',
+    },
+    homeDelivery_description: {
+        en: 'Specifies home delivery preference with optional product.',
+        fr: 'Spécifie une préférence de livraison à domicile avec produit optionnel.',
+    },
+    homeDelivery_validation: {
+        en: 'Same as product code if provided',
+        fr: 'Identique au code produit si fourni',
+    },
+    pickup_description: {
+        en: 'Specifies pickup preference with optional product.',
+        fr: 'Spécifie une préférence de retrait avec produit optionnel.',
+    },
+    pickup_validation: {
+        en: 'Same as product code if provided',
+        fr: 'Identique au code produit si fourni',
+    },
+    moreOptions_description: {
+        en: 'Navigation command with optional product context.',
+        fr: 'Commande de navigation avec contexte produit optionnel.',
+    },
+    moreOptions_validation: {
+        en: 'Same as product code if provided',
+        fr: 'Identique au code produit si fourni',
+    },
+    gallery_description: {
+        en: 'Navigation command to view product gallery with optional product context.',
+        fr: 'Commande de navigation pour voir la galerie produit avec contexte optionnel.',
+    },
+    gallery_validation: {
+        en: 'Same as product code if provided',
+        fr: 'Identique au code produit si fourni',
+    },
+    faq_description: {
+        en: 'Navigation command to view FAQs with optional product context.',
+        fr: 'Commande de navigation pour voir les FAQ avec contexte produit optionnel.',
+    },
+    faq_validation: {
+        en: 'Same as product code if provided',
+        fr: 'Identique au code produit si fourni',
+    },
+    vendorContact_description: {
+        en: 'Navigation command to contact vendor with optional product context.',
+        fr: 'Commande de navigation pour contacter le vendeur avec contexte produit optionnel.',
+    },
+    vendorContact_validation: {
+        en: 'Same as product code if provided',
+        fr: 'Identique au code produit si fourni',
+    },
+    moreFromVendor_description: {
+        en: 'Navigation command to view more products from vendor with optional product context.',
+        fr: 'Commande de navigation pour voir plus de produits du vendeur avec contexte optionnel.',
+    },
+    moreFromVendor_validation: {
+        en: 'Same as product code if provided',
+        fr: 'Identique au code produit si fourni',
+    },
+    help_description: {
+        en: 'Displays commands information.',
+        fr: 'Affiche les informations des commandes.',
+    },
+    help_note: {
+        en: 'Never accepts additional content',
+        fr: "N'accepte jamais de contenu supplémentaire",
+    },
+    basic_commands: {
+        en: 'Basic Commands',
+        fr: 'Commandes de base',
+    },
+    product_options: {
+        en: 'Product Options',
+        fr: 'Options produit',
+    },
+    delivery_options: {
+        en: 'Delivery Options',
+        fr: 'Options de livraison',
+    },
+    language: {
+        en: 'Language',
+        fr: 'Langue',
+    },
+    help: {
+        en: 'Help',
+        fr: 'Aide',
+    },
+    interested: {
+        en: 'Interested',
+        fr: 'Intéressé',
+    },
+    moreOptions: {
+        en: 'More Options',
+        fr: "Plus d'options",
+    },
+    gallery: {
+        en: 'Gallery',
+        fr: 'Galerie',
+    },
+    faq: {
+        en: 'FAQ',
+        fr: 'FAQ', // Typically kept as-is in French
+    },
+    vendorContact: {
+        en: 'Vendor Contact',
+        fr: 'Contact vendeur',
+    },
+    moreFromVendor: {
+        en: 'More From Vendor',
+        fr: 'Plus du vendeur',
+    },
+    homeDelivery: {
+        en: 'Home Delivery',
+        fr: 'Livraison à domicile',
+    },
+    pickup: {
+        en: 'Pickup',
+        fr: 'Retrait',
+    },
+    openHours: {
+        en: 'Mon-Fri: 9:00 AM - 6:00 PM',
+        fr: 'Du lun-ven: 9h00 - 18h00',
+    },
+    phone: {
+        en: 'Phone',
+        fr: 'Téléphone',
+    },
+    address: {
+        en: 'Address',
+        fr: 'Adresse',
+    },
+    website: {
+        en: 'Website',
+        fr: 'Site web',
+    },
+    hours: {
+        en: 'Hours',
+        fr: 'Heures',
+    },
+    contact: {
+        en: 'Contact',
+        fr: 'Contact',
     },
 
     /////////////
