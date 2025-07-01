@@ -37,15 +37,18 @@ export default function MessageList({ product }: MessageListProps) {
         });
     };
 
-    // Group messages by date
+    const isValidDate = (d: Date) => d instanceof Date && !isNaN(d.getTime());
+
     const groupMessagesByDate = (messages: Message[]) => {
         const groups: { [key: string]: Message[] } = {};
 
         messages.forEach((message) => {
-            const date = new Date(message.createdAt).toISOString().split('T')[0];
-            if (!groups[date]) {
-                groups[date] = [];
-            }
+            // Safely parse date and validate
+            const d = new Date(message.createdAt);
+            if (!message.createdAt || !isValidDate(d)) return; // skip invalid
+
+            const date = d.toISOString().split('T')[0];
+            if (!groups[date]) groups[date] = [];
             groups[date].push(message);
         });
 
@@ -90,12 +93,14 @@ export default function MessageList({ product }: MessageListProps) {
                             <div key={messageIndex} className={`${styles.messageItem}`}>
                                 <div className={styles.messageContent}>
                                     <p className={`${styles.messageText} ${styles.userMessage}`}>
-                                        {message.user}{' '}
-                                        {message.bot.toLowerCase() == 'bot generated'
-                                            ? `● Bot Response`
+                                        {message.user.toLowerCase() == 'user_message'
+                                            ? 'USER MESSAGE'
+                                            : message.user}{' '}
+                                        {message.bot.toLowerCase() == 'bot_generated_message'
+                                            ? `● BOT MESSAGE`
                                             : ''}
                                     </p>
-                                    {message.bot.toLowerCase() != 'bot generated' && (
+                                    {message.bot.toLowerCase() != 'bot_generated_message' && (
                                         <p
                                             style={{ whiteSpace: 'pre-wrap' }}
                                             className={`${styles.messageText} ${styles.botMessage}`}

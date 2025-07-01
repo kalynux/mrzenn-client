@@ -28,6 +28,7 @@ export default function ImageGallery({ mainImage, galleryImages }: ImageGalleryP
                     src={currentImage || '/placeholder.svg'}
                     alt="Product"
                     className={styles.mainImage}
+                    unoptimized
                 />
                 <div className={styles.zoomHint}>
                     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

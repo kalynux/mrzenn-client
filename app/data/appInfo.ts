@@ -19,7 +19,7 @@ export const appInfo = {
         | 'video.tv_show'
         | 'video.other',
     botTel: '237652705926',
-    description: 'Connect with your customers instantly through our whatsapp bot.',
+    description: 'Connect with your customers instantly using our whatsapp bot.',
     supportEmails: ['mrzennbot@gmail.com'],
     whatsappSupportNumbers: ['237621236023'],
     appLink:

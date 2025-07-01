@@ -108,13 +108,16 @@
   width: fit-content;
   max-width: 80%;
   padding: 2px 1rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-all;
 }
 
 .userMessage {
   margin-right: auto;
-  background-color: var(--muted);
+  background-color: var(--input-background);
   border-radius: 0 1rem 1rem;
-  box-shadow: 2px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: 2px 2px rgba(234, 234, 234, 0.355);
   border: 1px solid var(--border);
 }
 
@@ -178,13 +181,10 @@
 
   .messageText {
     max-width: 95%;
+    font-size: 0.85rem;
   }
 
   .messageContent {
     padding: 0.5rem 0.75rem;
-  }
-
-  .messageText {
-    font-size: 0.85rem;
   }
 }

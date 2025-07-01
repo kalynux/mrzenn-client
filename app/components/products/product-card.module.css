@@ -18,12 +18,17 @@
     position: absolute;
     top: 10px;
     left: 10px;
+    z-index: 1;
+}
+
+.badge {
+    margin-bottom: 5px;
     padding: 0.25rem 0.75rem;
     border-radius: 50px;
     font-size: 0.75rem;
     font-weight: 500;
-    z-index: 1;
     background-color: white;
+    text-align: center;
 }
 
 .active {

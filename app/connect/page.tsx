@@ -17,7 +17,7 @@ import { appInfo } from '../data/appInfo';
 export default function ConnectPage() {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const { isAuthenticated, setRedirectPath, setRole, authUser, user, redirectPath } =
+    const { isAuthenticated, setRedirectPath, setRole, authUser, user, redirectPath, role } =
         useAuthStore();
     const [isLoading, setIsLoading] = useState(true);
 
@@ -45,7 +45,17 @@ export default function ConnectPage() {
 
     useEffect(() => {
         if (isAuthenticated && user) {
-            router.push(redirectPath || '/dashboard');
+            router.push(
+                role === 'DELIVERY_AGENT'
+                    ? redirectPath?.includes('/agent')
+                        ? redirectPath
+                        : '/agent-dashboard'
+                    : role === 'VENDOR'
+                    ? redirectPath && !redirectPath.includes('/agent')
+                        ? redirectPath
+                        : '/dashboard'
+                    : '/dashboard'
+            );
         }
     }, [isAuthenticated, router, user, redirectPath]);
 

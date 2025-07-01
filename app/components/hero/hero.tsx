@@ -19,7 +19,7 @@ export default function Hero() {
                             <Link href={'/dashboard'}>{t('vendor')}</Link>
                         </button>
                         <button className={styles.heroButton}>
-                            <Link href={'/agent-dashboard'}>Agent</Link>
+                            <Link href={'/agent-dashboard'}>{t('delivery_agent')}</Link>
                         </button>
                     </div>
                 </div>

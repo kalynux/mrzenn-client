@@ -163,18 +163,28 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
             ) : (
                 <>
                     {/* Status Badge */}
-                    <div
-                        className={`${styles.statusBadge} ${
-                            product.isAvailable ? styles.active : styles.inactive
-                        }`}
-                    >
-                        <span
-                            style={{ fontSize: 'larger' }}
-                            className={product.isActive ? styles.active : styles.inactive}
+                    <div className={styles.statusBadge}>
+                        <div
+                            className={`${styles.badge} ${
+                                product.isAvailable ? styles.active : styles.inactive
+                            }`}
                         >
-                            ◉
-                        </span>{' '}
-                        {product.isAvailable ? 'Active' : 'Inactive'}
+                            <span
+                                // style={{ fontSize: 'larger' }}
+                                className={`${styles.badge} ${
+                                    product.isActive ? styles.active : styles.inactive
+                                }`}
+                            >
+                                {product.isActive ? 'Active' : 'Inactive'}
+                            </span>
+                        </div>
+                        <div
+                            className={`${styles.badge} ${
+                                product.isAvailable ? styles.active : styles.inactive
+                            }`}
+                        >
+                            {product.isAvailable ? 'Available' : 'Not Available'}
+                        </div>
                     </div>
                     {/* Product Image */}
                     <div className={styles.productImageContainer}>

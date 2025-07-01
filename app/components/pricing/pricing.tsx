@@ -16,13 +16,12 @@ interface PricingPageProps {
 
 export default function Pricing({ planId }: PricingPageProps) {
     const router = useRouter();
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [plans, setPlans] = useState<PlanType[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [selectedPlan, setSelectedPlan] = useState<PlanType | null>(null);
     const [showPaymentModal, setShowPaymentModal] = useState(false);
-    const { language } = useLanguage();
     const { user, isAuthenticated, setRedirectPath } = useAuthStore();
 
     const fetchPlans = useCallback(async () => {
@@ -86,7 +85,7 @@ export default function Pricing({ planId }: PricingPageProps) {
                         <div className="container">
                             <div className={styles.loading}>
                                 <div className={styles.spinner}></div>
-                                <p>Loading plans...</p>
+                                <p>{t('loading_plans')}...</p>
                             </div>
                         </div>
                     </section>
@@ -94,9 +93,11 @@ export default function Pricing({ planId }: PricingPageProps) {
                     <section id="pricing" className={`section ${styles.pricing}`}>
                         <div className="container">
                             <div className={styles.error}>
-                                <p>Error loading plans: {error}</p>
+                                <p>
+                                    {t('error_loading_plans')}: {t(error) || error}
+                                </p>
                                 <button onClick={fetchPlans} className={styles.retryButton}>
-                                    Retry
+                                    {t('retry')}
                                 </button>
                             </div>
                         </div>
@@ -121,7 +122,9 @@ export default function Pricing({ planId }: PricingPageProps) {
                                     <div className={styles.planPricing}>
                                         {plan.promotion ? (
                                             <>
-                                                <div className={styles.promoBadge}>Promotion</div>
+                                                <div className={styles.promoBadge}>
+                                                    {t('promotion')}
+                                                </div>
                                                 <div className={styles.currentPrice}>
                                                     {utils.formatCurrency(
                                                         plan.promotion_price,
@@ -129,7 +132,7 @@ export default function Pricing({ planId }: PricingPageProps) {
                                                     )}
                                                     {plan.name === 'Zenn-Auto' && (
                                                         <span className={styles.perConversation}>
-                                                            /conversation
+                                                            /{t('conversation')}
                                                         </span>
                                                     )}
                                                 </div>
@@ -141,7 +144,7 @@ export default function Pricing({ planId }: PricingPageProps) {
                                                 </span>{' '}
                                                 ●{' '}
                                                 <span className={styles.savings}>
-                                                    Save{' '}
+                                                    {t('epargnez')}{' '}
                                                     {utils.formatCurrency(
                                                         plan.actual_price - plan.promotion_price,
                                                         language
@@ -153,7 +156,7 @@ export default function Pricing({ planId }: PricingPageProps) {
                                                 {utils.formatCurrency(plan.actual_price, language)}
                                                 {plan.name === 'Zenn-Auto' && (
                                                     <span className={styles.perConversation}>
-                                                        /conversation
+                                                        /{t('conversation')}
                                                     </span>
                                                 )}
                                             </div>
@@ -162,26 +165,35 @@ export default function Pricing({ planId }: PricingPageProps) {
                                     <div className={styles.planDetails}>
                                         <div className={styles.planInfo}>
                                             <div className={styles.infoItem}>
-                                                <span className={styles.infoLabel}>Duration:</span>
+                                                <span className={styles.infoLabel}>
+                                                    {t('duration')}:
+                                                </span>
                                                 <span className={styles.infoValue}>
-                                                    {formatDuration(plan.duration)}
+                                                    {formatDuration(plan.duration)
+                                                        .replace('Unlimited', t('unlimited') || '')
+                                                        .replace('days', t('days') || '')}
                                                 </span>
                                             </div>
                                             <div className={styles.infoItem}>
                                                 <span className={styles.infoLabel}>
-                                                    Conversations:
+                                                    {t('conversations')}:
                                                 </span>
                                                 <span className={styles.infoValue}>
                                                     {formatConversationLimit(
                                                         plan.conversation_limit
-                                                    )}
+                                                    )
+                                                        .replace('Unlimited', t('unlimited') || '')
+                                                        .replace(
+                                                            'conversations',
+                                                            t('conversations')?.toLowerCase() || ''
+                                                        )}
                                                 </span>
                                             </div>
                                             {Object.keys(plan.interaction).length &&
                                                 Object.keys(plan.interaction).map((key) => (
                                                     <div key={key} className={styles.infoItem}>
                                                         <span className={styles.infoLabel}>
-                                                            Interation:
+                                                            {t('interaction')}:
                                                         </span>
                                                         <span
                                                             style={{
@@ -201,10 +213,7 @@ export default function Pricing({ planId }: PricingPageProps) {
                                                                     ℹ️
                                                                 </summary>
                                                                 <p className={styles.moreInfoDesc}>
-                                                                    Applied for an automated message
-                                                                    send to a delivery agent when a
-                                                                    customer places an home delivery
-                                                                    order.
+                                                                    {t('interaction_description')}
                                                                 </p>
                                                             </details>
                                                             <span className={styles.infoValue}>
@@ -212,14 +221,18 @@ export default function Pricing({ planId }: PricingPageProps) {
                                                                     plan.interaction?.[key] ?? 0,
                                                                     language
                                                                 )}{' '}
-                                                                / {key}
+                                                                /{' '}
+                                                                {key.replace(
+                                                                    'agent',
+                                                                    t('delivery_agent') || ''
+                                                                )}
                                                             </span>
                                                         </span>
                                                     </div>
                                                 ))}
                                         </div>
                                         <div className={styles.planFeatures}>
-                                            <h4>Features:</h4>
+                                            <h4>{t('features')}:</h4>
                                             <ul>
                                                 {plan.features.map((feature, index) => (
                                                     <li key={index}>
@@ -238,6 +251,42 @@ export default function Pricing({ planId }: PricingPageProps) {
                                                             .replace(
                                                                 '[faqs]',
                                                                 String(plan.options.faqs)
+                                                            )
+                                                            .replace(
+                                                                /AI Assistance/i,
+                                                                t('ai_assistance') || ''
+                                                            )
+                                                            .replace(
+                                                                /Online Payment/i,
+                                                                t('online_payment') || ''
+                                                            )
+                                                            .replace(
+                                                                /In-WhatsApp Purchase/i,
+                                                                t('in_whatsapp_purchase') || ''
+                                                            )
+                                                            .replace(
+                                                                /On-Website Purchase/i,
+                                                                t('on_website_purchase') || ''
+                                                            )
+                                                            .replace(
+                                                                /Automated Response/i,
+                                                                t('automated_response') || ''
+                                                            )
+                                                            .replace(
+                                                                /French & English/i,
+                                                                t('french_english') || ''
+                                                            )
+                                                            .replace(
+                                                                /Products/i,
+                                                                t('products') || ''
+                                                            )
+                                                            .replace(
+                                                                /Images per Product/i,
+                                                                t('image_per_product') || ''
+                                                            )
+                                                            .replace(
+                                                                /FAQs per Product/i,
+                                                                t('faq_per_product') || ''
                                                             )}
                                                     </li>
                                                 ))}
@@ -248,7 +297,7 @@ export default function Pricing({ planId }: PricingPageProps) {
                                         className={styles.planButton}
                                         onClick={() => handleStartTrial(plan)}
                                     >
-                                        Start 3-Days Trial
+                                        {t('start_3_day_trial')}
                                     </button>
                                 </div>
                             ))}

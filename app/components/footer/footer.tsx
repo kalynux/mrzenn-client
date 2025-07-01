@@ -14,10 +14,13 @@ export default function Footer() {
             <div className="container">
                 <div className={styles.footerGrid}>
                     <div className={styles.footerBrand}>
-                        <div className={styles.footerLogo}>MrZenn Bot</div>
-                        <p>Revolutionize your business with our WhatsApp bot service.</p>
+                        <div className={styles.footerLogo}>{appInfo.name}</div>
+                        <p>{t('hero_subtitle_chat')}</p>
                         <div className={styles.socialIcons}>
-                            <a href={`https://wa.me/${appInfo.whatsappSupportNumbers[0]}`} aria-label="Whatsapp">
+                            <a
+                                href={`https://wa.me/${appInfo.whatsappSupportNumbers[0]}`}
+                                aria-label="Whatsapp"
+                            >
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     viewBox="0 0 24 24"
@@ -49,19 +52,19 @@ export default function Footer() {
                     </div>
 
                     <div className={styles.footerLinks}>
-                        <h3>Quick Links</h3>
+                        <h3>{t('quick_links')}</h3>
                         <ul>
                             <li>
-                                <Link href="/#home">Home</Link>
+                                <Link href="/#home">{t('nav_home')}</Link>
                             </li>
                             <li>
-                                <Link href="/#features">Features</Link>
+                                <Link href="/#features">{t('nav_features')}</Link>
                             </li>
                             <li>
-                                <Link href="/#pricing">Pricing</Link>
+                                <Link href="/#pricing">{t('nav_pricing')}</Link>
                             </li>
                             <li>
-                                <Link href="/help">Help</Link>
+                                <Link href="/help">{t('nav_help')}</Link>
                             </li>
                         </ul>
                     </div>
@@ -85,9 +88,9 @@ export default function Footer() {
           </div> */}
 
                     <div className={styles.footerContact}>
-                        <h3>Contact Us</h3>
+                        <h3>{t('contact_us')}</h3>
                         <p>
-                            Email:{' '}
+                            {t('email')}:{' '}
                             <a
                                 href={`mailto:${appInfo.supportEmails[0]}`}
                                 rel="external nofollow noopener"
@@ -97,7 +100,7 @@ export default function Footer() {
                             </a>
                         </p>
                         <p>
-                            Whatsapp:{' '}
+                            {t('whatsapp')}:{' '}
                             <a
                                 href={`https://wa.me/${appInfo.whatsappSupportNumbers[0]}`}
                                 rel="external nofollow noopener"
@@ -111,7 +114,7 @@ export default function Footer() {
 
                 <div className={styles.footerBottom}>
                     <p>
-                        &copy; {currentYear} MrZenn Bot. {t('footer_rights')}.
+                        &copy; {currentYear} {appInfo.name}. {t('footer_rights')}.
                     </p>
                 </div>
             </div>

@@ -167,13 +167,13 @@ class HttpService {
             // const { logout } = useUser();
             // logout();
             // Add this: Notify the AuthContext to update user state
-            console.log('IN HERE')
+            console.log('IN HERE');
             if (typeof window !== 'undefined') {
                 const currentPath = window.location.pathname;
 
-                console.log('IN XINDOW')
+                console.log('IN XINDOW');
                 if (!currentPath.includes('/connect')) {
-                    console.log('IN CONNECT')
+                    console.log('IN CONNECT');
                     window.location.replace(appInfo.appLink + '/connect');
                 }
             }
@@ -189,16 +189,14 @@ class HttpService {
     }
 
     private handleError(error: any): Error {
-        console.log({ IAMONLINE: navigator.onLine });
         if (!navigator.onLine) {
-            return new Error('Network error: Please check your internet and try again.');
+            return new Error('ERROR_NETWORK_UO');
         }
         if (error.code === 'ECONNABORTED') {
-            return new Error('Network error: System is busy. Please try again later.');
+            return new Error('ERROR_NETWORK_BS');
         }
-        return new Error(
-            'An unknown error occurred. Please try again later, if it persist contact our support team.'
-        );
+        return new Error('ERROR_UNEXPECTED_SNA');
+        // 'An unknown error occurred. Please try again later, if it persist contact our support team.'
     }
 }
 
