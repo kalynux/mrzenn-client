@@ -175,7 +175,7 @@ export default function RegistrationForm() {
                         className={`${styles.input} ${
                             errors.primaryPhone ? styles.inputError : ''
                         }`}
-                        placeholder="+1234567890"
+                        placeholder={t('placeholder_phone')}
                         disabled={isLoading}
                     />
                     {errors.primaryPhone && (
@@ -194,7 +194,7 @@ export default function RegistrationForm() {
                         value={formData.whatsapp}
                         onChange={handleInputChange}
                         className={`${styles.input} ${errors.whatsapp ? styles.inputError : ''}`}
-                        placeholder="+1234567890"
+                        placeholder={t('placeholder_phone')}
                         disabled={isLoading}
                     />
                     {errors.whatsapp && (

@@ -74,7 +74,7 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
                                     disabled={!isEditing}
                                     required
                                     className={styles.input}
-                                    placeholder="+1234567890"
+                                    placeholder={t('placeholder_phone')}
                                 />
                             </div>
 
@@ -91,7 +91,7 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
                                     disabled={!isEditing}
                                     required
                                     className={styles.input}
-                                    placeholder="+1234567890"
+                                    placeholder={t('placeholder_phone')}
                                 />
                             </div>
                         </div>

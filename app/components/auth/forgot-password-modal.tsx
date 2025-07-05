@@ -98,7 +98,7 @@ export default function ForgotPasswordModal({ onClose }: ForgotPasswordModalProp
                                         )
                                     }}
                                     className={styles.input}
-                                    placeholder="+1234567890"
+                                    placeholder={t('placeholder_phone')}
                                     disabled={isLoading}
                                     required
                                 />

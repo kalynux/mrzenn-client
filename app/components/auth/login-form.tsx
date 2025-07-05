@@ -99,7 +99,7 @@ export default function LoginForm() {
                         value={formData.whatsapp}
                         onChange={handleInputChange}
                         className={`${styles.input} ${errors.whatsapp ? styles.inputError : ''}`}
-                        placeholder="+1234567890"
+                        placeholder={t('placeholder_phone')}
                         disabled={isLoading}
                     />
                     {errors.whatsapp && (
