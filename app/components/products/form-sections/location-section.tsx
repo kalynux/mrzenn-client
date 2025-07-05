@@ -60,9 +60,10 @@ export default function LocationSection({
             }
 
             const authService = new AuthService();
+            console.log('fsqfsdfsqfsf');
             const agentData = await authService.getAgentByCode(agentSearchCode.trim());
 
-            if (agentData) {
+            if (agentData && !('message' in agentData)) {
                 onChange('deliveryAgentId', agentData._id);
                 onChange('deliveryAgentName', agentData.name);
                 onChange('deliveryAgentRegion', agentData.region);

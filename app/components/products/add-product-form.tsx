@@ -68,7 +68,6 @@ export default function AddProductForm() {
 
     const fetchUserPlan = useCallback(async () => {
         const userPlan = await getPlan();
-        console.log({ userPlan });
         if (
             !userPlan ||
             (typeof userPlan === 'object' && 'error' in userPlan) ||

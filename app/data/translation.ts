@@ -2200,6 +2200,22 @@ export const translations: Translations = {
         en: 'Update Password',
         fr: 'Mettre à jour le mot de passe',
     },
+    plan_notice_title: {
+        en: 'Plan Notice',
+        fr: 'Notification de forfait',
+    },
+    plan_notice_message: {
+        en: 'You do not have an <b>{{status}}</b> plan. Please subscribe to a plan to proceed',
+        fr: "Vous n'avez pas de forfait <b>{{status}}</b>. Veuillez souscrire à un forfait pour continuer",
+    },
+    start_trial: {
+        en: 'Start Trial',
+        fr: "Commencer l'essai",
+    },
+    // active: {
+    //     en: 'active',
+    //     fr: 'actif',
+    // },
     /////////////
     // ERROR MESSAGES
     // ERROR MESSAGES
@@ -2382,11 +2398,11 @@ export const formValidationTranslation = {
     },
     pickup_address_required: {
         en: 'Pickup address is required when pickup is selected',
-        fr: 'L’adresse de retrait est requise lorsque l’option retrait est sélectionnée',
+        fr: "L'adresse de retrait est requise lorsque l'option retrait est sélectionnée",
     },
     pickup_address_too_short: {
         en: 'Pickup address is too short, should be at least 10 characters',
-        fr: 'L’adresse de retrait est trop courte, elle doit contenir au moins 10 caractères',
+        fr: "L'adresse de retrait est trop courte, elle doit contenir au moins 10 caractères",
     },
     delivery_agent_required: {
         en: 'Delivery agent is required when home delivery is selected',
