@@ -108,7 +108,7 @@ export default function TransactionDropdown({ userPlanId }: TransactionDropdownP
 
                 {error && (
                     <div className={styles.errorState}>
-                        <p className={styles.errorMessage}>{error}</p>
+                        <p className={styles.errorMessage}>{t(error)}</p>
                         <button className={styles.retryButton} onClick={handleRetry}>
                             {t('try_again')}
                         </button>

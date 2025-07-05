@@ -93,7 +93,7 @@ export default function PlanManagement() {
             <div className={styles.errorContainer}>
                 <div className={styles.errorIcon}>⚠️</div>
                 <h3>{t('error_loading_plan')}</h3>
-                <p>{error}</p>
+                <p>{t(error)}</p>
                 <button onClick={fetchUserPlan} className={styles.retryButton}>
                     {t('try_again')}
                 </button>

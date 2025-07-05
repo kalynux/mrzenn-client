@@ -48,7 +48,7 @@ export default function ActivityTracker() {
                 </div>
             ) : error ? (
                 <div className={styles.errorContainer}>
-                    <p className={styles.errorMessage}>{error}</p>
+                    <p className={styles.errorMessage}>{t(error)}</p>
                     <button className={styles.retryButton} onClick={fetchConversations}>
                         {t('retry_button')}
                     </button>
