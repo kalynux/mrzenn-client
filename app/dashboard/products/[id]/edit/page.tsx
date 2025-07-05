@@ -6,45 +6,12 @@ import EditProductForm from '@/app/components/products/edit-product-form';
 import styles from './edit-product-page.module.css';
 import { ProductService } from '@/app/components/services/product.service';
 import { ProductType } from '@/app/components/services/types/products';
-
-// Define the product data structure (same as in product details page)
-interface ProductData {
-    id: string;
-    product_code: string;
-    name: string;
-    price: number;
-    image: string;
-    gallery_images?: string[];
-    isAvailable: boolean;
-    hasDeliveryFee: boolean;
-    country: string;
-    region: string[];
-    description?: string;
-    delivery_methods: {
-        pickup: boolean;
-        pickup_address?: string;
-        home_delivery: boolean;
-        delivery_agent?: {
-            id: string;
-            name: string;
-            phone: string;
-            whatsapp: string;
-        };
-    };
-    payment_options: {
-        cash: boolean;
-        bank_transfer: boolean;
-        mobile_money: boolean;
-    };
-    faqs?: {
-        question: string;
-        answer: string;
-    }[];
-}
+import { useLanguage } from '@/app/components/language-provider';
 
 export default function EditProductPage() {
     const params = useParams();
     const router = useRouter();
+    const { t } = useLanguage();
     const productId = params.id as string;
 
     const [product, setProduct] = useState<ProductType | null>(null);
@@ -54,15 +21,12 @@ export default function EditProductPage() {
     const fetchProductDetails = useCallback(async () => {
         setError(null);
         try {
-            if (!productId) throw new Error('Failed to get the product ID. Please make sure the url is correct and try again');
+            if (!productId) throw new Error('failed_to_get_product_id');
             const productService = new ProductService();
             const productData = await productService.getProductById(productId);
             setProduct(productData);
         } catch (error) {
-            setError(
-                (error as Error).message ||
-                    'Failed to load product details. Please try again later.'
-            );
+            setError((error as Error).message || 'AN_ERROR_OCCURRED');
         } finally {
             setIsLoading(false);
         }
@@ -76,7 +40,7 @@ export default function EditProductPage() {
         return (
             <div className={styles.loadingContainer}>
                 <div className={styles.loadingSpinner}></div>
-                <p>Loading product details...</p>
+                <p>{t('loading_product_details')}...</p>
             </div>
         );
     }
@@ -84,9 +48,9 @@ export default function EditProductPage() {
     if (error) {
         return (
             <div className={styles.errorContainer}>
-                <p className={styles.errorMessage}>{error}</p>
+                <p className={styles.errorMessage}>{t(error)}</p>
                 <button className={styles.retryButton} onClick={fetchProductDetails}>
-                    Retry
+                    {t('retry_button')}
                 </button>
             </div>
         );
@@ -95,9 +59,9 @@ export default function EditProductPage() {
     if (!product) {
         return (
             <div className={styles.errorContainer}>
-                <p className={styles.errorMessage}>Product not found</p>
+                <p className={styles.errorMessage}>{t('product_not_found')}</p>
                 <button className={styles.backButton} onClick={() => router.back()}>
-                    Back to Products
+                    {t('back_to_products_button')}
                 </button>
             </div>
         );

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import styles from './success-screen.module.css';
 import { appInfo } from '@/app/data/appInfo';
+import { useLanguage } from '../language-provider';
 
 interface SuccessScreenProps {
     productCode: string | undefined;
@@ -15,6 +16,7 @@ export default function SuccessScreen({
     productName,
     onViewDetails,
 }: SuccessScreenProps) {
+    const { t } = useLanguage();
     const [isCopied, setIsCopied] = useState(false);
 
     // Handle copy to clipboard
@@ -34,41 +36,6 @@ export default function SuccessScreen({
         setIsCopied(true);
         setTimeout(() => setIsCopied(false), 5000);
     };
-
-    // Format WhatsApp text for display
-    // const formatWhatsAppText = (text: string) => {
-    //     if (!text) return '';
-
-    //     // Replace WhatsApp formatting with HTML
-    //     let formattedText = text
-    //         // Bold
-    //         .replace(/\*(.*?)\*/g, '<strong>$1</strong>')
-    //         // Italic
-    //         .replace(/_(.*?)_/g, '<em>$1</em>')
-    //         // Strikethrough
-    //         .replace(/~(.*?)~/g, '<del>$1</del>')
-    //         // Monospace
-    //         .replace(/```(.*?)```/g, '<code>$1</code>')
-    //         // Bullet lists
-    //         .replace(/^• (.*)$/gm, '<li>$1</li>')
-    //         // Numbered lists
-    //         .replace(/^\d+\. (.*)$/gm, '<li>$1</li>');
-
-    //     // Wrap lists in <ul> or <ol>
-    //     if (formattedText.includes('<li>')) {
-    //         formattedText = formattedText.replace(/<li>.*?<\/li>/g, (match) => {
-    //             if (text.match(/^\d+\. /m)) {
-    //                 return `<ol>${match}</ol>`;
-    //             }
-    //             return `<ul>${match}</ul>`;
-    //         });
-    //     }
-
-    //     // Replace newlines with <br>
-    //     formattedText = formattedText.replace(/\n/g, '<br>');
-
-    //     return formattedText;
-    // };
 
     return (
         <div className={styles.successContainer}>
@@ -91,13 +58,14 @@ export default function SuccessScreen({
                         />
                     </svg>
                 </div>
-                <h2 className={styles.successTitle}>Product Added Successfully!</h2>
+                <h2 className={styles.successTitle}>{t('product_added_success')}</h2>
                 <p className={styles.successMessage}>
-                    Your product <strong>{productName}</strong> has been added to your inventory.
+                    {t('product_added_message_start')} <strong>{productName}</strong>{' '}
+                    {t('product_added_message_end')}
                 </p>
 
                 <div className={styles.productCodeContainer}>
-                    <div className={styles.productCodeLabel}>Product Code:</div>
+                    <div className={styles.productCodeLabel}>{t('product_code')}</div>
                     <div className={styles.productCode} onClick={handleCopyCode}>
                         {productCode}
                         <span className={styles.copyIcon}>
@@ -133,14 +101,14 @@ export default function SuccessScreen({
                         </span>
                     </div>
                     <div className={styles.copyTooltip}>
-                        {isCopied ? 'Copied!' : 'Click to copy'}
+                        {isCopied ? t('copied') : t('click_to_copy')}
                     </div>
                 </div>
 
                 <div className={styles.actionButtons}>
                     <button onClick={copyWhatsAppLink} className={styles.whatsappButton}>
                         {isCopied ? (
-                            '✓ Copied!'
+                            <>✓ {t('copied')}!</>
                         ) : (
                             <>
                                 <svg
@@ -153,21 +121,21 @@ export default function SuccessScreen({
                                         fill="currentColor"
                                     />
                                 </svg>
-                                Copy WhatsApp Link
+                                {t('copy_whatsapp_link')}
                             </>
                         )}
                     </button>
                     <button className={styles.viewDetailsButton} onClick={onViewDetails}>
-                        View Details
+                        {t('view_details')}
                     </button>
                 </div>
 
                 <div className={styles.nextSteps}>
-                    <h3 className={styles.nextStepsTitle}>Next Steps</h3>
+                    <h3 className={styles.nextStepsTitle}>{t('next_steps')}</h3>
                     <ul className={styles.nextStepsList}>
-                        <li>Share your product on WhatsApp to reach more customers</li>
-                        <li>Add more product images to showcase different angles</li>
-                        <li>Create more products to expand your inventory</li>
+                        <li>{t('step_share_on_whatsapp')}</li>
+                        <li>{t('step_add_images')}</li>
+                        <li>{t('step_create_more_products')}</li>
                     </ul>
                 </div>
             </div>

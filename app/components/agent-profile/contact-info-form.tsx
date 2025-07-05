@@ -7,6 +7,7 @@ import { ChevronDown, ChevronUp, Save, X } from 'lucide-react';
 import styles from './profile-forms.module.css';
 import { DeliveryAgent, UpdateUser } from '../services/types/auth';
 import { useAuthStore } from '@/app/store/useAuthStore';
+import { useLanguage } from '../language-provider';
 
 // interface ContactInfoData {
 //   primaryPhone: string
@@ -22,6 +23,7 @@ interface ContactInfoFormProps {
 }
 
 export default function ContactInfoForm({ data, isActive, onToggle }: ContactInfoFormProps) {
+    const { t } = useLanguage();
     const [isEditing, setIsEditing] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { update, isLoading } = useAuthStore();
@@ -34,11 +36,7 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
         const { error } = await update(formData);
 
         if (error) {
-            setErrorMessage(
-                typeof error === 'string' && error
-                    ? error
-                    : 'Failed to update profile. Please try again.'
-            );
+            setErrorMessage(typeof error === 'string' && error ? error : 'AN_ERROR_OCCURRED');
         } else {
             setIsEditing(false);
         }
@@ -53,12 +51,12 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
     return (
         <div className={styles.formSection}>
             <div className={styles.sectionHeader} onClick={onToggle}>
-                <h3 className={styles.sectionTitle}>Contact Information</h3>
+                <h3 className={styles.sectionTitle}>{t('contact_information_title')}</h3>
                 {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
             </div>
             {errorMessage && (
                 <div className={styles.errorMessage}>
-                    <span>{errorMessage}</span>
+                    <span>{t(errorMessage)}</span>
                 </div>
             )}
             {isActive && (
@@ -66,7 +64,7 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
                     <form onSubmit={handleSubmit} className={styles.form}>
                         <div className={styles.formGrid}>
                             <div className={styles.formGroup}>
-                                <label className={styles.label}>Primary Phone *</label>
+                                <label className={styles.label}>{t('primary_phone_label')} *</label>
                                 <input
                                     type="tel"
                                     value={formData.primaryPhone}
@@ -81,7 +79,9 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
                             </div>
 
                             <div className={styles.formGroup}>
-                                <label className={styles.label}>WhatsApp Number *</label>
+                                <label className={styles.label}>
+                                    {t('connect_whatsapp_label')} *
+                                </label>
                                 <input
                                     type="tel"
                                     value={formData.whatsapp}
@@ -96,7 +96,7 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
                             </div>
                         </div>
                         <div className={styles.formGroup}>
-                            <label className={styles.label}>Address *</label>
+                            <label className={styles.label}>{t('address_label')} *</label>
                             <textarea
                                 value={formData.address}
                                 onChange={(e) =>
@@ -106,7 +106,7 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
                                 required
                                 rows={3}
                                 className={styles.textarea}
-                                placeholder="Enter your full address"
+                                placeholder={t('address_placeholder')}
                             />
                         </div>
 
@@ -117,7 +117,7 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
                                     onClick={() => setIsEditing(true)}
                                     className={styles.editButton}
                                 >
-                                    Edit Contact Info
+                                    {t('edit_contact_button')}
                                 </button>
                             ) : (
                                 <div className={styles.actionButtons}>
@@ -127,7 +127,7 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
                                         className={styles.saveButton}
                                     >
                                         <Save size={16} />
-                                        {isLoading ? 'Saving...' : 'Save Changes'}
+                                        {isLoading ? `${t('saving_text')}...` : t('save_button')}
                                     </button>
                                     <button
                                         type="button"
@@ -135,7 +135,7 @@ export default function ContactInfoForm({ data, isActive, onToggle }: ContactInf
                                         className={styles.cancelButton}
                                     >
                                         <X size={16} />
-                                        Cancel
+                                        {t('cancel_button')}
                                     </button>
                                 </div>
                             )}

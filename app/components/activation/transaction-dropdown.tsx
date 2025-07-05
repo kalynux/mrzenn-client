@@ -6,12 +6,14 @@ import TransactionCard from './transaction-card';
 import styles from './transaction-dropdown.module.css';
 import { PaymentStatusCheckType, TransactionType } from '../services/types/plans';
 import { PlanService } from '../services/plans.service';
+import { useLanguage } from '../language-provider';
 
 interface TransactionDropdownProps {
     userPlanId: string;
 }
 
 export default function TransactionDropdown({ userPlanId }: TransactionDropdownProps) {
+    const { t } = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
     const [transactions, setTransactions] = useState<TransactionType[] | null>(null);
     const [loading, setLoading] = useState(false);
@@ -28,9 +30,7 @@ export default function TransactionDropdown({ userPlanId }: TransactionDropdownP
             const transactionData = await planService.getPlanTransactions(userPlanId);
             setTransactions(transactionData || []);
         } catch (err) {
-            setError(
-                err instanceof Error ? err.message : 'An unexpected error occured. Please try again'
-            );
+            setError((err as Error).message || 'AN_ERROR_OCCURRED');
         } finally {
             setLoading(false);
         }
@@ -69,13 +69,17 @@ export default function TransactionDropdown({ userPlanId }: TransactionDropdownP
                 aria-controls="transaction-list"
             >
                 <div className={styles.toggleContent}>
-                    <span className={styles.toggleText}>Transaction History</span>
+                    <span className={styles.toggleText}>{t('transaction_history_title')}</span>
                     {transactions && transactions.length > 0 && (
                         <span className={styles.transactionCount}>
-                            {transactions.length} transaction{transactions.length !== 1 ? 's' : ''}
+                            {t('transaction_count').replace(
+                                '{{count}}',
+                                String(transactions.length)
+                            )}
                         </span>
                     )}
                 </div>
+
                 <svg
                     className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
                     width="20"
@@ -98,7 +102,7 @@ export default function TransactionDropdown({ userPlanId }: TransactionDropdownP
                 {loading && (
                     <div className={styles.loadingState}>
                         <div className={styles.spinner}></div>
-                        <p>Loading transactions...</p>
+                        <p>{t('loading_transactions')}</p>
                     </div>
                 )}
 
@@ -106,7 +110,7 @@ export default function TransactionDropdown({ userPlanId }: TransactionDropdownP
                     <div className={styles.errorState}>
                         <p className={styles.errorMessage}>{error}</p>
                         <button className={styles.retryButton} onClick={handleRetry}>
-                            Try Again
+                            {t('try_again')}
                         </button>
                     </div>
                 )}
@@ -126,8 +130,8 @@ export default function TransactionDropdown({ userPlanId }: TransactionDropdownP
                             <line x1="8" y1="21" x2="16" y2="21"></line>
                             <line x1="12" y1="17" x2="12" y2="21"></line>
                         </svg>
-                        <h3>No transactions found</h3>
-                        <p>You haven&apos;t made any payments for this plan yet.</p>
+                        <h3>{t('no_transactions_title')}</h3>
+                        <p>{t('no_transactions_description')}</p>
                     </div>
                 )}
 

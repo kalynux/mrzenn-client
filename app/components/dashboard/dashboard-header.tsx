@@ -1,10 +1,12 @@
 'use client';
 
+import { useLanguage } from '../language-provider';
 import { useTheme } from '../theme-provider';
 import styles from './dashboard-header.module.css';
 
 export default function DashboardHeader() {
     const { theme, toggleTheme } = useTheme();
+    const { t } = useLanguage();
 
     return (
         <header className={styles.header}>
@@ -98,7 +100,7 @@ export default function DashboardHeader() {
 
                     <div className={styles.userProfile}>
                         <div className={styles.userAvatar}>V</div>
-                        <span className={styles.userName}>Vendor</span>
+                        <span className={styles.userName}>{t('vendor')}</span>
                     </div>
                 </div>
             </div>

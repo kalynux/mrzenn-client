@@ -9,12 +9,14 @@ import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { appInfo } from '@/app/data/appInfo';
+import { useLanguage } from '../language-provider';
 
 export default function AgentHeader() {
     const router = useRouter();
-    const [showProfileMenu, setShowProfileMenu] = useState(false);
     const { theme, toggleTheme } = useTheme();
     const { logout } = useAuthStore();
+    const { t, language } = useLanguage();
+    const [showProfileMenu, setShowProfileMenu] = useState(false);
 
     return (
         <header className={styles.header}>
@@ -38,7 +40,7 @@ export default function AgentHeader() {
                             />
                         </span>
                     </Link>
-                    <span className={styles.logoText}>Agent Portal</span>
+                    <span className={styles.logoText}>{appInfo.name}</span>
                 </div>
 
                 <div className={styles.headerActions}>
@@ -49,6 +51,10 @@ export default function AgentHeader() {
                     >
                         {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
                     </button>
+                    <div className={styles.userProfile}>
+                        <div className={styles.userAvatar}>{language === 'en' ? 'D' : 'A'}</div>
+                        <span className={styles.userName}>{t('delivery_agent')}</span>
+                    </div>
 
                     {/* <button className={styles.actionButton} aria-label="Notifications">
             <Bell size={20} />

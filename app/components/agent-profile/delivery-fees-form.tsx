@@ -18,11 +18,11 @@ interface DeliveryFeesFormProps {
 }
 
 export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryFeesFormProps) {
+    const { language, t } = useLanguage();
     const [isEditing, setIsEditing] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { update, isLoading } = useAuthStore();
     const [formData, setFormData] = useState<DeliveryAgent>(data);
-    const { language } = useLanguage();
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -31,11 +31,7 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
         const { error } = await update(formData);
 
         if (error) {
-            setErrorMessage(
-                typeof error === 'string' && error
-                    ? error
-                    : 'Failed to update profile. Please try again.'
-            );
+            setErrorMessage(typeof error === 'string' && error ? error : 'AN_ERROR_OCCURRED');
         } else {
             setIsEditing(false);
         }
@@ -61,12 +57,12 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
     return (
         <div className={styles.formSection}>
             <div className={styles.sectionHeader} onClick={onToggle}>
-                <h3 className={styles.sectionTitle}>Delivery Fees</h3>
+                <h3 className={styles.sectionTitle}>{t('delivery_fees_title')}</h3>
                 {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
             </div>
             {errorMessage && (
                 <div className={styles.errorMessage}>
-                    <span>{errorMessage}</span>
+                    <span>{t(errorMessage)}</span>
                 </div>
             )}
             {isActive && (
@@ -75,7 +71,7 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
                         <div className={styles.formGrid}>
                             <div className={styles.formGroup}>
                                 <label className={styles.label}>
-                                    Standard Delivery Fee (FCFA)*
+                                    {t('standard_delivery_label')} *
                                 </label>
                                 <div className={styles.inputGroup}>
                                     <input
@@ -86,15 +82,18 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
                                         required
                                         min="500"
                                         className={styles.input}
+                                        lang={language}
                                     />
                                 </div>
                                 <small className={styles.helpText}>
-                                    Minimum fee for standard delivery
+                                    {t('standard_delivery_help')}
                                 </small>
                             </div>
 
                             <div className={styles.formGroup}>
-                                <label className={styles.label}>Express Delivery Fee (FCFA)</label>
+                                <label className={styles.label}>
+                                    {t('express_delivery_label')}
+                                </label>
                                 <div className={styles.inputGroup}>
                                     <input
                                         type="number"
@@ -107,7 +106,7 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
                                     />
                                 </div>
                                 <small className={styles.helpText}>
-                                    Fee for express delivery service
+                                    {t('express_delivery_help')}
                                 </small>
                             </div>
                         </div>
@@ -119,7 +118,7 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
                                     onClick={() => setIsEditing(true)}
                                     className={styles.editButton}
                                 >
-                                    Edit Delivery Fees
+                                    {t('edit_delivery_button')}
                                 </button>
                             ) : (
                                 <div className={styles.actionButtons}>
@@ -129,7 +128,7 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
                                         className={styles.saveButton}
                                     >
                                         <Save size={16} />
-                                        {isLoading ? 'Saving...' : 'Save Changes'}
+                                        {isLoading ? `${t('saving_text')}...` : t('save_button')}
                                     </button>
                                     <button
                                         type="button"
@@ -137,7 +136,7 @@ export default function DeliveryFeesForm({ data, isActive, onToggle }: DeliveryF
                                         className={styles.cancelButton}
                                     >
                                         <X size={16} />
-                                        Cancel
+                                        {t('cancel_button')}
                                     </button>
                                 </div>
                             )}

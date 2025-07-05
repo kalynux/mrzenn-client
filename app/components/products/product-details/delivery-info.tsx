@@ -1,7 +1,7 @@
 'use client';
 
-
-import { DeliveryAgent } from "../../services/types/products";
+import { useLanguage } from '../../language-provider';
+import { DeliveryAgent } from '../../services/types/products';
 import styles from './delivery-info.module.css';
 
 interface DeliveryInfoProps {
@@ -17,11 +17,11 @@ export default function DeliveryInfo({
     deliveryAgentId,
     pickupAddress,
 }: DeliveryInfoProps) {
-
+    const { t } = useLanguage();
     return (
         <div className={styles.deliveryInfo}>
             <div className={styles.deliveryMethods}>
-                <h4 className={styles.subSectionTitle}>Delivery Methods</h4>
+                <h4 className={styles.subSectionTitle}>{t('delivery_methods_title')}</h4>
                 <div className={styles.methodsGrid}>
                     {deliveryMethods.includes('pickup') && (
                         <div className={styles.method}>
@@ -41,7 +41,7 @@ export default function DeliveryInfo({
                                 </svg>
                             </div>
                             <div className={styles.methodDetails}>
-                                <h5 className={styles.methodTitle}>Pickup</h5>
+                                <h5 className={styles.methodTitle}>{t('pickup_method')}</h5>
                                 {pickupAddress && (
                                     <p className={styles.methodDescription}>{pickupAddress}</p>
                                 )}
@@ -67,12 +67,17 @@ export default function DeliveryInfo({
                                 </svg>
                             </div>
                             <div className={styles.methodDetails}>
-                                <h5 className={styles.methodTitle}>Home Delivery</h5>
+                                <h5 className={styles.methodTitle}>{t('home_delivery_method')}</h5>
                                 {deliveryAgentId && typeof deliveryAgentId !== 'string' && (
                                     <div className={styles.agentInfo}>
-                                        <p className={styles.agentName}>Name: {deliveryAgentId.name}</p>
+                                        <p className={styles.agentName}>
+                                            {t('agent_name')}: {deliveryAgentId.name}
+                                        </p>
                                         <a
-                                            href={`https://wa.me/${deliveryAgentId.whatsapp.replace('+', '')}`}
+                                            href={`https://wa.me/${deliveryAgentId.whatsapp.replace(
+                                                '+',
+                                                ''
+                                            )}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className={styles.whatsappButton}
@@ -89,7 +94,7 @@ export default function DeliveryInfo({
                                                     fill="currentColor"
                                                 />
                                             </svg>
-                                            Contact on WhatsApp
+                                            {t('contact_whatsapp')}
                                         </a>
                                     </div>
                                 )}
@@ -100,7 +105,7 @@ export default function DeliveryInfo({
             </div>
 
             <div className={styles.paymentOptions}>
-                <h4 className={styles.subSectionTitle}>Payment Options</h4>
+                <h4 className={styles.subSectionTitle}>{t('payment_options_title')}</h4>
                 <div className={styles.optionsGrid}>
                     {paymentOptions.includes('cash_payment') && (
                         <div className={styles.option}>
@@ -113,7 +118,7 @@ export default function DeliveryInfo({
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            <span>Cash Payment (On delivery)</span>
+                            <span>{t('cash_payment')}</span>
                         </div>
                     )}
 
@@ -150,7 +155,7 @@ export default function DeliveryInfo({
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            <span>Mobile Money</span>
+                            <span>{t('mobile_money')}</span>
                         </div>
                     )}
                 </div>

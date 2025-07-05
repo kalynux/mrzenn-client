@@ -7,7 +7,8 @@ import WhatsAppRichEditor from '../whatsapp-rich-editor';
 import styles from '../add-product-form.module.css';
 import Image from 'next/image';
 import { UserPlanLimitType } from '../../services/types/plans';
-import { ProductFormDataType } from "../../services/types/products";
+import { ProductFormDataType } from '../../services/types/products';
+import { useLanguage } from '../../language-provider';
 
 interface BasicInfoSectionProps {
     formData: ProductFormDataType;
@@ -22,6 +23,7 @@ export default function BasicInfoSection({
     errors,
     planLimit,
 }: BasicInfoSectionProps) {
+    const { t } = useLanguage();
     const mainImageInputRef = useRef<HTMLInputElement>(null);
     const galleryInputRef = useRef<HTMLInputElement>(null);
     const [dragActive, setDragActive] = useState(false);
@@ -71,9 +73,10 @@ export default function BasicInfoSection({
                     reader.readAsDataURL(file);
                 });
             } else {
-                setInternError(
-                    `You have ${maxLenthUploadable} image(s) left to upload out of ${planLimit.maxGalleryImages}`
-                );
+                setInternError('images_left_to_upload');
+                // setInternError(
+                //     `You have ${maxLenthUploadable} image(s) left to upload out of ${planLimit.maxGalleryImages}`
+                // );
             }
         }
     };
@@ -120,11 +123,11 @@ export default function BasicInfoSection({
 
     return (
         <div className={styles.formSection}>
-            <h2 className={styles.sectionTitle}>Basic Information</h2>
+            <h2 className={styles.sectionTitle}>{t('basic_info_title')}</h2>
 
             <div className={styles.formGroup}>
                 <label htmlFor="name" className={styles.label}>
-                    Product Name <span className={styles.required}>*</span>
+                    {t('product_name_label')} <span className={styles.required}>*</span>
                 </label>
                 <input
                     type="text"
@@ -132,14 +135,14 @@ export default function BasicInfoSection({
                     className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
                     value={formData.name}
                     onChange={(e) => onChange('name', e.target.value)}
-                    placeholder="Enter product name"
+                    placeholder={t('product_name_placeholder')}
                 />
                 {errors.name && <span className={styles.errorText}>{errors.name}</span>}
             </div>
 
             <div className={styles.formGroup}>
                 <label htmlFor="price" className={styles.label}>
-                    Price (FCFA)
+                    {t('price_label')}
                 </label>
                 <input
                     type="number"
@@ -147,9 +150,8 @@ export default function BasicInfoSection({
                     className={styles.input}
                     value={formData.price || ''}
                     onChange={(e) => onChange('price', e.target.value)}
-                    placeholder="Enter price in FCFA"
+                    placeholder={t('price_placeholder')}
                     min="10"
-                    step="500"
                 />
                 {errors.price && <span className={styles.errorText}>{errors.price}</span>}
                 {/* <p className={styles.helpText}>Leave blank if price varies or is negotiable</p> */}
@@ -157,7 +159,7 @@ export default function BasicInfoSection({
 
             <div className={styles.formGroup}>
                 <label className={styles.label}>
-                    Main Product Image <span className={styles.required}>*</span>
+                    {t('main_image_label')} <span className={styles.required}>*</span>
                 </label>
                 <div
                     className={`${styles.imageUpload} ${dragActive ? styles.dragActive : ''} ${
@@ -173,7 +175,7 @@ export default function BasicInfoSection({
                         <div className={styles.imagePreviewContainer}>
                             <Image
                                 src={formData.imagePreview || '/placeholder.svg'}
-                                alt="Product preview"
+                                alt={t('product_preview_alt')}
                                 className={styles.imagePreview}
                                 width={100}
                                 height={100}
@@ -213,7 +215,7 @@ export default function BasicInfoSection({
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            <span>Click or drag to upload main product image</span>
+                            <span>{t('upload_instructions')}</span>
                         </div>
                     )}
                     <input
@@ -228,7 +230,7 @@ export default function BasicInfoSection({
             </div>
 
             <div className={styles.formGroup}>
-                <label className={styles.label}>Gallery Images (Optional)</label>
+                <label className={styles.label}>{t('gallery_images_label')}</label>
                 {!!maxLenthUploadable && (
                     <div
                         className={styles.galleryUpload}
@@ -244,7 +246,7 @@ export default function BasicInfoSection({
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            <span>Click to add more product images</span>
+                            <span>{t('gallery_upload_instructions')}</span>
                         </div>
                         <input
                             type="file"
@@ -263,7 +265,10 @@ export default function BasicInfoSection({
                             <div key={index} className={styles.galleryPreviewItem}>
                                 <Image
                                     src={preview || '/placeholder.svg'}
-                                    alt={`Gallery ${index + 1}`}
+                                    alt={t('gallery_image_alt').replace(
+                                        '{{index}}',
+                                        String(index + 1)
+                                    )}
                                     className={styles.galleryPreviewImage}
                                     width={100}
                                     height={100}
@@ -291,35 +296,32 @@ export default function BasicInfoSection({
                         ))}
                     </div>
                 )}
-                {internError && <span className={styles.errorText}>{internError}</span>}
+                {internError && (
+                    <span className={styles.errorText}>
+                        {t(internError)
+                            .replace('{{maxLenthUploadable}}', String(maxLenthUploadable))
+                            .replace(
+                                '{{planLimit.maxGalleryImages}}',
+                                String(planLimit.maxGalleryImages)
+                            )}
+                    </span>
+                )}
             </div>
 
             <div className={styles.formGroup}>
                 <label htmlFor="description" className={styles.label}>
-                    Product Description <span className={styles.required}>*</span>
+                    {t('product_description_label')} <span className={styles.required}>*</span>
                 </label>
-                {/* <textarea
-          id="description"
-          className={`${styles.textarea} ${errors.description ? styles.inputError : ""}`}
-          value={formData.description}
-          onChange={(e) => onChange("description", e.target.value)}
-          placeholder="Enter detailed product description"
-          rows={5}
-        ></textarea> */}
                 <WhatsAppRichEditor
                     value={formData.description}
                     onChange={(value) => onChange('description', value)}
-                    placeholder="Enter detailed product description with WhatsApp formatting"
+                    placeholder={t('description_placeholder')}
                     error={!!errors.description}
                     rows={5}
                 />
                 {errors.description && (
                     <span className={styles.errorText}>{errors.description}</span>
                 )}
-                {/* <p className={styles.helpText}>
-                    Format your text using WhatsApp styling: *bold*, _italic_, ~strikethrough~, and
-                    more
-                </p> */}
             </div>
 
             <div className={styles.formGroup}>
@@ -332,12 +334,10 @@ export default function BasicInfoSection({
                         className={styles.checkbox}
                     />
                     <label htmlFor="hasDeliveryFee" className={styles.checkboxLabel}>
-                        Price includes delivery fee
+                        {t('add_delivery_fee_label')}
                     </label>
                 </div>
-                <p className={styles.helpText}>
-                    If selected, the product will be FREE for delivery.
-                </p>
+                <p className={styles.helpText}>{t('delivery_fee_help')}</p>
             </div>
         </div>
     );

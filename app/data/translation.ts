@@ -503,7 +503,7 @@ export const translations: Translations = {
         en: 'Product',
         fr: 'Produit',
     },
-    delivery_fee_label: {
+    add_: {
         en: 'Delivery Fee',
         fr: 'Frais de livraison',
     },
@@ -729,16 +729,16 @@ export const translations: Translations = {
         fr: 'Entrez votre adresse complète',
     },
     register_as_label: {
-        en: 'Register as a*',
-        fr: "S'inscrire en tant que*",
+        en: 'Register as a',
+        fr: "S'inscrire en tant que",
     },
     register_password_placeholder: {
         en: 'Enter password',
         fr: 'Entrez le mot de passe',
     },
     confirm_password_label: {
-        en: 'Confirm Password *',
-        fr: 'Confirmez le mot de passe *',
+        en: 'Confirm Password',
+        fr: 'Confirmez le mot de passe',
     },
     confirm_password_placeholder: {
         en: 'Retype password',
@@ -878,7 +878,7 @@ export const translations: Translations = {
         en: 'Same as product code if provided',
         fr: 'Identique au code produit si fourni',
     },
-    faq_description: {
+    _desc: {
         en: 'Navigation command to view FAQs with optional product context.',
         fr: 'Commande de navigation pour voir les FAQ avec contexte produit optionnel.',
     },
@@ -986,8 +986,1239 @@ export const translations: Translations = {
         en: 'Contact',
         fr: 'Contact',
     },
-
+    // AGENT PROFILE
+    loading_profile_text: {
+        en: 'Loading profile',
+        fr: 'Chargement du profil',
+    },
+    verified_status: {
+        en: 'Verified',
+        fr: 'Vérifié',
+    },
+    unverified_status: {
+        en: 'Unverified',
+        fr: 'Non vérifié',
+    },
+    active_status: {
+        en: 'Active',
+        fr: 'Actif',
+    },
+    inactive_status: {
+        en: 'Inactive',
+        fr: 'Inactif',
+    },
+    public_status: {
+        en: 'Public',
+        fr: 'Public',
+    },
+    private_status: {
+        en: 'Private',
+        fr: 'Privé',
+    },
+    loading_text: {
+        en: 'Loading',
+        fr: 'Chargement',
+    },
+    connect_agent_dashboard: {
+        en: 'Connect to Agent Dashboard',
+        fr: 'Se connecter au tableau de bord agent',
+    },
+    basic_information_title: {
+        en: 'Basic Information',
+        fr: 'Informations de base',
+    },
+    agent_code_label: {
+        en: 'Agent Code',
+        fr: 'Code agent',
+    },
+    agent_code_help: {
+        en: 'Agent code cannot be changed',
+        fr: 'Le code agent ne peut pas être modifié',
+    },
+    edit_button: {
+        en: 'Edit Information',
+        fr: 'Modifier les informations',
+    },
+    saving_text: {
+        en: 'Saving',
+        fr: 'Enregistrement',
+    },
+    save_button: {
+        en: 'Save Changes',
+        fr: 'Enregistrer les modifications',
+    },
+    contact_information_title: {
+        en: 'Contact Information',
+        fr: 'Informations de contact',
+    },
+    edit_contact_button: {
+        en: 'Edit Contact Info',
+        fr: 'Modifier les coordonnées',
+    },
+    can_not_add_more_empty_region: {
+        en: 'You can not add more empty region field',
+        fr: 'Vous ne pouvez pas ajouter plus de champs de région vides.',
+    },
+    professional_info_title: {
+        en: 'Professional Information',
+        fr: 'Informations professionnelles',
+    },
+    service_regions_label: {
+        en: 'Service Regions',
+        fr: 'Régions de service',
+    },
+    select_region_placeholder: {
+        en: 'Select a region...',
+        fr: 'Sélectionnez une région...',
+    },
+    add_region_button: {
+        en: 'Add Region',
+        fr: 'Ajouter une région',
+    },
+    bio_label: {
+        en: 'Bio',
+        fr: 'Biographie',
+    },
+    bio_placeholder: {
+        en: 'Tell us about yourself and your delivery experience...',
+        fr: 'Parlez-nous de vous et de votre expérience de livraison...',
+    },
+    edit_professional_button: {
+        en: 'Edit Professional Info',
+        fr: 'Modifier les infos professionnelles',
+    },
+    delivery_fees_title: {
+        en: 'Delivery Fees',
+        fr: 'Frais de livraison',
+    },
+    standard_delivery_label: {
+        en: 'Standard Delivery Fee (FCFA)',
+        fr: 'Frais de livraison standard (FCFA)',
+    },
+    standard_delivery_help: {
+        en: 'Minimum fee for standard delivery',
+        fr: 'Frais minimum pour livraison standard',
+    },
+    express_delivery_label: {
+        en: 'Express Delivery Fee (FCFA)',
+        fr: 'Frais de livraison express (FCFA)',
+    },
+    express_delivery_help: {
+        en: 'Fee for express delivery service',
+        fr: 'Frais pour service de livraison express',
+    },
+    edit_delivery_button: {
+        en: 'Edit Delivery Fees',
+        fr: 'Modifier les frais de livraison',
+    },
+    account_settings_title: {
+        en: 'Account Settings',
+        fr: 'Paramètres du compte',
+    },
+    public_profile_title: {
+        en: 'Public Profile',
+        fr: 'Profil public',
+    },
+    public_profile_description: {
+        en: 'Make your profile visible to customers when they search for delivery agents',
+        fr: "Rendez votre profil visible aux clients lorsqu'ils recherchent des livreurs",
+    },
+    active_status_title: {
+        en: 'Active Status',
+        fr: 'Statut actif',
+    },
+    active_status_description: {
+        en: 'Enable this to receive new delivery requests and appear in search results',
+        fr: 'Activez cette option pour recevoir de nouvelles demandes de livraison et apparaître dans les résultats de recherche',
+    },
+    edit_settings_button: {
+        en: 'Edit Settings',
+        fr: 'Modifier les paramètres',
+    },
+    change_password_title: {
+        en: 'Change Password',
+        fr: 'Changer le mot de passe',
+    },
+    current_password_label: {
+        en: 'Current Password',
+        fr: 'Mot de passe actuel',
+    },
+    new_password_label: {
+        en: 'New Password',
+        fr: 'Nouveau mot de passe',
+    },
+    change_password_button: {
+        en: 'Change Password',
+        fr: 'Changer le mot de passe',
+    },
+    updating_text: {
+        en: 'Updating',
+        fr: 'Mise à jour',
+    },
+    update_password_button: {
+        en: 'Update Password',
+        fr: 'Mettre à jour le mot de passe',
+    },
+    // VENDOR SIDEBAR
+    activity: {
+        en: 'Activity',
+        fr: 'Activité',
+    },
+    plans: {
+        en: 'Plans',
+        fr: 'Forfaits',
+    },
+    profile: {
+        en: 'Profile',
+        fr: 'Profil ',
+    },
+    logout: {
+        en: 'Logout',
+        fr: 'Déconnexion ',
+    },
+    // PRODUCTS LISTING PAGE
+    products_title: {
+        en: 'Products',
+        fr: 'Produits',
+    },
+    manage_products_subtitle: {
+        en: 'Manage your product listings',
+        fr: 'Gérez vos listes de produits',
+    },
+    add_product_button: {
+        en: 'Add New Product',
+        fr: 'Ajouter un produit',
+    },
+    loading_products_text: {
+        en: 'Loading products...',
+        fr: 'Chargement des produits...',
+    },
+    no_products_text: {
+        en: 'No products found',
+        fr: 'Aucun produit trouvé',
+    },
+    add_first_product_button: {
+        en: 'Add Your First Product',
+        fr: 'Ajouter votre premier produit',
+    },
+    // PRODUCT CARD PAGE
+    updating_product_text: {
+        en: 'Updating product...',
+        fr: 'Mise à jour du produit...',
+    },
+    available_status: {
+        en: 'Available',
+        fr: 'Disponible',
+    },
+    not_available_status: {
+        en: 'Not Available',
+        fr: 'Non disponible',
+    },
+    deactivate_action: {
+        en: 'Deactivate',
+        fr: 'Désactiver',
+    },
+    activate_action: {
+        en: 'Activate',
+        fr: 'Activer',
+    },
+    deactivate_description: {
+        en: 'Hide product from customers',
+        fr: 'Masquer le produit pour les clients',
+    },
+    activate_description: {
+        en: 'Make product visible to customers',
+        fr: 'Rendre le produit visible aux clients',
+    },
+    free_delivery_text: {
+        en: 'Free Delivery',
+        fr: 'Livraison gratuite',
+    },
+    disable_free_delivery: {
+        en: 'Disable free delivery',
+        fr: 'Désactiver la livraison gratuite',
+    },
+    enable_free_delivery: {
+        en: 'Enable free delivery for this product',
+        fr: 'Activer la livraison gratuite pour ce produit',
+    },
+    delete_action: {
+        en: 'Delete',
+        fr: 'Supprimer',
+    },
+    delete_description: {
+        en: 'Remove this product permanently',
+        fr: 'Supprimer définitivement ce produit',
+    },
+    code: {
+        en: 'Code',
+        fr: 'Code',
+    },
+    view_details: {
+        en: 'View Details',
+        fr: 'Voir les détails',
+    },
+    delete_product_title: {
+        en: 'Delete Product',
+        fr: 'Supprimer le produit',
+    },
+    delete_confirmation_message: {
+        en: 'Are you sure you want to delete <strong>{{productName}}</strong>? This action cannot be undone.',
+        fr: 'Êtes-vous sûr de vouloir supprimer <strong>{{productName}}</strong> ? Cette action est irréversible.',
+    },
+    delete_button: {
+        en: 'Delete',
+        fr: 'Supprimer',
+    },
+    // ADD PRODUCT PAGE
+    add_product_title: {
+        en: 'Add New Product',
+        fr: 'Ajouter un nouveau produit',
+    },
+    add_product_subtitle: {
+        en: 'Fill in the details to add a new product to your inventory',
+        fr: 'Remplissez les détails pour ajouter un nouveau produit à votre inventaire',
+    },
+    basic_info: {
+        en: 'Basic Info',
+        fr: 'Informations de base',
+    },
+    delivery_and_payment: {
+        en: 'Delivery & Payment',
+        fr: 'Livraison et paiement',
+    },
+    location: {
+        en: 'Location',
+        fr: 'Localisation',
+    },
+    additional_info: {
+        en: 'Additional Info',
+        fr: 'Informations supplémentaires',
+    },
+    upload_product_button: {
+        en: 'Upload Product',
+        fr: 'Publier le produit',
+    },
+    next_button: {
+        en: 'Next',
+        fr: 'Suivant',
+    },
+    adding_product_button: {
+        en: 'Adding Product',
+        fr: 'Ajout du produit',
+    },
+    back_button: {
+        en: 'Back',
+        fr: 'Retour',
+    },
+    preparing_files_status: {
+        en: 'Preparing your files...',
+        fr: 'Préparation de vos fichiers...',
+    },
+    almost_there_status: {
+        en: 'Almost there...',
+        fr: 'Presque là...',
+    },
+    just_a_moment_status: {
+        en: 'Just a moment...',
+        fr: 'Juste un instant...',
+    },
+    working_on_it_status: {
+        en: 'Working on it...',
+        fr: 'Nous y travaillons...',
+    },
+    hang_tight_status: {
+        en: 'Hang tight...',
+        fr: 'Accrochez-vous...',
+    },
+    processing_upload_status: {
+        en: 'Processing your upload...',
+        fr: 'Traitement de votre téléchargement...',
+    },
+    wont_take_long_status: {
+        en: "This won't take long...",
+        fr: 'Cela ne prendra pas longtemps...',
+    },
+    getting_things_ready_status: {
+        en: 'Getting things ready...',
+        fr: 'Préparation en cours...',
+    },
+    // BASIC INFO COMPONENT
+    images_left_to_upload: {
+        en: 'You have {{maxLenthUploadable}} image(s) left to upload out of {{planLimit.maxGalleryImages}}',
+        fr: 'Il vous reste {{maxLenthUploadable}} image(s) à télécharger sur {{planLimit.maxGalleryImages}}',
+    },
+    basic_info_title: {
+        en: 'Basic Information',
+        fr: 'Informations de base',
+    },
+    product_name_label: {
+        en: 'Product Name',
+        fr: 'Nom du produit',
+    },
+    product_name_placeholder: {
+        en: 'Enter product name',
+        fr: 'Entrez le nom du produit',
+    },
+    price_label: {
+        en: 'Price (FCFA)',
+        fr: 'Prix (FCFA)',
+    },
+    price_placeholder: {
+        en: 'Enter price in FCFA',
+        fr: 'Entrez le prix en FCFA',
+    },
+    main_image_label: {
+        en: 'Main Product Image',
+        fr: 'Image principale du produit',
+    },
+    product_preview_alt: {
+        en: 'Product preview',
+        fr: 'Aperçu du produit',
+    },
+    upload_instructions: {
+        en: 'Click or drag to upload main product image',
+        fr: "Cliquez ou glissez-déposez pour télécharger l'image principale",
+    },
+    gallery_images_label: {
+        en: 'Gallery Images (Optional)',
+        fr: 'Images de la galerie (Optionnel)',
+    },
+    gallery_upload_instructions: {
+        en: 'Click to add more product images',
+        fr: "Cliquez pour ajouter plus d'images",
+    },
+    gallery_image_alt: {
+        en: 'Gallery {{index}}',
+        fr: 'Galerie {{index}}',
+    },
+    product_description_label: {
+        en: 'Product Description',
+        fr: 'Description du produit',
+    },
+    description_placeholder: {
+        en: 'Enter detailed product description with WhatsApp formatting',
+        fr: 'Entrez une description détaillée du produit avec formatage WhatsApp',
+    },
+    add_delivery_fee_label: {
+        en: 'Price includes delivery fee',
+        fr: 'Le prix inclut les frais de livraison',
+    },
+    delivery_fee_help: {
+        en: 'If selected, the product will be FREE for delivery.',
+        fr: 'Si sélectionné, le produit sera livré GRATUITEMENT.',
+    },
+    whatsapp_styling_help: {
+        en: 'Format your text using WhatsApp styling: *bold*, _italic_, ~strikethrough~, and more',
+        fr: 'Formatez votre texte en utilisant le style WhatsApp : *gras*, _italique_, ~barré~, et plus encore',
+    },
+    preview: {
+        en: 'Preview',
+        fr: 'Aperçu',
+    },
+    delivery_payment_title: {
+        en: 'Delivery & Payment Options',
+        fr: 'Options de livraison et paiement',
+    },
+    delivery_methods_label: {
+        en: 'Delivery Methods',
+        fr: 'Méthodes de livraison',
+    },
+    pickup_option: {
+        en: 'Pickup',
+        fr: 'Retrait sur place',
+    },
+    home_delivery_option: {
+        en: 'Home Delivery',
+        fr: 'Livraison à domicile',
+    },
+    delivery_methods_help: {
+        en: 'Select at least one delivery method',
+        fr: 'Sélectionnez au moins une méthode de livraison',
+    },
+    payment_options_label: {
+        en: 'Payment Options',
+        fr: 'Options de paiement',
+    },
+    cash_payment_option: {
+        en: 'Cash Payment (Payment on Delivery)',
+        fr: 'Paiement en espèces (Paiement à la livraison)',
+    },
+    payment_options_help: {
+        en: 'Currently, only cash payment on delivery is supported',
+        fr: 'Actuellement, seul le paiement en espèces à la livraison est pris en charge',
+    },
+    // LOCATION COMPONENT
+    delivery_agent_not_found: {
+        en: 'Delivery agent not found. Try another code or select from the list.',
+        fr: 'Agent de livraison introuvable. Essayez un autre code ou sélectionnez-en un dans la liste.',
+    },
+    agent_code_length_info: {
+        en: 'An agent code has 6 characters',
+        fr: 'Un code agent comporte 6 caractères',
+    },
+    location_info_title: {
+        en: 'Location Information',
+        fr: 'Informations de localisation',
+    },
+    country_label: {
+        en: 'Country',
+        fr: 'Pays',
+    },
+    country_help_text: {
+        en: 'Currently, only Cameroon is supported',
+        fr: 'Actuellement, seul le Cameroun est pris en charge',
+    },
+    regions_label: {
+        en: 'Regions',
+        fr: 'Régions',
+    },
+    regions_help_text: {
+        en: 'Select all regions where this product is available',
+        fr: 'Sélectionnez toutes les régions où ce produit est disponible',
+    },
+    pickup_address_label: {
+        en: 'Pickup Address',
+        fr: 'Adresse de retrait',
+    },
+    pickup_address_placeholder: {
+        en: 'Enter the address where customers can pick up the product',
+        fr: "Entrez l'adresse où les clients peuvent récupérer le produit",
+    },
+    delivery_agent_label: {
+        en: 'Delivery Agent',
+        fr: 'Agent de livraison',
+    },
+    delivery_agent_placeholder: {
+        en: 'Enter delivery agent code',
+        fr: "Entrez le code de l'agent de livraison",
+    },
+    search_button: {
+        en: 'Search',
+        fr: 'Rechercher',
+    },
+    add_agent_button: {
+        en: 'Add Agent',
+        fr: 'Ajouter un agent',
+    },
+    select_agent: {
+        en: 'Select Agent',
+        fr: 'Sélectionner un agent',
+    },
+    search_placeholder: {
+        en: 'Search by name or region...',
+        fr: 'Rechercher par nom ou région...',
+    },
+    loading_agents: {
+        en: 'Loading agents...',
+        fr: 'Chargement des agents...',
+    },
+    retry_button: {
+        en: 'Retry',
+        fr: 'Réessayer',
+    },
+    no_agents_found: {
+        en: 'No delivery agents found',
+        fr: 'Aucun agent de livraison trouvé',
+    },
+    french: {
+        en: 'French',
+        fr: 'Français',
+    },
+    english: {
+        en: 'English',
+        fr: 'Anglais',
+    },
+    standard: {
+        en: 'Standard',
+        fr: 'Standard',
+    },
+    express: {
+        en: 'Express',
+        fr: 'Express',
+    },
+    select_button: {
+        en: 'Select',
+        fr: 'Sélectionner',
+    },
+    // FAQ COMPONENT
+    max_faqs_reached: {
+        en: 'You have reached the max number of FAQs your plan allows per product',
+        fr: 'Vous avez atteint le nombre maximal de FAQ autorisées par votre forfait pour chaque produit',
+    },
+    additional_info_title: {
+        en: 'Additional Information',
+        fr: 'Informations supplémentaires',
+    },
+    faq_label: {
+        en: 'Frequently Asked Questions (Optional)',
+        fr: 'Questions fréquentes (optionnel)',
+    },
+    faq_help_text: {
+        en: 'Add common questions and answers about your product',
+        fr: 'Ajoutez des questions et réponses courantes sur votre produit',
+    },
+    faq_prefix: {
+        en: 'FAQ',
+        fr: 'FAQ',
+    },
+    remove_button: {
+        en: 'Remove',
+        fr: 'Supprimer',
+    },
+    faq_question_placeholder: {
+        en: 'Question...',
+        fr: 'Question...',
+    },
+    faq_answer_placeholder: {
+        en: 'Answer...',
+        fr: 'Réponse...',
+    },
+    add_faq_button: {
+        en: 'Add Another FAQ',
+        fr: 'Ajouter une autre question',
+    },
+    faq_question_label: {
+        en: 'Question',
+        fr: 'Question',
+    },
+    faq_answer_label: {
+        en: 'Answer',
+        fr: 'Réponse',
+    },
+    // CATEGORY COMPONENT
+    category_min_length_error: {
+        en: 'Category must be at least 3 characters',
+        fr: 'La catégorie doit comporter au moins 3 caractères',
+    },
+    category_max_length_error: {
+        en: 'Category must be no more than 8 characters',
+        fr: 'La catégorie ne doit pas comporter plus de 8 caractères',
+    },
+    product_category_title: {
+        en: 'Product Category',
+        fr: 'Catégorie de produit',
+    },
+    product_category_help_text: {
+        en: 'Categories help customers discover your products more easily. It is used to make your product code. Choose an existing category or create a custom one.',
+        fr: 'Les catégories aident les clients à découvrir vos produits plus facilement. Elles sont utilisées pour créer votre code produit. Choisissez une catégorie existante ou créez-en une personnalisée.',
+    },
+    custom_category_placeholder: {
+        en: 'Enter custom category (3-8 characters)',
+        fr: 'Entrez une catégorie personnalisée (3 à 8 caractères)',
+    },
+    custom_category_help: {
+        en: 'Create a unique category name between 3–8 characters',
+        fr: 'Créez un nom de catégorie unique entre 3 et 8 caractères',
+    },
+    choose_default_category: {
+        en: 'Choose from default categories:',
+        fr: 'Choisissez parmi les catégories par défaut :',
+    },
+    selected_category_label: {
+        en: 'Selected Category:',
+        fr: 'Catégorie sélectionnée :',
+    },
+    create_custom_category_button: {
+        en: 'Create Custom Category',
+        fr: 'Créer une catégorie personnalisée',
+    },
+    // PRODUCT DETAILS PAGE
+    failed_to_get_product_id: {
+        en: 'Failed to get the product ID. Please make sure the URL is correct and try again',
+        fr: "Échec de la récupération de l'identifiant du produit. Veuillez vérifier que l'URL est correcte et réessayer",
+    },
+    product_not_found: {
+        en: 'Product not found',
+        fr: 'Produit non trouvé',
+    },
+    back_to_products_button: {
+        en: 'Back to Products',
+        fr: 'Retour aux produits',
+    },
+    free_delivery: {
+        en: 'Free Delivery',
+        fr: 'Livraison gratuite',
+    },
+    description_section: {
+        en: 'Description',
+        fr: 'Description',
+    },
+    delivery_payment_section: {
+        en: 'Delivery & Payment',
+        fr: 'Livraison & Paiement',
+    },
+    location_section: {
+        en: 'Location',
+        fr: 'Localisation',
+    },
+    faq_section: {
+        en: 'Frequently Asked Questions',
+        fr: 'Questions fréquentes',
+    },
+    edit_product_button: {
+        en: 'Edit Product',
+        fr: 'Modifier le produit',
+    },
+    copy_whatsapp_link: {
+        en: 'Copy Whatsapp Link',
+        fr: 'Copier le lien WhatsApp',
+    },
+    copied_confirmation: {
+        en: '✓ Copied!',
+        fr: '✓ Copié !',
+    },
+    delivery_methods_title: {
+        en: 'Delivery Methods',
+        fr: 'Méthodes de livraison',
+    },
+    pickup_method: {
+        en: 'Pickup',
+        fr: 'Retrait',
+    },
+    home_delivery_method: {
+        en: 'Home Delivery',
+        fr: 'Livraison à domicile',
+    },
+    agent_name: {
+        en: 'Name',
+        fr: 'Nom',
+    },
+    contact_whatsapp: {
+        en: 'Contact on WhatsApp',
+        fr: 'Contacter sur WhatsApp',
+    },
+    payment_options_title: {
+        en: 'Payment Options',
+        fr: 'Options de paiement',
+    },
+    cash_payment: {
+        en: 'Cash Payment (On delivery)',
+        fr: 'Paiement en espèces (à la livraison)',
+    },
+    mobile_money: {
+        en: 'Mobile Money',
+        fr: 'Mobile Money',
+    },
+    available_in: {
+        en: 'Available in:',
+        fr: 'Disponible dans :',
+    },
+    product_added_success: {
+        en: 'Product Added Successfully!',
+        fr: 'Produit ajouté avec succès !',
+    },
+    product_added_message_start: {
+        en: 'Your product',
+        fr: 'Votre produit',
+    },
+    product_added_message_end: {
+        en: 'has been added to your inventory.',
+        fr: 'a été ajouté à votre inventaire.',
+    },
+    product_code: {
+        en: 'Product Code:',
+        fr: 'Code produit :',
+    },
+    copied: {
+        en: 'Copied!',
+        fr: 'Copié !',
+    },
+    click_to_copy: {
+        en: 'Click to copy',
+        fr: 'Cliquez pour copier',
+    },
+    next_steps: {
+        en: 'Next Steps',
+        fr: 'Étapes suivantes',
+    },
+    step_share_on_whatsapp: {
+        en: 'Share your product on WhatsApp to reach more customers',
+        fr: 'Partagez votre produit sur WhatsApp pour toucher plus de clients',
+    },
+    step_add_images: {
+        en: 'Add more product images to showcase different angles',
+        fr: "Ajoutez plus d'images du produit pour montrer différents angles",
+    },
+    step_create_more_products: {
+        en: 'Create more products to expand your inventory',
+        fr: 'Créez plus de produits pour élargir votre inventaire',
+    },
+    edit_product: {
+        en: 'Edit Product',
+        fr: 'Modifier le produit',
+    },
+    edit: {
+        en: 'Edit',
+        fr: 'Modifier',
+    },
+    step_basic_info: {
+        en: 'Basic Info',
+        fr: 'Informations de base',
+    },
+    step_delivery_payment: {
+        en: 'Delivery & Payment',
+        fr: 'Livraison & Paiement',
+    },
+    step_location: {
+        en: 'Location',
+        fr: 'Localisation',
+    },
+    step_additional_info: {
+        en: 'Additional Info',
+        fr: 'Informations supplémentaires',
+    },
+    product_updated_successfully: {
+        en: 'Product updated successfully!',
+        fr: 'Produit mis à jour avec succès!',
+    },
+    save_changes_button: {
+        en: 'Save Changes',
+        fr: 'Enregistrer les modifications',
+    },
+    no_change_to_save: {
+        en: 'No change to save',
+        fr: 'Aucun changement à enregistrer',
+    },
+    label_yesterday: {
+        en: 'Yesterday',
+        fr: 'Hier',
+    },
+    saving_changes_button: {
+        en: 'Saving Changes...',
+        fr: 'Enregistrement des modifications...',
+    },
+    current_product_image: {
+        en: 'Current product image',
+        fr: 'Image actuelle du produit',
+    },
+    change_image_button: {
+        en: 'Change Image',
+        fr: "Changer l'image",
+    },
+    gallery_images: {
+        en: 'Gallery Images',
+        fr: 'Images de la galerie',
+    },
+    loading_images: {
+        en: 'Loading images...',
+        fr: 'Chargement des images...',
+    },
+    add_image_button: {
+        en: 'Add Image',
+        fr: 'Ajouter une image',
+    },
+    product_available: {
+        en: 'Product is available for purchase',
+        fr: "Le produit est disponible à l'achat",
+    },
+    faq_title: {
+        en: 'Frequently Asked Questions',
+        fr: 'Questions fréquentes',
+    },
+    faq_description_desc: {
+        en: 'Add frequently asked questions and answers to help customers understand your product better.',
+        fr: 'Ajoutez des questions fréquentes et leurs réponses pour aider les clients à mieux comprendre votre produit.',
+    },
+    conversation_tracking_title: {
+        en: 'Conversation Tracking',
+        fr: 'Suivi des conversations',
+    },
+    conversation_tracking_subtitle: {
+        en: 'Monitor customer conversations with MrZenn bot',
+        fr: 'Surveillez les conversations des clients avec le bot MrZenn',
+    },
+    loading_conversations: {
+        en: 'Loading conversations...',
+        fr: 'Chargement des conversations...',
+    },
+    no_conversations_found: {
+        en: 'No conversations found',
+        fr: 'Aucune conversation trouvée',
+    },
+    no_messages_found: {
+        en: 'No messages found',
+        fr: 'Aucun message trouvé',
+    },
+    user_message_label: {
+        en: 'USER MESSAGE',
+        fr: 'MESSAGE UTILISATEUR',
+    },
+    bot_message_label: {
+        en: 'BOT MESSAGE',
+        fr: 'MESSAGE DU BOT',
+    },
+    loading_plan_info: {
+        en: 'Loading plan information...',
+        fr: 'Chargement des informations du plan...',
+    },
+    error_loading_plan: {
+        en: 'Error Loading Plan',
+        fr: 'Erreur lors du chargement du plan',
+    },
+    try_again: {
+        en: 'Try Again',
+        fr: 'Réessayer',
+    },
+    no_active_plans: {
+        en: 'No Active Plans',
+        fr: 'Aucun plan actif',
+    },
+    please_select_plan: {
+        en: 'Please select a plan',
+        fr: 'Veuillez sélectionner un plan',
+    },
+    select_a_plan: {
+        en: 'Select a plan',
+        fr: 'Sélectionner un plan',
+    },
+    current_plan_title: {
+        en: 'Current Plan',
+        fr: 'Plan actuel',
+    },
+    manage_your_plans: {
+        en: 'Manage your plans',
+        fr: 'Gérez vos plans',
+    },
+    label_price: {
+        en: 'Price',
+        fr: 'Prix',
+    },
+    unit_conversation: {
+        en: 'Conversation',
+        fr: 'Conversation',
+    },
+    unit_month: {
+        en: 'Month',
+        fr: 'Mois',
+    },
+    label_interaction: {
+        en: 'Interaction',
+        fr: 'Interaction',
+    },
+    label_balance: {
+        en: 'Balance',
+        fr: 'Solde',
+    },
+    label_products: {
+        en: 'Products',
+        fr: 'Produits',
+    },
+    label_conversations_used: {
+        en: 'Conversations Used',
+        fr: 'Conversations utilisées',
+    },
+    value_infinite: {
+        en: 'Infinite',
+        fr: 'Illimité',
+    },
+    label_days_until_renewal: {
+        en: 'Days Until Renewal',
+        fr: 'Jours avant le renouvellement',
+    },
+    unit_days: {
+        en: 'days',
+        fr: 'jours',
+    },
+    usage_label: {
+        en: 'Usage: {{percentage}}%',
+        fr: 'Utilisation : {{percentage}}%',
+    },
+    remaining_label: {
+        en: '{{count}} remaining',
+        fr: '{{count}} restantes',
+    },
+    plan_management_title: {
+        en: 'Plan Management',
+        fr: 'Gestion du plan',
+    },
+    button_top_up: {
+        en: 'Top Up Account',
+        fr: 'Recharger le compte',
+    },
+    button_renew: {
+        en: 'Renew Plan',
+        fr: 'Renouveler le plan',
+    },
+    button_change_plan: {
+        en: 'Change Plan',
+        fr: 'Changer de plan',
+    },
+    info_top_up: {
+        en: 'Top up your account to continue using the service. Pay only for what you use.',
+        fr: 'Rechargez votre compte pour continuer à utiliser le service. Payez uniquement ce que vous consommez.',
+    },
+    info_renew: {
+        en: 'Renew your plan to continue enjoying all features without interruption.',
+        fr: 'Renouvelez votre plan pour continuer à profiter de toutes les fonctionnalités sans interruption.',
+    },
+    transaction_history_title: {
+        en: 'Transaction History',
+        fr: 'Historique des transactions',
+    },
+    transaction_count: {
+        en: '{{count}} transaction(s)',
+        fr: '{{count}} transaction(s)',
+    },
+    loading_transactions: {
+        en: 'Loading transactions...',
+        fr: 'Chargement des transactions...',
+    },
+    no_transactions_title: {
+        en: 'No transactions found',
+        fr: 'Aucune transaction trouvée',
+    },
+    no_transactions_description: {
+        en: "You haven't made any payments for this plan yet.",
+        fr: "Vous n'avez encore effectué aucun paiement pour ce plan.",
+    },
+    status_check_error: {
+        en: 'An error occured, while checking the status, please try again later',
+        fr: 'Une erreur est survenue lors de la vérification du statut, veuillez réessayer plus tard',
+    },
+    transaction_id_label: {
+        en: 'Transaction ID',
+        fr: 'ID de la transaction',
+    },
+    check_status: {
+        en: 'Check Status',
+        fr: 'Vérifier le statut',
+    },
+    checking_status: {
+        en: 'Checking...',
+        fr: 'Vérification...',
+    },
+    last_checked: {
+        en: 'Last checked',
+        fr: 'Dernière vérification',
+    },
+    payment_for_plan: {
+        en: 'Payment for {{plan.name}} plan',
+        fr: 'Paiement pour le forfait {{plan.name}}',
+    },
+    free_trial_activated: {
+        en: 'Your Free-Trial to ZENN-{{plan_type}} has successfully been activated{{end_date}}',
+        fr: 'Votre essai gratuit à ZENN-{{plan_type}} a été activé avec succès{{end_date}}',
+    },
+    free_trial_end_date: {
+        en: ' - End: {{end_date}}',
+        fr: ' - Fin : {{end_date}}',
+    },
+    payment_information_title: {
+        en: 'Payment Information',
+        fr: 'Informations de paiement',
+    },
+    label_payment_method: {
+        en: 'Payment Method',
+        fr: 'Méthode de paiement',
+    },
+    option_momo: {
+        en: 'Mobile Money (MOMO)',
+        fr: 'Mobile Money (MOMO)',
+    },
+    option_om: {
+        en: 'Orange Money (OM)',
+        fr: 'Orange Money (OM)',
+    },
+    option_mobile_payment: {
+        en: 'Mobile Payment',
+        fr: 'Paiement mobile',
+    },
+    label_full_name: {
+        en: 'Full Name',
+        fr: 'Nom complet',
+    },
+    placeholder_full_name: {
+        en: 'Enter your full name',
+        fr: 'Entrez votre nom complet',
+    },
+    label_phone_number: {
+        en: 'Phone Number',
+        fr: 'Numéro de téléphone',
+    },
+    placeholder_phone: {
+        en: '+237 6XX XXX XXX',
+        fr: '+237 6XX XXX XXX',
+    },
+    label_email_optional: {
+        en: 'Email (Optional)',
+        fr: 'Email (Optionnel)',
+    },
+    placeholder_email: {
+        en: 'your.email@example.com',
+        fr: 'votre.email@exemple.com',
+    },
+    label_amount: {
+        en: 'Amount',
+        fr: 'Montant',
+    },
+    button_cancel: {
+        en: 'Cancel',
+        fr: 'Annuler',
+    },
+    button_processing: {
+        en: 'Processing...',
+        fr: 'Traitement...',
+    },
+    button_subscribe: {
+        en: 'Subscribe',
+        fr: "S'abonner",
+    },
+    button_process_payment: {
+        en: 'Process Payment',
+        fr: 'Effectuer le paiement',
+    },
+    payment_initiated_title: {
+        en: 'Payment initiated',
+        fr: 'Paiement initié',
+    },
+    transaction_started_heading: {
+        en: 'Your transaction has been initiated!',
+        fr: 'Votre transaction a été lancée !',
+    },
+    payment_request_message: {
+        en: 'You will receive a payment request of {{amount}} on the phone # {{phone}}.',
+        fr: 'Vous recevrez une demande de paiement de {{amount}} sur le numéro {{phone}}.',
+    },
+    no_payment_message_prompt: {
+        en: 'If you do not receive a payment message, please hit the button below',
+        fr: 'Si vous ne recevez pas de message de paiement, veuillez cliquer sur le bouton ci-dessous',
+    },
+    dial_code_button: {
+        en: 'Dial {{code}}',
+        fr: 'Composez {{code}}',
+    },
+    confirm_payment_button: {
+        en: 'I have paid {{countdown}}',
+        fr: "J'ai payé {{countdown}}",
+    },
+    processing_note: {
+        en: 'It may take up to 5 minutes to process your payment.',
+        fr: "Le traitement de votre paiement peut prendre jusqu'à 5 minutes.",
+    },
+    profile_updated_successfully: {
+        en: 'Profile updated successfully!',
+        fr: 'Profil mis à jour avec succès!',
+    },
+    password_updated_successfully: {
+        en: 'Password updated successfully',
+        fr: 'Mot de passe mis à jour avec succès',
+    },
+    loading: {
+        en: 'Loading...',
+        fr: 'Chargement...',
+    },
+    connect_to_dashboard: {
+        en: 'Connect to Dashboard',
+        fr: 'Se connecter au tableau de bord',
+    },
+    label_name: {
+        en: 'Name',
+        fr: 'Nom',
+    },
+    placeholder_name: {
+        en: 'Enter your full name',
+        fr: 'Entrez votre nom complet',
+    },
+    label_primary_phone: {
+        en: 'Primary Phone',
+        fr: 'Téléphone principal',
+    },
+    label_whatsapp: {
+        en: 'WhatsApp Number',
+        fr: 'Numéro WhatsApp',
+    },
+    label_email: {
+        en: 'Email Address',
+        fr: 'Adresse e-mail',
+    },
+    label_address: {
+        en: 'Address',
+        fr: 'Adresse',
+    },
+    placeholder_address: {
+        en: 'Enter your full address',
+        fr: 'Entrez votre adresse complète',
+    },
+    label_preferred_language: {
+        en: 'Preferred Language',
+        fr: 'Langue préférée',
+    },
+    saving: {
+        en: 'Saving...',
+        fr: 'Enregistrement...',
+    },
+    save_changes: {
+        en: 'Save Changes',
+        fr: 'Enregistrer les modifications',
+    },
+    label_current_password: {
+        en: 'Current Password',
+        fr: 'Mot de passe actuel',
+    },
+    placeholder_current_password: {
+        en: 'Enter your current password',
+        fr: 'Entrez votre mot de passe actuel',
+    },
+    aria_show_password: {
+        en: 'Show password',
+        fr: 'Afficher le mot de passe',
+    },
+    aria_hide_password: {
+        en: 'Hide password',
+        fr: 'Masquer le mot de passe',
+    },
+    label_new_password: {
+        en: 'New Password',
+        fr: 'Nouveau mot de passe',
+    },
+    placeholder_new_password: {
+        en: 'Enter your new password',
+        fr: 'Entrez votre nouveau mot de passe',
+    },
+    label_confirm_new_password: {
+        en: 'Confirm New Password',
+        fr: 'Confirmez le nouveau mot de passe',
+    },
+    placeholder_confirm_new_password: {
+        en: 'Confirm your new password',
+        fr: 'Confirmez votre nouveau mot de passe',
+    },
+    update_password: {
+        en: 'Update Password',
+        fr: 'Mettre à jour le mot de passe',
+    },
+    updating: {
+        en: 'Updating...',
+        fr: 'Mise à jour...',
+    },
+    section_profile_info: {
+        en: 'Profile Information',
+        fr: 'Informations du profil',
+    },
+    section_update_password: {
+        en: 'Update Password',
+        fr: 'Mettre à jour le mot de passe',
+    },
     /////////////
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
+    // ERROR MESSAGES
     // ERROR MESSAGES
     ERROR_UNEXPECTED_SNA: {
         en: 'An unknown error occurred. Please try again later, if it persist contact our support team.',
@@ -1005,9 +2236,50 @@ export const translations: Translations = {
         en: 'An unexpected error occurred. Please try again, if it persist contact our support team.',
         fr: 'Une erreur inattendue est survenue. Veuillez réessayer, si le problème persiste, contactez notre équipe de support.',
     },
+    FAILED_TO_COPY_TO_CLIPBOARD: {
+        en: 'Failed to copy to clipboard. Please try again.',
+        fr: 'Échec de la copie dans le presse-papiers. Veuillez réessayer.',
+    },
     INVALID_WHATSAPP_PASSWORD: {
         en: 'Invalid WhatsApp number or password. Please try again, if it persist contact our support team.',
         fr: 'Numéro ou mot de passe WhatsApp invalide. Veuillez réessayer, si le problème persiste, contactez notre équipe de support.',
+    },
+    // STATUS
+    COMPLETE: {
+        en: 'Complete',
+        fr: 'Terminé',
+    },
+    SUCCESS: {
+        en: 'Success',
+        fr: 'Réussi',
+    },
+    FAILED: {
+        en: 'Failed',
+        fr: 'Échoué',
+    },
+    PROCESSING: {
+        en: 'Processing',
+        fr: 'En cours',
+    },
+    PENDING: {
+        en: 'Pending',
+        fr: 'En attente',
+    },
+    ABANDONED: {
+        en: 'Abandoned',
+        fr: 'Abandonné',
+    },
+    ACTIVE: {
+        en: 'Active',
+        fr: 'Actif',
+    },
+    INACTIVE: {
+        en: 'Inactive',
+        fr: 'Inactif',
+    },
+    EXPIRED: {
+        en: 'Expired',
+        fr: 'Expiré',
     },
 };
 
@@ -1079,5 +2351,73 @@ export const formValidationTranslation = {
     new_password_required: {
         en: 'New password is required',
         fr: 'Le nouveau mot de passe est requis',
+    },
+    product_name_required: {
+        en: 'Product name is required',
+        fr: 'Le nom du produit est requis',
+    },
+    price_min: {
+        en: 'Please enter a valid price. (Should not be less than 10)',
+        fr: 'Veuillez entrer un prix valide (ne doit pas être inférieur à 10)',
+    },
+    image_required: {
+        en: 'Main product image is required',
+        fr: "L'image principale du produit est requise",
+    },
+    product_description_required: {
+        en: 'Product description is required',
+        fr: 'La description du produit est requise',
+    },
+    product_description_too_short: {
+        en: 'Product description is too short, should be at least 10 characters',
+        fr: 'La description du produit est trop courte, elle doit contenir au moins 10 caractères',
+    },
+    delivery_method_required: {
+        en: 'At least one delivery method must be selected',
+        fr: 'Au moins une méthode de livraison doit être sélectionnée',
+    },
+    region_required: {
+        en: 'At least one region must be selected',
+        fr: 'Au moins une région doit être sélectionnée',
+    },
+    pickup_address_required: {
+        en: 'Pickup address is required when pickup is selected',
+        fr: 'L’adresse de retrait est requise lorsque l’option retrait est sélectionnée',
+    },
+    pickup_address_too_short: {
+        en: 'Pickup address is too short, should be at least 10 characters',
+        fr: 'L’adresse de retrait est trop courte, elle doit contenir au moins 10 caractères',
+    },
+    delivery_agent_required: {
+        en: 'Delivery agent is required when home delivery is selected',
+        fr: 'Un agent de livraison est requis lorsque la livraison à domicile est sélectionnée',
+    },
+    faq_answer_required: {
+        en: 'Answer is required when question is provided',
+        fr: 'La réponse est requise lorsque la question est fournie',
+    },
+    faq_question_required: {
+        en: 'Question is required when answer is provided',
+        fr: 'La question est requise lorsque la réponse est fournie',
+    },
+    product_category_required: {
+        en: 'Product category is required',
+        fr: 'La catégorie du produit est requise',
+    },
+    faq_answer_too_short: {
+        en: 'Answer is too short, should be at least 3 characters',
+        fr: 'La réponse est trop courte, elle doit contenir au moins 3 caractères',
+    },
+    faq_question_too_short: {
+        en: 'Question is too short, should be at least 3 characters',
+        fr: 'La question est trop courte, elle doit contenir au moins 3 caractères',
+    },
+    faq_both_or_none: {
+        en: 'FAQ must have either both question and answer or neither',
+        fr: 'La FAQ doit contenir à la fois une question et une réponse, ou aucune des deux',
+    },
+    payment_amount_min: {
+        en: 'A valid payment amount is required (minimum 1000)',
+        fr: 'Un montant de paiement valide est requis (minimum 1000)',
     },
 };

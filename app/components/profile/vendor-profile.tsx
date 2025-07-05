@@ -9,9 +9,11 @@ import { useAuthStore } from '@/app/store/useAuthStore';
 import { UpdatePassword, UpdateUser } from '../services/types/auth';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useLanguage } from '../language-provider';
 
 export default function VendorProfile() {
     const router = useRouter();
+    const { t } = useLanguage();
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { user, update, updatePassword, isLoading, logout } = useAuthStore();
@@ -24,13 +26,9 @@ export default function VendorProfile() {
         const { error } = await update(updatedData);
 
         if (!error) {
-            setSuccessMessage('Profile updated successfully');
+            setSuccessMessage('profile_updated_successfully');
         } else {
-            setErrorMessage(
-                typeof error === 'string' && error
-                    ? error
-                    : 'Failed to update profile. Please try again.'
-            );
+            setErrorMessage(typeof error === 'string' && error ? error : 'AN_ERROR_OCCURRED');
         }
     };
 
@@ -42,13 +40,9 @@ export default function VendorProfile() {
         const { error } = await updatePassword(data);
 
         if (!error) {
-            setSuccessMessage('Password updated successfully');
+            setSuccessMessage('password_updated_successfully');
         } else {
-            setErrorMessage(
-                typeof error === 'string' && error
-                    ? error
-                    : 'Failed to update password. Please try again.'
-            );
+            setErrorMessage(typeof error === 'string' && error ? error : 'AN_ERROR_OCCURRED');
         }
         return { error };
     };
@@ -73,8 +67,7 @@ export default function VendorProfile() {
         return (
             <div onClick={handleLogout} className="redirectContainer">
                 <button className="redirectBtn">
-                    {' '}
-                    {isLoading ? 'Loading' : 'Connect to Dashboard'}
+                    {isLoading ? t('loading') : t('connect_to_dashboard')}
                 </button>
             </div>
         );
@@ -91,19 +84,19 @@ export default function VendorProfile() {
 
             {successMessage && (
                 <div className={styles.successMessage}>
-                    <span>{successMessage}</span>
+                    <span>{t(successMessage)}</span>
                 </div>
             )}
 
             {errorMessage && (
                 <div className={styles.errorMessage}>
-                    <span>{errorMessage}</span>
+                    <span>{t(errorMessage)}</span>
                 </div>
             )}
 
             <div className={styles.profileSections}>
                 <section className={styles.profileSection}>
-                    <h2 className={styles.sectionTitle}>Profile Information</h2>
+                    <h2 className={styles.sectionTitle}>{t('section_profile_info')}</h2>
                     <ProfileForm
                         profileData={user}
                         onSubmit={handleProfileUpdate}
@@ -112,7 +105,7 @@ export default function VendorProfile() {
                 </section>
 
                 <section className={styles.profileSection}>
-                    <h2 className={styles.sectionTitle}>Update Password</h2>
+                    <h2 className={styles.sectionTitle}>{t('section_update_password')}</h2>
                     <PasswordForm onSubmit={handlePasswordUpdate} isLoading={isLoading} />
                 </section>
             </div>

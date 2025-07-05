@@ -24,7 +24,7 @@ export default function PlanStatus({ userPlan }: PlanStatusProps) {
               )
             : null;
 
-    const { language } = useLanguage();
+    const { t, language } = useLanguage();
 
     return (
         <div className={styles.planStatus}>
@@ -36,7 +36,7 @@ export default function PlanStatus({ userPlan }: PlanStatusProps) {
                             isActive ? styles.active : styles.inactive
                         }`}
                     >
-                        {userPlan.status}
+                        {t(userPlan.status)}
                     </div>
                 </div>
 
@@ -53,10 +53,10 @@ export default function PlanStatus({ userPlan }: PlanStatusProps) {
 
             <div className={styles.planDetails}>
                 <div className={styles.detailRow}>
-                    <span className={styles.label}>Price:</span>
+                    <span className={styles.label}>{t('label_price')}:</span>
                     <span className={styles.value}>
                         {utils.formatCurrency(userPlan.price, language)} /{' '}
-                        {isAutoPlan ? 'Conversation' : 'Month'}
+                        {isAutoPlan ? t('unit_conversation') : t('unit_month')}
                     </span>
                 </div>
 
@@ -65,19 +65,19 @@ export default function PlanStatus({ userPlan }: PlanStatusProps) {
                         {Object.keys(userPlan.planId.interaction).length &&
                             Object.keys(userPlan.planId.interaction).map((key) => (
                                 <div className={styles.detailRow} key={key}>
-                                    <span className={styles.label}>Interation:</span>
+                                    <span className={styles.label}>{t('label_interaction')}:</span>
                                     <span className={styles.value}>
                                         {utils.formatCurrency(
                                             userPlan.planId.interaction?.[key] ?? 0,
                                             language
                                         )}{' '}
-                                        / {key}
+                                        / {key.replace('agent', t('delivery_agent') || '')}
                                     </span>
                                 </div>
                             ))}
 
                         <div className={styles.detailRow}>
-                            <span className={styles.label}>Balance:</span>
+                            <span className={styles.label}>{t('label_balance')}:</span>
                             <span className={styles.value}>
                                 {utils.formatCurrency(userPlan.balance, language)}
                             </span>
@@ -85,29 +85,29 @@ export default function PlanStatus({ userPlan }: PlanStatusProps) {
                     </>
                 )}
                 <div className={styles.detailRow}>
-                    <span className={styles.label}>Products:</span>
+                    <span className={styles.label}>{t('label_products')}:</span>
                     <span className={styles.value}>{userPlan.planId.options.products}</span>
                 </div>
 
                 <div className={styles.detailRow}>
-                    <span className={styles.label}>Conversations Used:</span>
+                    <span className={styles.label}>{t('label_conversations_used')}:</span>
                     <span className={styles.value}>
                         {userPlan.conversations} /{' '}
                         {userPlan.planId.conversation_limit > 0
                             ? userPlan.planId.conversation_limit
-                            : 'Infinite'}
+                            : t('value_infinite')}
                     </span>
                 </div>
 
                 {daysUntilExpiry !== null && (
                     <div className={styles.detailRow}>
-                        <span className={styles.label}>Days Until Renewal:</span>
+                        <span className={styles.label}>{t('label_days_until_renewal')}:</span>
                         <span
                             className={`${styles.value} ${
                                 daysUntilExpiry <= 7 ? styles.warning : ''
                             }`}
                         >
-                            {daysUntilExpiry} days
+                            {daysUntilExpiry} {t('unit_days')}
                         </span>
                     </div>
                 )}
@@ -116,8 +116,15 @@ export default function PlanStatus({ userPlan }: PlanStatusProps) {
             {!isAutoPlan && (
                 <div className={styles.usageBar}>
                     <div className={styles.usageLabel}>
-                        <span>Usage: {usagePercentage.toFixed(1)}%</span>
-                        <span>{remainingConversations} remaining</span>
+                        <span>
+                            {t('usage_label').replace('{{percentage}}', usagePercentage.toFixed(1))}
+                        </span>
+                        <span>
+                            {t('remaining_label').replace(
+                                '{{count}}',
+                                String(remainingConversations)
+                            )}
+                        </span>
                     </div>
                     <div className={styles.progressBar}>
                         <div

@@ -8,6 +8,7 @@ import { useAuthStore } from '@/app/store/useAuthStore';
 import { useUserPlanStore } from '@/app/store/useUserPlan';
 import { appInfo } from '@/app/data/appInfo';
 import Image from 'next/image';
+import { useLanguage } from '../language-provider';
 
 export default function DashboardSidebar() {
     const pathname = usePathname();
@@ -16,6 +17,7 @@ export default function DashboardSidebar() {
     const [mediaQuery, setMediaQuery] = useState<MediaQueryList | null>(null);
     const { logout } = useAuthStore();
     const { clearPlan } = useUserPlanStore();
+    const { t } = useLanguage();
 
     const toggleSidebar = () => {
         setIsCollapsed(!isCollapsed);
@@ -138,7 +140,7 @@ export default function DashboardSidebar() {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            {!isCollapsed && <span>Products</span>}
+                            {!isCollapsed && <span>{t('products')}</span>}
                         </Link>
                     </li>
                     <li onClick={mediaQuery && mediaQuery.matches ? toggleSidebar : () => {}}>
@@ -157,7 +159,7 @@ export default function DashboardSidebar() {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            {!isCollapsed && <span>Activity</span>}
+                            {!isCollapsed && <span>{t('activity')}</span>}
                         </Link>
                     </li>
                     <li onClick={mediaQuery && mediaQuery.matches ? toggleSidebar : () => {}}>
@@ -183,7 +185,7 @@ export default function DashboardSidebar() {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            {!isCollapsed && <span>Plans</span>}
+                            {!isCollapsed && <span>{t('plans')}</span>}
                         </Link>
                     </li>
                     <li onClick={mediaQuery && mediaQuery.matches ? toggleSidebar : () => {}}>
@@ -209,7 +211,7 @@ export default function DashboardSidebar() {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            {!isCollapsed && <span>Profile</span>}
+                            {!isCollapsed && <span>{t('profile')}</span>}
                         </Link>
                     </li>
                 </ul>
@@ -233,7 +235,7 @@ export default function DashboardSidebar() {
                             strokeLinejoin="round"
                         />
                     </svg>
-                    {!isCollapsed && <span>Logout</span>}
+                    {!isCollapsed && <span>{t('logout')}</span>}
                 </Link>
             </div>
         </aside>

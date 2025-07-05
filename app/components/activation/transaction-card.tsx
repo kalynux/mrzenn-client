@@ -4,6 +4,7 @@ import { useState } from 'react';
 import styles from './transaction-card.module.css';
 import { PAYMENT_STATUS, PaymentStatusCheckType, TransactionType } from '../services/types/plans';
 import { PlanService } from '../services/plans.service';
+import { useLanguage } from '../language-provider';
 
 interface TransactionCardProps {
     transaction: TransactionType;
@@ -11,6 +12,7 @@ interface TransactionCardProps {
 }
 
 export default function TransactionCard({ transaction, onStatusUpdate }: TransactionCardProps) {
+    const { t, language } = useLanguage();
     const [checking, setChecking] = useState(false);
     const [lastChecked, setLastChecked] = useState<Date | null>(null);
 
@@ -33,13 +35,11 @@ export default function TransactionCard({ transaction, onStatusUpdate }: Transac
             if (data.status && data.status !== transaction.status) {
                 onStatusUpdate(transaction._id, data.status);
             } else {
-                alert(
-                    message || 'An error occured, while checking the status, please try again later'
-                );
+                alert(message || t('status_check_error'));
             }
             setLastChecked(new Date());
         } catch (error) {
-            alert((error as Error).message || 'Error checking payment status. Please try again.');
+            alert((error as Error).message || t('AN_ERROR_OCCURRED'));
         } finally {
             setChecking(false);
         }
@@ -62,16 +62,20 @@ export default function TransactionCard({ transaction, onStatusUpdate }: Transac
         }
     };
 
-    const formatAmount = (amount: number) => {
-        return new Intl.NumberFormat('fr-FR', {
+    const formatAmount = (amount: number, language: string = 'en') => {
+        const locale = language === 'fr' ? 'fr-FR' : 'en-US';
+
+        return new Intl.NumberFormat(locale, {
             style: 'currency',
             currency: 'XAF',
             minimumFractionDigits: 0,
         }).format(amount);
     };
 
-    const formatDate = (date: Date) => {
-        return new Intl.DateTimeFormat('en-US', {
+    const formatDate = (date: Date, language: string = 'en') => {
+        const locale = language === 'fr' ? 'fr-FR' : 'en-US';
+
+        return new Intl.DateTimeFormat(locale, {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
@@ -85,17 +89,17 @@ export default function TransactionCard({ transaction, onStatusUpdate }: Transac
             <div className={styles.cardHeader}>
                 <div className={styles.transactionInfo}>
                     <div className={styles.transactionDate}>
-                        {formatDate(transaction.createdAt)}
+                        {formatDate(transaction.createdAt, language)}
                         <span
                             className={`${styles.status} ${
                                 styles[transaction.status.toLowerCase()]
                             }`}
                         >
-                            {transaction.status}
+                            {t(transaction.status)}
                         </span>
                     </div>
                     <div className={styles.transactionId}>
-                        <span className={styles.label}>Transaction ID:</span>
+                        <span className={styles.label}>{t('transaction_id_label')}:</span>
                         <span className={styles.value}>{transaction.transactionId}</span>
                     </div>
                 </div>
@@ -104,7 +108,9 @@ export default function TransactionCard({ transaction, onStatusUpdate }: Transac
             <div className={styles.cardBody}>
                 <div className={styles.amountSection}>
                     <span className={styles.paymentMethod}>{transaction.paymentMethod}</span> •{' '}
-                    <span className={styles.amount}>{formatAmount(transaction.amount)}</span>
+                    <span className={styles.amount}>
+                        {formatAmount(transaction.amount, language)}
+                    </span>
                 </div>
 
                 {canCheckStatus && (
@@ -117,15 +123,15 @@ export default function TransactionCard({ transaction, onStatusUpdate }: Transac
                             {checking ? (
                                 <>
                                     <div className={styles.spinner}></div>
-                                    Checking...
+                                    {t('checking_status')}
                                 </>
                             ) : (
-                                'Check Status'
+                                t('check_status')
                             )}
                         </button>
                         {lastChecked && (
                             <span className={styles.lastChecked}>
-                                Last checked: {formatDate(lastChecked)}
+                                {t('last_checked')}: {formatDate(lastChecked, language)}
                             </span>
                         )}
                     </div>

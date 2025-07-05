@@ -13,9 +13,11 @@ import { DeliveryAgent } from '../services/types/auth';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useLanguage } from '../language-provider';
 
 export default function AgentProfile() {
     const router = useRouter();
+    const { t } = useLanguage();
     const [activeSection, setActiveSection] = useState<string | null>(null);
     const { user, logout, isLoading } = useAuthStore();
 
@@ -33,7 +35,7 @@ export default function AgentProfile() {
         return (
             <div onClick={handleLogout} className="redirectContainer">
                 <button className="redirectBtn">
-                    {isLoading ? 'Loading' : 'Connect to Agent Dashboard'}
+                    {isLoading ? `${t('loading_text')}...` : t('connect_agent_dashboard')}
                 </button>
             </div>
         );

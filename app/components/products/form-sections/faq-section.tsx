@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { UserPlanLimitType } from '../../services/types/plans';
 import type { FAQError } from '../add-product-form';
 import styles from '../add-product-form.module.css';
-import { ProductFormDataType } from "../../services/types/products";
+import { ProductFormDataType } from '../../services/types/products';
+import { useLanguage } from '../../language-provider';
 
 interface FaqSectionProps {
     formData: ProductFormDataType;
@@ -14,6 +15,7 @@ interface FaqSectionProps {
 }
 
 export default function FaqSection({ formData, onChange, errors, planLimit }: FaqSectionProps) {
+    const { t } = useLanguage();
     const [hasError, setHasError] = useState<string | FAQError[] | null>(null);
     // Handle FAQ input changes
     const handleFaqChange = (index: number, field: 'question' | 'answer', value: string) => {
@@ -32,7 +34,7 @@ export default function FaqSection({ formData, onChange, errors, planLimit }: Fa
             setHasError(null);
             onChange('faqs', [...formData.faqs, { question: '', answer: '' }]);
         } else {
-            setHasError('You have reach the max number of FAQs your plan allow per product');
+            setHasError('max_faqs_reached');
         }
     };
 
@@ -69,18 +71,18 @@ export default function FaqSection({ formData, onChange, errors, planLimit }: Fa
 
     return (
         <div className={styles.formSection}>
-            <h2 className={styles.sectionTitle}>Additional Information</h2>
+            <h2 className={styles.sectionTitle}>{t('additional_info_title')}</h2>
 
             <div className={styles.formGroup}>
-                <label className={styles.label}>Frequently Asked Questions (Optional)</label>
-                <p className={styles.helpText}>
-                    Add common questions and answers about your product
-                </p>
+                <label className={styles.label}>{t('faq_label')}</label>
+                <p className={styles.helpText}>{t('faq_help_text')}</p>
 
                 {formData.faqs.map((faq, index) => (
                     <div key={index} className={styles.faqItem}>
                         <div className={styles.faqHeader}>
-                            <span className={styles.faqNumber}>FAQ #{index + 1}</span>
+                            <span className={styles.faqNumber}>{`${t('faq_prefix')} #${
+                                index + 1
+                            }`}</span>
                             {index > 0 && (
                                 <button
                                     type="button"
@@ -100,7 +102,7 @@ export default function FaqSection({ formData, onChange, errors, planLimit }: Fa
                                             strokeLinejoin="round"
                                         />
                                     </svg>
-                                    Remove
+                                    {t('remove_button')}
                                 </button>
                             )}
                         </div>
@@ -111,13 +113,13 @@ export default function FaqSection({ formData, onChange, errors, planLimit }: Fa
                                 className={styles.input}
                                 value={faq.question}
                                 onChange={(e) => handleFaqChange(index, 'question', e.target.value)}
-                                placeholder="Question"
+                                placeholder={t('faq_question_placeholder')}
                             />
                             <textarea
                                 className={styles.textarea}
                                 value={faq.answer}
                                 onChange={(e) => handleFaqChange(index, 'answer', e.target.value)}
-                                placeholder="Answer"
+                                placeholder={t('faq_answer_placeholder')}
                                 rows={3}
                             ></textarea>
                         </div>
@@ -129,7 +131,7 @@ export default function FaqSection({ formData, onChange, errors, planLimit }: Fa
                     </div>
                 ))}
                 {hasError && typeof hasError === 'string' && (
-                    <span className={styles.errorText}>{hasError}</span>
+                    <span className={styles.errorText}>{t(hasError)}</span>
                 )}
 
                 {formData.faqs.length < planLimit.maxFaqs && (
@@ -143,7 +145,7 @@ export default function FaqSection({ formData, onChange, errors, planLimit }: Fa
                                 strokeLinejoin="round"
                             />
                         </svg>
-                        Add Another FAQ
+                        {t('add_faq_button')}
                     </button>
                 )}
             </div>

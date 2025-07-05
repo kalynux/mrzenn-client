@@ -17,6 +17,8 @@ import { UploadAnimation } from './utils/upload-animation';
 import utils from '../services/utils.service';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import PlanSubscriptionModal from './plan-subscription-modal';
+import { useLanguage } from '../language-provider';
+import { formValidationTranslation } from '@/app/data/translation';
 
 // Define the initial form state
 const initialFormData: ProductFormDataType = {
@@ -48,6 +50,7 @@ export interface FAQError {
 
 export default function AddProductForm() {
     const router = useRouter();
+    const { t, language } = useLanguage();
     const [formDataState, setFormDataState] = useState<ProductFormDataType>(initialFormData);
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -114,8 +117,8 @@ export default function AddProductForm() {
     ]);
 
     useEffect(() => {
-      fetchUserPlan();
-    }, [fetchUserPlan])
+        fetchUserPlan();
+    }, [fetchUserPlan]);
 
     // Handle form field changes
     const handleChange = (
@@ -141,47 +144,47 @@ export default function AddProductForm() {
         const newErrors: Record<string, string> = {};
 
         if (step === 1) {
-            // Validate basic info
             if (!formDataState.name.trim()) {
-                newErrors.name = 'Product name is required';
+                newErrors.name = formValidationTranslation.product_name_required[language];
             }
 
-            if (formDataState.price < 9) {
-                newErrors.price = 'Please enter a valid price. (Should not be less than 10)';
+            if (formDataState.price < 10) {
+                newErrors.price = formValidationTranslation.price_min[language];
             }
 
             if (!formDataState.image) {
-                newErrors.image = 'Main product image is required';
+                newErrors.image = formValidationTranslation.image_required[language];
             }
 
             if (!formDataState.description.trim()) {
-                newErrors.description = 'Product description is required';
+                newErrors.description =
+                    formValidationTranslation.product_description_required[language];
             } else if (formDataState.description.length < 10) {
                 newErrors.description =
-                    'Product description is too short, should be atleast 10 characters';
+                    formValidationTranslation.product_description_too_short[language];
             }
         } else if (step === 2) {
-            // Validate delivery and payment
             if (formDataState.deliveryMethods.length === 0) {
-                newErrors.deliveryMethods = 'At least one delivery method must be selected';
+                newErrors.deliveryMethods =
+                    formValidationTranslation.delivery_method_required[language];
             }
         } else if (step === 3) {
-            // Validate location
             if (formDataState.region.length === 0) {
-                newErrors.region = 'At least one region must be selected';
+                newErrors.region = formValidationTranslation.region_required[language];
             }
 
             if (
                 formDataState.deliveryMethods.includes('pickup') &&
                 !formDataState.pickupAddress.trim()
             ) {
-                newErrors.pickupAddress = 'Pickup address is required when pickup is selected';
+                newErrors.pickupAddress =
+                    formValidationTranslation.pickup_address_required[language];
             } else if (
                 formDataState.deliveryMethods.includes('pickup') &&
                 formDataState.pickupAddress.length < 10
             ) {
                 newErrors.pickupAddress =
-                    'Pickup address is too short, should be atleast 10 characters';
+                    formValidationTranslation.pickup_address_too_short[language];
             }
 
             if (
@@ -189,10 +192,9 @@ export default function AddProductForm() {
                 !formDataState.deliveryAgentId.trim()
             ) {
                 newErrors.deliveryAgentId =
-                    'Delivery agent is required when home delivery is selected';
+                    formValidationTranslation.delivery_agent_required[language];
             }
         } else if (step === 4) {
-            // Validate FAQs
             const errors: FAQError[] = [];
             const oneEmptyFaq =
                 formDataState.faqs.length === 1 &&
@@ -203,52 +205,49 @@ export default function AddProductForm() {
                     const hasQuestion = !!faq.question?.trim();
                     const hasAnswer = !!faq.answer?.trim();
 
-                    // Case: Question without answer
                     if (hasQuestion && !hasAnswer) {
                         errors.push({
                             index,
-                            message: 'Answer is required when a question exists',
+                            message: formValidationTranslation.faq_answer_required[language],
                         });
-                    }
-                    // Case: Answer without question
-                    else if (!hasQuestion && hasAnswer) {
+                    } else if (!hasQuestion && hasAnswer) {
                         errors.push({
                             index,
-                            message: 'Question is required when an answer exists',
+                            message: formValidationTranslation.faq_question_required[language],
                         });
-                    }
-                    // Case: Neither question nor answer (only allowed for first item if it's the only item)
-                    else if (!hasQuestion && !hasAnswer) {
+                    } else if (!hasQuestion && !hasAnswer) {
                         errors.push({
                             index,
-                            message: 'FAQ must have either both question and answer or neither',
+                            message: formValidationTranslation.faq_both_or_none[language],
                         });
-                    } else if (faq.question.length < 3) {
-                        errors.push({
-                            index,
-                            message: 'Question is too short, should be atleast 3 characters',
-                        });
-                    } else if (faq.answer.length < 3) {
-                        errors.push({
-                            index,
-                            message: 'Answer is too short, should be atleast 3 characters',
-                        });
+                    } else {
+                        if (faq.question.length < 3) {
+                            errors.push({
+                                index,
+                                message: formValidationTranslation.faq_question_too_short[language],
+                            });
+                        }
+                        if (faq.answer.length < 3) {
+                            errors.push({
+                                index,
+                                message: formValidationTranslation.faq_answer_too_short[language],
+                            });
+                        }
                     }
                 });
             } else {
-                // clear the faq
                 setFormDataState((prev) => ({
                     ...prev,
                     faqs: [],
                 }));
             }
+
             if (errors.length > 0) {
                 newErrors.faqs = errors.map((e) => `FAQ #${e.index + 1}: ${e.message}`).join(' | ');
             }
         } else if (step === 5) {
-            // Validate category
             if (!formDataState.category.trim()) {
-                newErrors.category = 'Product category is required';
+                newErrors.category = formValidationTranslation.product_category_required[language];
             }
         }
 
@@ -289,7 +288,7 @@ export default function AddProductForm() {
             setIsSubmitted(true);
         } catch (error) {
             setErrors({
-                submit: (error as Error).message || 'Failed to add product. Please try again.',
+                submit: (error as Error).message || 'AN_ERROR_OCCURRED',
             });
         } finally {
             setIsSubmitting(false);
@@ -328,10 +327,8 @@ export default function AddProductForm() {
                     />
                 </svg>
                 <div className={styles.headerTitle}>
-                    <div className={styles.title}>Add New Product</div>
-                    <span className={styles.subtitle}>
-                        Fill in the details to add a new product to your inventory
-                    </span>
+                    <div className={styles.title}>{t('add_product_title')}</div>
+                    <span className={styles.subtitle}>{t('add_product_subtitle')}</span>
                 </div>
             </div>
 
@@ -343,7 +340,7 @@ export default function AddProductForm() {
                         }`}
                     >
                         <div className={styles.stepNumber}>1</div>
-                        <span className={styles.stepLabel}>Basic Info</span>
+                        <span className={styles.stepLabel}>{t('basic_info')}</span>
                     </div>
                     <div className={styles.progressLine}></div>
                     <div
@@ -352,7 +349,7 @@ export default function AddProductForm() {
                         }`}
                     >
                         <div className={styles.stepNumber}>2</div>
-                        <span className={styles.stepLabel}>Delivery & Payment</span>
+                        <span className={styles.stepLabel}>{t('delivery_and_payment')}</span>
                     </div>
                     <div className={styles.progressLine}></div>
                     <div
@@ -361,7 +358,7 @@ export default function AddProductForm() {
                         }`}
                     >
                         <div className={styles.stepNumber}>3</div>
-                        <span className={styles.stepLabel}>Location</span>
+                        <span className={styles.stepLabel}>{t('location')}</span>
                     </div>
                     <div className={styles.progressLine}></div>
                     <div
@@ -370,7 +367,7 @@ export default function AddProductForm() {
                         }`}
                     >
                         <div className={styles.stepNumber}>4</div>
-                        <span className={styles.stepLabel}>Additional Info</span>
+                        <span className={styles.stepLabel}>{t('additional_info')}</span>
                     </div>
                 </div>
             </div>
@@ -421,7 +418,7 @@ export default function AddProductForm() {
                     />
                 )}
 
-                {errors.submit && <div className={styles.errorMessage}>{errors.submit}</div>}
+                {errors.submit && <div className={styles.errorMessage}>{t(errors.submit)}</div>}
                 {isSubmitting && <UploadAnimation />}
 
                 <div className={styles.formActions}>
@@ -431,7 +428,7 @@ export default function AddProductForm() {
                             className={styles.nextButton}
                             onClick={handleNextStep}
                         >
-                            {currentStep === 5 ? 'Upload Product' : 'Next'}
+                            {currentStep === 5 ? t('upload_product_button') : t('next_button')}
                         </button>
                     ) : (
                         <button
@@ -439,7 +436,7 @@ export default function AddProductForm() {
                             className={styles.submitButton}
                             disabled={isSubmitting}
                         >
-                            {isSubmitting ? 'Adding Product...' : 'Upload Product'}
+                            {isSubmitting ? `${t('adding_product_button')}...` : t('c')}
                         </button>
                     )}
 
@@ -450,7 +447,7 @@ export default function AddProductForm() {
                             onClick={handlePrevStep}
                             disabled={isSubmitting}
                         >
-                            Back
+                            {t('back_button')}
                         </button>
                     )}
                 </div>

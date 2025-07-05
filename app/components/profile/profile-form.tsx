@@ -72,7 +72,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
             setErrors(validation.errors);
             return;
         } else {
-            onSubmit(formData);
+            onSubmit(utils.cleanObject(formData));
         }
     };
 
@@ -81,7 +81,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
             <div className={styles.formGrid}>
                 <div className={styles.formGroup}>
                     <label htmlFor="name" className={styles.label}>
-                        Name <span className={styles.required}>*</span>
+                        {t('label_name')} <span className={styles.required}>*</span>
                     </label>
                     <input
                         type="text"
@@ -90,7 +90,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
                         value={formData.name}
                         onChange={handleChange}
                         className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
-                        placeholder="Enter your full name"
+                        placeholder={t('placeholder_name')}
                         disabled={isLoading}
                     />
                     {errors.name && <span className={styles.errorText}>{errors.name}</span>}
@@ -98,7 +98,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
 
                 <div className={styles.formGroup}>
                     <label htmlFor="primaryPhone" className={styles.label}>
-                        Primary Phone <span className={styles.required}>*</span>
+                        {t('label_primary_phone')} <span className={styles.required}>*</span>
                     </label>
                     <input
                         type="tel"
@@ -109,7 +109,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
                         className={`${styles.input} ${
                             errors.primaryPhone ? styles.inputError : ''
                         }`}
-                        placeholder="e.g. +1234567890"
+                        placeholder={t('placeholder_phone')}
                         disabled={isLoading}
                     />
                     {errors.primaryPhone && (
@@ -119,7 +119,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
 
                 <div className={styles.formGroup}>
                     <label htmlFor="whatsapp" className={styles.label}>
-                        WhatsApp Number <span className={styles.required}>*</span>
+                        {t('label_whatsapp')} <span className={styles.required}>*</span>
                     </label>
                     <input
                         type="tel"
@@ -128,7 +128,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
                         value={formData.whatsapp}
                         onChange={handleChange}
                         className={`${styles.input} ${errors.whatsapp ? styles.inputError : ''}`}
-                        placeholder="e.g. +1234567890"
+                        placeholder={t('placeholder_phone')}
                         disabled={isLoading}
                     />
                     {errors.whatsapp && <span className={styles.errorText}>{errors.whatsapp}</span>}
@@ -136,7 +136,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
 
                 <div className={styles.formGroup}>
                     <label htmlFor="email" className={styles.label}>
-                        Email Address
+                        {t('label_email')}
                     </label>
                     <input
                         type="email"
@@ -145,7 +145,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
                         value={formData.email}
                         onChange={handleChange}
                         className={`${styles.input} ${errors.email ? styles.inputError : ''}`}
-                        placeholder="your.email@example.com"
+                        placeholder={t('placeholder_email')}
                         disabled={isLoading}
                     />
                     {errors.email && <span className={styles.errorText}>{errors.email}</span>}
@@ -154,7 +154,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
 
             <div className={styles.formGroup}>
                 <label htmlFor="address" className={styles.label}>
-                    Address <span className={styles.required}>*</span>
+                    {t('label_address')} <span className={styles.required}>*</span>
                 </label>
                 <textarea
                     id="address"
@@ -162,7 +162,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
                     value={formData.address}
                     onChange={handleChange}
                     className={`${styles.textarea} ${errors.address ? styles.inputError : ''}`}
-                    placeholder="Enter your full address"
+                    placeholder={t('placeholder_address')}
                     rows={3}
                     disabled={isLoading}
                 ></textarea>
@@ -171,7 +171,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
 
             <div className={styles.formGroup}>
                 <label htmlFor="language" className={styles.label}>
-                    Preferred Language *
+                    {t('label_preferred_language')} <span className={styles.required}>*</span>
                 </label>
                 <select
                     id="language"
@@ -195,7 +195,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
 
             <div className={styles.formActions}>
                 <button type="submit" className={styles.submitButton} disabled={isLoading}>
-                    {isLoading ? 'Saving...' : 'Save Changes'}
+                    {isLoading ? t('saving') : t('save_changes')}
                 </button>
             </div>
         </form>

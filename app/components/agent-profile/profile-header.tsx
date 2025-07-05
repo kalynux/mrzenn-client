@@ -8,6 +8,7 @@ import styles from './profile-header.module.css';
 import Image from 'next/image';
 import { DeliveryAgent } from '../services/types/auth';
 import { useAuthStore } from '@/app/store/useAuthStore';
+import { useLanguage } from '../language-provider';
 
 // interface AgentData {
 //     name: string;
@@ -24,6 +25,7 @@ import { useAuthStore } from '@/app/store/useAuthStore';
 
 export default function ProfileHeader() {
     const { user, isLoading } = useAuthStore();
+    const { t } = useLanguage();
     const [imageError, setImageError] = useState(false);
 
     // const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -37,7 +39,7 @@ export default function ProfileHeader() {
         return (
             <div className={styles.loading}>
                 <div className={styles.spinner}></div>
-                <p>Loading profile...</p>
+                <p>{t('loading_profile_text')}</p>
             </div>
         );
     }
@@ -93,12 +95,12 @@ export default function ProfileHeader() {
                             {(user as DeliveryAgent).isVerify ? (
                                 <>
                                     <CheckCircle size={16} />
-                                    Verified
+                                    {t('verified_status')}
                                 </>
                             ) : (
                                 <>
                                     <XCircle size={16} />
-                                    Unverified
+                                    {t('unverified_status')}
                                 </>
                             )}
                         </div>
@@ -109,7 +111,7 @@ export default function ProfileHeader() {
                             user.isActive ? styles.active : styles.inactive
                         }`}
                     >
-                        {user.isActive ? 'Active' : 'Inactive'}
+                        {user.isActive ? t('active_status') : t('inactive_status')}
                     </div>
 
                     <div
@@ -120,12 +122,12 @@ export default function ProfileHeader() {
                         {(user as DeliveryAgent).isPublic ? (
                             <>
                                 <Eye size={16} />
-                                Public
+                                {t('public_status')}
                             </>
                         ) : (
                             <>
                                 <EyeOff size={16} />
-                                Private
+                                {t('private_status')}
                             </>
                         )}
                     </div>

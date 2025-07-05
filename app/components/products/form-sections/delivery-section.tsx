@@ -1,7 +1,8 @@
 'use client';
 
-import { UserPlanLimitType } from "../../services/types/plans";
-import { ProductFormDataType } from "../../services/types/products";
+import { useLanguage } from '../../language-provider';
+import { UserPlanLimitType } from '../../services/types/plans';
+import { ProductFormDataType } from '../../services/types/products';
 import styles from '../add-product-form.module.css';
 
 interface DeliverySectionProps {
@@ -17,6 +18,7 @@ export default function DeliverySection({
     errors,
     planLimit,
 }: DeliverySectionProps) {
+    const { t } = useLanguage();
     // Handle delivery method selection
     const handleDeliveryMethodChange = (method: string) => {
         const currentMethods = [...formData.deliveryMethods];
@@ -34,11 +36,11 @@ export default function DeliverySection({
 
     return (
         <div className={styles.formSection}>
-            <h2 className={styles.sectionTitle}>Delivery & Payment Options</h2>
+            <h2 className={styles.sectionTitle}>{t('delivery_payment_title')}</h2>
 
             <div className={styles.formGroup}>
                 <label className={styles.label}>
-                    Delivery Methods <span className={styles.required}>*</span>
+                    {t('delivery_methods_label')} <span className={styles.required}>*</span>
                 </label>
                 <div
                     className={`${styles.checkboxContainer} ${
@@ -54,7 +56,7 @@ export default function DeliverySection({
                             className={styles.checkbox}
                         />
                         <label htmlFor="pickup" className={styles.checkboxLabel}>
-                            Pickup
+                            {t('pickup_option')}
                         </label>
                     </div>
                     <div className={styles.checkboxGroup}>
@@ -66,18 +68,18 @@ export default function DeliverySection({
                             className={styles.checkbox}
                         />
                         <label htmlFor="home_delivery" className={styles.checkboxLabel}>
-                            Home Delivery
+                            {t('home_delivery_option')}
                         </label>
                     </div>
                 </div>
                 {errors.deliveryMethods && (
                     <span className={styles.errorText}>{errors.deliveryMethods}</span>
                 )}
-                <p className={styles.helpText}>Select at least one delivery method</p>
+                <p className={styles.helpText}>{t('delivery_methods_help')}</p>
             </div>
 
             <div className={styles.formGroup}>
-                <label className={styles.label}>Payment Options</label>
+                <label className={styles.label}>{t('payment_options_label')}</label>
                 <div className={styles.checkboxContainer}>
                     <div className={styles.checkboxGroup}>
                         <input
@@ -88,13 +90,11 @@ export default function DeliverySection({
                             className={styles.checkbox}
                         />
                         <label htmlFor="cash_payment" className={styles.checkboxLabel}>
-                            Cash Payment (Payment on Delivery)
+                            {t('cash_payment_option')}
                         </label>
                     </div>
                 </div>
-                <p className={styles.helpText}>
-                    Currently, only cash payment on delivery is supported
-                </p>
+                <p className={styles.helpText}>{t('payment_options_help')}</p>
             </div>
         </div>
     );

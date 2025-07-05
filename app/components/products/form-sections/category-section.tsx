@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import styles from './category-section.module.css';
 import { UserPlanLimitType } from '../../services/types/plans';
-import { ProductFormDataType } from "../../services/types/products";
+import { ProductFormDataType } from '../../services/types/products';
+import { useLanguage } from '../../language-provider';
 
 interface CategorySectionProps {
     formData: ProductFormDataType;
@@ -13,24 +14,44 @@ interface CategorySectionProps {
 }
 
 // Default categories with 3-8 character length
-const DEFAULT_CATEGORIES = [
-    'Tech',
-    'Fashion',
-    'Food',
-    'Books',
-    'Sports',
-    'Beauty',
-    'Home',
-    'Toys',
-    'Music',
-    'Art',
-    'Health',
-    'Auto',
-    'Garden',
-    'Pets',
-    'Office',
-    'Games',
-];
+const DEFAULT_CATEGORIES = {
+    en: [
+        'Tech',
+        'Fashion',
+        'Food',
+        'Books',
+        'Sports',
+        'Beauty',
+        'Home',
+        'Toys',
+        'Music',
+        'Art',
+        'Health',
+        'Auto',
+        'Garden',
+        'Pets',
+        'Office',
+        'Games',
+    ],
+    fr: [
+        'Technologie',
+        'Mode',
+        'Alimentation',
+        'Livres',
+        'Sports',
+        'Beauté',
+        'Maison',
+        'Jouets',
+        'Musique',
+        'Art',
+        'Santé',
+        'Auto',
+        'Jardin',
+        'Animaux',
+        'Bureau',
+        'Jeux',
+    ],
+};
 
 export default function CategorySection({
     formData,
@@ -38,6 +59,7 @@ export default function CategorySection({
     errors,
     planLimit,
 }: CategorySectionProps) {
+    const { t, language } = useLanguage();
     const [showCustomInput, setShowCustomInput] = useState(false);
     const [customCategory, setCustomCategory] = useState('');
     const [customError, setCustomError] = useState('');
@@ -56,9 +78,9 @@ export default function CategorySection({
 
         // Validate length constraints
         if (value.length < 3 && value.length > 0) {
-            setCustomError('Category must be at least 3 characters');
+            setCustomError('category_min_length_error');
         } else if (value.length > 8) {
-            setCustomError('Category must be no more than 8 characters');
+            setCustomError('category_max_length_error');
         } else {
             setCustomError('');
             if (value.length >= 3) {
@@ -93,13 +115,10 @@ export default function CategorySection({
 
     return (
         <div className={styles.categorySection}>
-            <h2 className={styles.sectionTitle}>Product Category</h2>
-            
+            <h2 className={styles.sectionTitle}>{t('product_category_title')}</h2>
+
             {/* Help Text */}
-            <div className={styles.helpText}>
-                Categories help customers discover your products more easily. It is use to make your product code. Choose an existing
-                category or create a custom one.
-            </div>
+            <div className={styles.helpText}>{t('product_category_help_text')}</div>
 
             {/* Custom Category Input */}
             {showCustomInput && (
@@ -109,7 +128,7 @@ export default function CategorySection({
                             type="text"
                             value={customCategory}
                             onChange={(e) => handleCustomCategoryChange(e.target.value)}
-                            placeholder="Enter custom category (3-8 characters)"
+                            placeholder={t('custom_category_placeholder')}
                             className={`${styles.customInput} ${
                                 customError ? styles.inputError : ''
                             }`}
@@ -118,19 +137,17 @@ export default function CategorySection({
                         />
                         <div className={styles.characterCount}>{customCategory.length}/8</div>
                     </div>
-                    {customError && <div className={styles.errorText}>{customError}</div>}
-                    <div className={styles.customInputHelp}>
-                        Create a unique category name between 3-8 characters
-                    </div>
+                    {customError && <div className={styles.errorText}>{t(customError)}</div>}
+                    <div className={styles.customInputHelp}>{t('custom_category_help')}</div>
                 </div>
             )}
 
             {/* Default Categories */}
             {!showCustomInput && (
                 <div className={styles.categoriesContainer}>
-                    <h3 className={styles.categoriesTitle}>Choose from default categories:</h3>
+                    <h3 className={styles.categoriesTitle}>{t('choose_default_category')}</h3>
                     <div className={styles.categoriesGrid}>
-                        {DEFAULT_CATEGORIES.map((category) => (
+                        {DEFAULT_CATEGORIES[language].map((category) => (
                             <button
                                 key={category}
                                 type="button"
@@ -149,7 +166,9 @@ export default function CategorySection({
             {/* Selected Category Display */}
             {formData.category && (
                 <div className={styles.selectedCategory}>
-                    <div className={styles.selectedCategoryLabel}>Selected Category:</div>
+                    <div className={styles.selectedCategoryLabel}>
+                        {t('selected_category_label')}
+                    </div>
                     <div className={styles.selectedCategoryValue}>
                         {formData.category}
                         <button
@@ -194,7 +213,7 @@ export default function CategorySection({
                             strokeLinejoin="round"
                         />
                     </svg>
-                    {showCustomInput ? "Go back" : "Create Custom Category"}
+                    {showCustomInput ? t('go_back_button') : t('create_custom_category_button')}
                 </button>
             </div>
         </div>

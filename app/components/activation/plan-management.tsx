@@ -9,8 +9,10 @@ import { PlanService } from '../services/plans.service';
 import { MyPlanType, PLAN_STATUS } from '../services/types/plans';
 import PaymentModal from '../pricing/payment-modal';
 import TransactionDropdown from './transaction-dropdown';
+import { useLanguage } from '../language-provider';
 
 export default function PlanManagement() {
+    const { t } = useLanguage();
     const [userPlan, setUserPlan] = useState<MyPlanType | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -27,28 +29,24 @@ export default function PlanManagement() {
             const planData = await planService.getMyPlans();
             setUserPlan(planData);
         } catch (err) {
-            setError(
-                err instanceof Error ? err.message : 'AN_ERROR_OCCURRED'
-            );
+            setError((err as Error).message || 'AN_ERROR_OCCURRED');
         } finally {
             setLoading(false);
         }
     }, []);
 
-    const handlePlanUpdateStatus = async (userPlanId: string, newStatus: PLAN_STATUS) => {
-        try {
-            setError(null);
+    // const handlePlanUpdateStatus = async (userPlanId: string, newStatus: PLAN_STATUS) => {
+    //     try {
+    //         setError(null);
 
-            const planService = new PlanService();
-            const planData = await planService.changePlanStatus(userPlanId, newStatus);
+    //         const planService = new PlanService();
+    //         const planData = await planService.changePlanStatus(userPlanId, newStatus);
 
-            setUserPlan((prev) => (prev && planData ? { ...prev, status: planData.status } : prev));
-        } catch (err) {
-            setError(
-                err instanceof Error ? err.message : 'AN_ERROR_OCCURRED'
-            );
-        }
-    };
+    //         setUserPlan((prev) => (prev && planData ? { ...prev, status: planData.status } : prev));
+    //     } catch (err) {
+    //         setError((err as Error).message || 'AN_ERROR_OCCURRED');
+    //     }
+    // };
 
     // const handleStatusToggle = async (userPlan: MyPlanType) => {
     //     setUpdating(true);
@@ -84,7 +82,7 @@ export default function PlanManagement() {
             <div className={styles.planManagement}>
                 <div className={styles.loadingState}>
                     <div className={styles.spinner}></div>
-                    <p>Loading plan information...</p>
+                    <p>{t('loading_plan_info')}</p>
                 </div>
             </div>
         );
@@ -94,10 +92,10 @@ export default function PlanManagement() {
         return (
             <div className={styles.errorContainer}>
                 <div className={styles.errorIcon}>⚠️</div>
-                <h3>Error Loading Plan</h3>
+                <h3>{t('error_loading_plan')}</h3>
                 <p>{error}</p>
                 <button onClick={fetchUserPlan} className={styles.retryButton}>
-                    Try Again
+                    {t('try_again')}
                 </button>
             </div>
         );
@@ -107,10 +105,10 @@ export default function PlanManagement() {
         return (
             <div className={styles.errorContainer}>
                 <div className={styles.errorIcon}>🔖</div>
-                <h3>No Active Plans</h3>
-                <p>Please select a plan</p>
+                <h3>{t('no_active_plans')}</h3>
+                <p>{t('please_select_plan')}</p>
                 <button onClick={handleChangePlan} className={styles.retryButton}>
-                    Select a plan
+                    {t('select_a_plan')}
                 </button>
             </div>
         );
@@ -119,10 +117,10 @@ export default function PlanManagement() {
     return (
         <div className={styles.planManagement}>
             <div className={styles.header}>
-                <h1 className={styles.title}>Current Plan</h1>
-                <p className={styles.subtitle}>Manage your plans</p>
+                <h1 className={styles.title}>{t('current_plan_title')}</h1>
                 {/* <div className={styles.planBadge}>{userPlan.plan_name}</div> */}
             </div>
+            <p className={styles.subtitle}>{t('manage_your_plans')}</p>
 
             <div className={styles.planContent}>
                 <PlanStatus

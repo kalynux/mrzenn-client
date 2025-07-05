@@ -4,6 +4,7 @@ import type React from 'react';
 import MessageList from './message-list';
 import styles from './conversation-item.module.css';
 import { GroupedConversations } from '../services/types/activity';
+import { useLanguage } from '../language-provider';
 
 // Types
 // interface Message {
@@ -38,46 +39,79 @@ export default function ConversationItem({
     onToggle,
     expand,
 }: ConversationItemProps) {
+    const { t, language } = useLanguage();
     // Format the timestamp for display²
     const isExpanded = expand === conversation.user.whatsapp;
-    const formatTime = (isoString: string): string => {
+    // const formatTime = (isoString: string): string => {
+    //     const date = new Date(isoString);
+    //     const now = new Date();
+    //     const diffInDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
+
+    //     if (diffInDays === 0) {
+    //         // Today - show time only
+    //         return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    //     } else if (diffInDays === 1) {
+    //         // Yesterday
+    //         return `Yesterday, ${date.toLocaleTimeString([], {
+    //             hour: '2-digit',
+    //             minute: '2-digit',
+    //         })}`;
+    //     } else if (diffInDays < 7) {
+    //         // Within a week - show day name
+    //         const days = {
+    //             en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    //             fr: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
+    //         };
+    //         return `${days[language][date.getDay()]}, ${date.toLocaleTimeString([], {
+    //             hour: '2-digit',
+    //             minute: '2-digit',
+    //         })}`;
+    //     } else {
+    //         // Older - show full date
+    //         return date.toLocaleDateString([], {
+    //             year: 'numeric',
+    //             month: 'short',
+    //             day: 'numeric',
+    //             hour: '2-digit',
+    //             minute: '2-digit',
+    //         });
+    //     }
+    // };
+    const formatTime = (isoString: string, language: 'en' | 'fr'): string => {
         const date = new Date(isoString);
         const now = new Date();
         const diffInDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
 
         if (diffInDays === 0) {
-            // Today - show time only
-            return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            // Today — show time only
+            return new Intl.DateTimeFormat(language, {
+                hour: '2-digit',
+                minute: '2-digit',
+            }).format(date);
         } else if (diffInDays === 1) {
             // Yesterday
-            return `Yesterday, ${date.toLocaleTimeString([], {
+            const time = new Intl.DateTimeFormat(language, {
                 hour: '2-digit',
                 minute: '2-digit',
-            })}`;
+            }).format(date);
+            return `${t('label_yesterday')}, ${time}`;
         } else if (diffInDays < 7) {
-            // Within a week - show day name
-            const days = [
-                'Sunday',
-                'Monday',
-                'Tuesday',
-                'Wednesday',
-                'Thursday',
-                'Friday',
-                'Saturday',
-            ];
-            return `${days[date.getDay()]}, ${date.toLocaleTimeString([], {
+            // Within a week — show weekday name
+            const weekdayFormatter = new Intl.DateTimeFormat(language, { weekday: 'long' });
+            const timeFormatter = new Intl.DateTimeFormat(language, {
                 hour: '2-digit',
                 minute: '2-digit',
-            })}`;
+            });
+            return `${weekdayFormatter.format(date)}, ${timeFormatter.format(date)}`;
         } else {
-            // Older - show full date
-            return date.toLocaleDateString([], {
+            // Older — show full date & time
+            return new Intl.DateTimeFormat(language, {
                 year: 'numeric',
                 month: 'short',
                 day: 'numeric',
                 hour: '2-digit',
                 minute: '2-digit',
-            });
+            }).format(date);
         }
     };
 
@@ -105,7 +139,9 @@ export default function ConversationItem({
                     </div>
                 </div>
                 <div className={styles.conversationMeta}>
-                    <span className={styles.timestamp}>{formatTime(conversation.timestamp)}</span>
+                    <span className={styles.timestamp}>
+                        {formatTime(conversation.timestamp, language)}
+                    </span>
                     <button
                         className={styles.whatsappButton}
                         onClick={(e) => handleWhatsAppContact(e, conversation.user.whatsapp)}
@@ -146,7 +182,7 @@ export default function ConversationItem({
                         ))
                     ) : (
                         <div className={styles.emptyState}>
-                            <p>No messages found</p>
+                            <p>{t('no_messages_found')}</p>
                         </div>
                     )}
                 </div>

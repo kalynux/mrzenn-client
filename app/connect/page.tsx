@@ -60,7 +60,7 @@ export default function ConnectPage() {
             );
             setRedirectPath(null);
         }
-    }, [isAuthenticated, router, user, redirectPath]);
+    }, [isAuthenticated, router, user, redirectPath, role, setRedirectPath]);
 
     if (isLoading) {
         return (

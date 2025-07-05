@@ -11,8 +11,9 @@ interface ErrorPopupProps {
 }
 
 export default function ErrorPopup({ isOpen, onClose, errorMessage, onRetry }: ErrorPopupProps) {
-    if (!isOpen) return null;
     const { t } = useLanguage();
+    
+    if (!isOpen) return null;
 
     const handleRetry = () => {
         onClose();

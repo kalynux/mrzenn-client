@@ -10,6 +10,7 @@ import { useLanguage } from '../language-provider';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import PaymentConfirmationModal from './payment-confirmation-modal';
 import { PlanService } from '../services/plans.service';
+import { formValidationTranslation } from '@/app/data/translation';
 
 interface PaymentModalProps {
     plan: PlanType;
@@ -18,7 +19,7 @@ interface PaymentModalProps {
 
 export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
     const isAutoPlan = plan.type === 'AUTO';
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const { user } = useAuthStore();
     const [formData, setFormData] = useState({
         paymentType: 'MOBILE' as 'MOMO' | 'OM' | 'MOBILE',
@@ -32,27 +33,26 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
     const [showConfirmation, setShowConfirmation] = useState(false);
     const [transactionData, setTransactionData] = useState<any>(null);
     const [isTrial, setIsTrial] = useState(false);
-    const { language } = useLanguage();
 
     const validateForm = () => {
         const newErrors: Record<string, string> = {};
 
         if (!formData.name.trim()) {
-            newErrors.name = 'Name is required';
+            newErrors.name = formValidationTranslation.name_required[language];
         }
 
         if (!formData.phone.trim()) {
-            newErrors.phone = 'Phone number is required';
+            newErrors.phone = formValidationTranslation.primary_phone_required[language];
         } else if (!/^\+?[1-9]\d{1,14}$/.test(formData.phone.replace(/\s/g, ''))) {
-            newErrors.phone = 'Invalid phone number format';
+            newErrors.phone = formValidationTranslation.phone_invalid[language];
         }
 
         if (formData.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-            newErrors.email = 'Invalid email format';
+            newErrors.email = formValidationTranslation.email_invalid[language];
         }
 
         if (formData.amount <= 999) {
-            newErrors.amount = 'A valid payment amount is required (minimum 1000)';
+            newErrors.amount = formValidationTranslation.payment_amount_min[language];
         }
 
         setErrors(newErrors);
@@ -76,7 +76,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                 phone: formData.phone,
                 name: formData.name,
                 // currency: plan.currency,
-                reason: `Payment for ${plan.name} plan`,
+                reason: t('payment_for_plan').replace('{{plan.name}}', plan.name),
                 email: formData.email || undefined,
             },
         };
@@ -90,7 +90,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
             });
             setShowConfirmation(true);
         } catch (error) {
-            alert((error as Error).message || 'Payment failed. Please try again.');
+            alert((error as Error).message || t('AN_ERROR_OCCURRED'));
         } finally {
             setLoading(false);
         }
@@ -105,22 +105,28 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                 setIsTrial(true);
                 const data = await planService.startFreeTrial(plan._id);
                 if (data) {
+                    let endDateText = '';
+                    if (data.end_date) {
+                        endDateText = t('free_trial_end_date').replace(
+                            '{{end_date}}',
+                            String(data.end_date)
+                        );
+                    }
+
                     alert(
-                        `Your Free-Trial to ZENN-${
-                            data.plan_type
-                        } has successfully been activated!${
-                            data.end_date ? ' - End: ' + data.end_date : ''
-                        }`
+                        t('free_trial_activated')
+                            .replace('{{plan_type}}', data.plan_type)
+                            .replace('{{end_date}}', endDateText)
                     );
                     return onClose(true);
                 }
             }
         } catch (error) {
-            alert((error as Error).message || 'An error occured while subcribing. Try again');
+            alert((error as Error).message || t('AN_ERROR_OCCURRED'));
         } finally {
             setLoading(false);
         }
-    }, [onClose, plan._id]);
+    }, [onClose, plan._id, t]);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const { name, value } = e.target;
@@ -158,7 +164,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
         >
             <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.modalHeader}>
-                    <h2>Payment Information</h2>
+                    <h2>{t('payment_information_title')}</h2>
                     <button
                         className={styles.closeButton}
                         onClick={() => !loading && !showConfirmation && onClose()}
@@ -182,7 +188,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
 
                 <form onSubmit={handleSubmit} className={styles.paymentForm}>
                     {/* <div className={styles.formGroup}>
-                        <label htmlFor="paymentType">Payment Method</label>
+                        <label htmlFor="paymentType">{t('label_payment_method')}</label>
                         <select
                             id="paymentType"
                             name="paymentType"
@@ -190,14 +196,14 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                             onChange={handleInputChange}
                             className={styles.formControl}
                         >
-                            <option value="MOMO">Mobile Money (MOMO)</option>
-                            <option value="OM">Orange Money (OM)</option>
-                            <option value="MOBILE">Mobile Payment</option>
+                            <option value="MOMO">{t('option_momo')}</option>
+                            <option value="OM">{t('option_om')}</option>
+                            <option value="MOBILE">{t('option_mobile_payment')}</option>
                         </select>
                     </div> */}
 
                     <div className={styles.formGroup}>
-                        <label htmlFor="name">Full Name *</label>
+                        <label htmlFor="name">{t('label_full_name')} *</label>
                         <input
                             type="text"
                             id="name"
@@ -205,13 +211,13 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                             value={formData.name}
                             onChange={handleInputChange}
                             className={`${styles.formControl} ${errors.name ? styles.error : ''}`}
-                            placeholder="Enter your full name"
+                            placeholder={t('placeholder_full_name')}
                         />
                         {errors.name && <span className={styles.errorText}>{errors.name}</span>}
                     </div>
 
                     <div className={styles.formGroup}>
-                        <label htmlFor="phone">Phone Number *</label>
+                        <label htmlFor="phone">{t('label_phone_number')} *</label>
                         <input
                             type="tel"
                             id="phone"
@@ -219,13 +225,13 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                             value={formData.phone}
                             onChange={handleInputChange}
                             className={`${styles.formControl} ${errors.phone ? styles.error : ''}`}
-                            placeholder="+237 6XX XXX XXX"
+                            placeholder={t('placeholder_phone')}
                         />
                         {errors.phone && <span className={styles.errorText}>{errors.phone}</span>}
                     </div>
 
                     <div className={styles.formGroup}>
-                        <label htmlFor="email">Email (Optional)</label>
+                        <label htmlFor="email">{t('label_email_optional')}</label>
                         <input
                             type="email"
                             id="email"
@@ -233,14 +239,16 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                             value={formData.email}
                             onChange={handleInputChange}
                             className={`${styles.formControl} ${errors.email ? styles.error : ''}`}
-                            placeholder="your.email@example.com"
+                            placeholder={t('placeholder_email')}
                         />
                         {errors.email && <span className={styles.errorText}>{errors.email}</span>}
                     </div>
 
                     {isAutoPlan && !isTrial && (
                         <div className={styles.formGroup}>
-                            <label htmlFor="amount">Amount ({plan.currency || 'FCFA'}) *</label>
+                            <label htmlFor="amount">
+                                {t('label_amount')} ({plan.currency || 'FCFA'}) *
+                            </label>
                             <input
                                 type="number"
                                 id="amount"
@@ -267,10 +275,14 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                             className={styles.cancelButton}
                             disabled={loading}
                         >
-                            Cancel
+                            {t('button_cancel')}
                         </button>
                         <button type="submit" className={styles.submitButton} disabled={loading}>
-                            {loading ? 'Processing...' : isTrial ? 'Subscribe' : 'Process Payment'}
+                            {loading
+                                ? t('button_processing')
+                                : isTrial
+                                ? t('button_subscribe')
+                                : t('button_process_payment')}
                         </button>
                     </div>
                 </form>

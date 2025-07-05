@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import styles from './profile-header.module.css';
+import { useLanguage } from '../language-provider';
 
 interface ProfileHeaderProps {
     name: string;
@@ -9,6 +10,7 @@ interface ProfileHeaderProps {
 }
 
 export default function ProfileHeader({ name, role, isActive, profileImage }: ProfileHeaderProps) {
+    const { t } = useLanguage();
     return (
         <div className={styles.profileHeader}>
             <div className={styles.profileImageContainer}>
@@ -32,7 +34,7 @@ export default function ProfileHeader({ name, role, isActive, profileImage }: Pr
                             isActive ? styles.active : styles.inactive
                         }`}
                     >
-                        {isActive ? 'Active' : 'Inactive'}
+                        {isActive ? t('active_status') : t('inactive_status')}
                     </span>
                     <span className={styles.profileRole}>{role}</span>
                 </div>

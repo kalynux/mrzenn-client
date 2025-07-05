@@ -26,7 +26,7 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
     const [copied, setCopied] = useState<boolean>(false);
     const [updateError, setUpdateError] = useState<string | null>(null);
     const [retryFunc, setRetryFunc] = useState<'status' | 'delivery' | 'delete' | null>(null);
-    const { language } = useLanguage();
+    const { t, language } = useLanguage();
 
     // Close dropdown when clicking outside
     useEffect(() => {
@@ -61,9 +61,7 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                 onUpdate(productData._id, { isAvailable: productData.isAvailable });
             }
         } catch (error) {
-            setUpdateError(
-                (error as Error).message || 'Failed to load products. Please try again later.'
-            );
+            setUpdateError((error as Error).message || 'AN_ERROR_OCCURRED');
         } finally {
             setUpdating(false);
         }
@@ -84,9 +82,7 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                 onUpdate(productData._id, { hasDeliveryFee: productData.hasDeliveryFee });
             }
         } catch (error) {
-            setUpdateError(
-                (error as Error).message || 'Failed to load products. Please try again later.'
-            );
+            setUpdateError((error as Error).message || 'AN_ERROR_OCCURRED');
         } finally {
             setUpdating(false);
         }
@@ -105,9 +101,7 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
 
             onDelete(product._id);
         } catch (error) {
-            setUpdateError(
-                (error as Error).message || 'Failed to load products. Please try again later.'
-            );
+            setUpdateError((error as Error).message || 'AN_ERROR_OCCURRED');
         } finally {
             setUpdating(false);
             cancelDelete();
@@ -134,9 +128,7 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
             navigator.clipboard.writeText(linkText);
             setCopied(true);
         } catch (error) {
-            setUpdateError(
-                (error as Error).message || 'Failed to copy to clipboard. Please try again'
-            );
+            setUpdateError((error as Error).message || 'FAILED_TO_COPY_TO_CLIPBOARD');
         }
     };
 
@@ -151,13 +143,13 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
             {updating ? (
                 <div className={styles.loadingContainer}>
                     <div className={styles.loadingSpinner}></div>
-                    <p>Updating product...</p>
+                    <p>{t('updating_product_text')}</p>
                 </div>
             ) : updateError ? (
                 <div className={styles.errorContainer}>
-                    <p className={styles.errorMessage}>{updateError}</p>
+                    <p className={styles.errorMessage}>{t(updateError)}</p>
                     <button className={styles.retryButton} onClick={onRetry}>
-                        Retry
+                        {t('retry')}
                     </button>
                 </div>
             ) : (
@@ -170,12 +162,11 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                             }`}
                         >
                             <span
-                                // style={{ fontSize: 'larger' }}
                                 className={`${styles.badge} ${
                                     product.isActive ? styles.active : styles.inactive
                                 }`}
                             >
-                                {product.isActive ? 'Active' : 'Inactive'}
+                                {product.isActive ? t('active_status') : t('inactive_status')}
                             </span>
                         </div>
                         <div
@@ -183,7 +174,9 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                                 product.isAvailable ? styles.active : styles.inactive
                             }`}
                         >
-                            {product.isAvailable ? 'Available' : 'Not Available'}
+                            {product.isAvailable
+                                ? t('available_status')
+                                : t('not_available_status')}
                         </div>
                     </div>
                     {/* Product Image */}
@@ -282,13 +275,13 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                                             <div className={styles.dropdownText}>
                                                 <span>
                                                     {product.isAvailable
-                                                        ? 'Deactivate'
-                                                        : 'Activate'}
+                                                        ? t('deactivate_action')
+                                                        : t('activate_action')}
                                                 </span>
                                                 <span className={styles.dropdownDescription}>
                                                     {product.isAvailable
-                                                        ? 'Hide product from customers'
-                                                        : 'Make product visible to customers'}
+                                                        ? t('deactivate_description')
+                                                        : t('activate_description')}
                                                 </span>
                                             </div>
                                         </button>
@@ -331,11 +324,11 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                                                 )}
                                             </span>
                                             <div className={styles.dropdownText}>
-                                                <span>Free Delivery</span>
+                                                <span>{t('free_delivery_text')}</span>
                                                 <span className={styles.dropdownDescription}>
                                                     {product.hasDeliveryFee
-                                                        ? 'Disable free delivery'
-                                                        : 'Enable free delivery for this product'}
+                                                        ? t('disable_free_delivery')
+                                                        : t('enable_free_delivery')}
                                                 </span>
                                             </div>
                                         </button>
@@ -359,9 +352,9 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                                                 </svg>
                                             </span>
                                             <div className={styles.dropdownText}>
-                                                <span>Delete</span>
+                                                <span>{t('delete_action')}</span>
                                                 <span className={styles.dropdownDescription}>
-                                                    Remove this product permanently
+                                                    {t('delete_description')}
                                                 </span>
                                             </div>
                                         </button>
@@ -370,7 +363,9 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                             </div>
                         </div>
                         <div className={styles.productHeader}>
-                            <p className={styles.productCode}>Code: {product.product_code}</p>
+                            <p className={styles.productCode}>
+                                {t('code')}: {product.product_code}
+                            </p>
                             <button
                                 className={styles.optionsButton}
                                 onClick={copyLinkToWhatsapp}
@@ -450,7 +445,7 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                                             strokeLinejoin="round"
                                         />
                                     </svg>
-                                    <span>Free Delivery</span>
+                                    <span>{t('free_delivery_text')}</span>
                                 </div>
                             )}
                         </div>
@@ -465,24 +460,30 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                             href={`/dashboard/products/${product._id}`}
                             className={styles.viewDetailsButton}
                         >
-                            View Details
+                            {t('view_details')}
                         </Link>
                     </div>
                     {/* Delete Confirmation Modal */}
                     {showDeleteConfirm && (
                         <div className={styles.modalOverlay}>
                             <div className={styles.modal} ref={deleteModalRef}>
-                                <h4 className={styles.modalTitle}>Delete Product</h4>
-                                <p className={styles.modalText}>
-                                    Are you sure you want to delete <strong>{product.name}</strong>?
-                                    This action cannot be undone.
-                                </p>
+                                <h4 className={styles.modalTitle}>{t('delete_product_title')}</h4>
+                                <p
+                                    className={styles.modalText}
+                                    dangerouslySetInnerHTML={{
+                                        __html:
+                                            t('delete_confirmation_message').replace(
+                                                '{{productName}}',
+                                                product.name
+                                            ) || '',
+                                    }}
+                                ></p>
                                 <div className={styles.modalActions}>
                                     <button className={styles.cancelButton} onClick={cancelDelete}>
-                                        Cancel
+                                        {t('cancel_button')}
                                     </button>
                                     <button className={styles.deleteButton} onClick={confirmDelete}>
-                                        Delete
+                                        {t('delete_button')}
                                     </button>
                                 </div>
                             </div>

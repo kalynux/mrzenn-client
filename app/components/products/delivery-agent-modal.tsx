@@ -5,6 +5,7 @@ import styles from './delivery-agent-modal.module.css';
 import { AuthService } from '../services/auth.service';
 import { AgentType } from '../services/types/auth';
 import utils from '../services/utils.service';
+import { useLanguage } from '../language-provider';
 
 // interface DeliveryAgent {
 //     id: string;
@@ -19,6 +20,7 @@ interface DeliveryAgentModalProps {
 }
 
 export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentModalProps) {
+    const { t } = useLanguage();
     const [searchTerm, setSearchTerm] = useState('');
     const [deliveryAgents, setDeliveryAgents] = useState<AgentType[] | []>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -33,7 +35,7 @@ export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentM
                 setDeliveryAgents(agents || []);
             }
         } catch (error) {
-            setHasError((error as Error).message || 'Failed to get the list of agents');
+            setHasError((error as Error).message || 'AN_ERROR_OCCURRED');
         } finally {
             setIsLoading(false);
         }
@@ -72,7 +74,7 @@ export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentM
                     <input
                         type="text"
                         className={styles.searchInput}
-                        placeholder="Search by name or region..."
+                        placeholder={t('search_placeholder')}
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -82,17 +84,17 @@ export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentM
                     {isLoading ? (
                         <div className={styles.loadingContainer}>
                             <div className={styles.loadingSpinner}></div>
-                            <p>Loading agents...</p>
+                            <p>{t('loading_agents')}</p>
                         </div>
                     ) : hasError ? (
                         <div className={styles.errorContainer}>
-                            <p className={styles.errorMessage}>{hasError}</p>
+                            <p className={styles.errorMessage}>{t(hasError)}</p>
                             <button className={styles.retryButton} onClick={fetchDeliveryAgent}>
-                                Retry
+                                {t('retry_button')}
                             </button>
                         </div>
                     ) : filteredAgents.length === 0 ? (
-                        <div className={styles.noResults}>No delivery agents found</div>
+                        <div className={styles.noResults}>{t('no_agents_found')}</div>
                     ) : (
                         filteredAgents.map((agent) => (
                             <div
@@ -103,13 +105,13 @@ export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentM
                                 <div className={styles.agentInfo}>
                                     <span className={styles.agentName}>{agent.name}</span>
                                     <span className={styles.agentData}>
-                                        {agent.language === 'fr' ? 'French' : 'English'} | Standard:{' '}
+                                        {agent.language === 'fr' ? t('french') : t('english')} |{' '}
+                                        {t('standard')}:{' '}
                                         {utils.formatCurrency(agent.delivery_fee.standard)}{' '}
                                         {agent.delivery_fee.express &&
-                                            `|
-                                        Express: ${utils.formatCurrency(
-                                            agent.delivery_fee.express
-                                        )}`}
+                                            `| ${t('express')}: ${utils.formatCurrency(
+                                                agent.delivery_fee.express
+                                            )}`}
                                     </span>
                                     <div className={styles.agentRegions}>
                                         {agent.region.map((region) => (
@@ -119,7 +121,9 @@ export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentM
                                         ))}
                                     </div>
                                 </div>
-                                <button className={styles.selectButton}>Select</button>
+                                <button className={styles.selectButton}>
+                                    {t('select_button')}
+                                </button>
                             </div>
                         ))
                     )}

@@ -7,6 +7,7 @@ import { ChevronDown, ChevronUp, Save, X } from 'lucide-react';
 import styles from './profile-forms.module.css';
 import { DeliveryAgent, UpdateUser, User } from '../services/types/auth';
 import { useAuthStore } from '@/app/store/useAuthStore';
+import { useLanguage } from '../language-provider';
 
 // interface BasicInfoData {
 //   name: string
@@ -23,9 +24,10 @@ interface BasicInfoFormProps {
 }
 
 export default function BasicInfoForm({ data, isActive, onToggle }: BasicInfoFormProps) {
+    const { update, isLoading } = useAuthStore();
+    const { t } = useLanguage();
     const [isEditing, setIsEditing] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const { update, isLoading } = useAuthStore();
     const [formData, setFormData] = useState<DeliveryAgent>(data);
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -35,11 +37,7 @@ export default function BasicInfoForm({ data, isActive, onToggle }: BasicInfoFor
         const { error } = await update(formData);
 
         if (error) {
-            setErrorMessage(
-                typeof error === 'string' && error
-                    ? error
-                    : 'Failed to update profile. Please try again.'
-            );
+            setErrorMessage(typeof error === 'string' && error ? error : 'AN_ERROR_OCCURRED');
         } else {
             setIsEditing(false);
         }
@@ -54,12 +52,12 @@ export default function BasicInfoForm({ data, isActive, onToggle }: BasicInfoFor
     return (
         <div className={styles.formSection}>
             <div className={styles.sectionHeader} onClick={onToggle}>
-                <h3 className={styles.sectionTitle}>Basic Information</h3>
+                <h3 className={styles.sectionTitle}>{t('basic_information_title')}</h3>
                 {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
             </div>
             {errorMessage && (
                 <div className={styles.errorMessage}>
-                    <span>{errorMessage}</span>
+                    <span>{t(errorMessage)}</span>
                 </div>
             )}
             {isActive && (
@@ -67,7 +65,7 @@ export default function BasicInfoForm({ data, isActive, onToggle }: BasicInfoFor
                     <form onSubmit={handleSubmit} className={styles.form}>
                         <div className={styles.formGrid}>
                             <div className={styles.formGroup}>
-                                <label className={styles.label}>Full Name *</label>
+                                <label className={styles.label}>{t('full_name_label')} *</label>
                                 <input
                                     type="text"
                                     value={formData.name}
@@ -81,7 +79,7 @@ export default function BasicInfoForm({ data, isActive, onToggle }: BasicInfoFor
                             </div>
 
                             <div className={styles.formGroup}>
-                                <label className={styles.label}>Email</label>
+                                <label className={styles.label}>{t('email_label')}</label>
                                 <input
                                     type="email"
                                     value={formData.email}
@@ -95,19 +93,17 @@ export default function BasicInfoForm({ data, isActive, onToggle }: BasicInfoFor
                         </div>
                         <div className={styles.formGrid}>
                             <div className={styles.formGroup}>
-                                <label className={styles.label}>Agent Code</label>
+                                <label className={styles.label}>{t('agent_code_label')}</label>
                                 <input
                                     type="text"
                                     value={formData.agent_code}
                                     disabled
                                     className={`${styles.input} ${styles.disabled}`}
                                 />
-                                <small className={styles.helpText}>
-                                    Agent code cannot be changed
-                                </small>
+                                <small className={styles.helpText}>{t('agent_code_help')}</small>
                             </div>
                             <div className={styles.formGroup}>
-                                <label className={styles.label}>Language *</label>
+                                <label className={styles.label}>{t('language_label')} *</label>
                                 <select
                                     value={formData.language}
                                     onChange={(e) =>
@@ -133,7 +129,7 @@ export default function BasicInfoForm({ data, isActive, onToggle }: BasicInfoFor
                                     onClick={() => setIsEditing(true)}
                                     className={styles.editButton}
                                 >
-                                    Edit Information
+                                    {t('edit_button')}
                                 </button>
                             ) : (
                                 <div className={styles.actionButtons}>
@@ -143,7 +139,7 @@ export default function BasicInfoForm({ data, isActive, onToggle }: BasicInfoFor
                                         className={styles.saveButton}
                                     >
                                         <Save size={16} />
-                                        {isLoading ? 'Saving...' : 'Save Changes'}
+                                        {isLoading ? `${t('saving_text')}...` : t('save_button')}
                                     </button>
                                     <button
                                         type="button"
@@ -151,7 +147,7 @@ export default function BasicInfoForm({ data, isActive, onToggle }: BasicInfoFor
                                         className={styles.cancelButton}
                                     >
                                         <X size={16} />
-                                        Cancel
+                                        {t('cancel_button')}
                                     </button>
                                 </div>
                             )}

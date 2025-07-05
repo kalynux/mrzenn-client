@@ -7,7 +7,8 @@ import { UserPlanLimitType } from '../../services/types/plans';
 import { AuthService } from '../../services/auth.service';
 import { africanCountries, cameroonRegions } from '../../constants/countries.constant';
 import { AgentType } from '../../services/types/auth';
-import { ProductFormDataType } from "../../services/types/products";
+import { ProductFormDataType } from '../../services/types/products';
+import { useLanguage } from '../../language-provider';
 
 interface LocationSectionProps {
     formData: ProductFormDataType;
@@ -22,6 +23,7 @@ export default function LocationSection({
     errors,
     planLimit,
 }: LocationSectionProps) {
+    const { t } = useLanguage();
     const [showAgentModal, setShowAgentModal] = useState(false);
     const [agentSearchCode, setAgentSearchCode] = useState('');
     const [agentSearchError, setAgentSearchError] = useState('');
@@ -53,7 +55,7 @@ export default function LocationSection({
             }
 
             if (agentSearchCode.trim().length < 6 || agentSearchCode.trim().length > 6) {
-                setAgentSearchError('An agent code has 6 character');
+                setAgentSearchError('agent_code_length_info');
                 return;
             }
 
@@ -66,14 +68,10 @@ export default function LocationSection({
                 onChange('deliveryAgentRegion', agentData.region);
                 setAgentSearchCode('');
             } else {
-                setAgentSearchError(
-                    'Delivery agent not found. Try another code or select from the list.'
-                );
+                setAgentSearchError('delivery_agent_not_found');
             }
         } catch (error) {
-            setAgentSearchError(
-                (error as Error).message || 'Failed to get the agent. Please try again later'
-            );
+            setAgentSearchError((error as Error).message || 'AN_ERROR_OCCURRED');
         } finally {
             setSearching(false);
         }
@@ -90,11 +88,11 @@ export default function LocationSection({
 
     return (
         <div className={styles.formSection}>
-            <h2 className={styles.sectionTitle}>Location Information</h2>
+            <h2 className={styles.sectionTitle}>{t('location_info_title')}</h2>
 
             <div className={styles.formGroup}>
                 <label htmlFor="country" className={styles.label}>
-                    Country <span className={styles.required}>*</span>
+                    {t('country_label')} <span className={styles.required}>*</span>
                 </label>
                 <select
                     id="country"
@@ -109,12 +107,12 @@ export default function LocationSection({
                         </option>
                     ))}
                 </select>
-                <p className={styles.helpText}>Currently, only Cameroon is supported</p>
+                <p className={styles.helpText}>{t('country_help_text')}</p>
             </div>
 
             <div className={styles.formGroup}>
                 <label className={styles.label}>
-                    Regions <span className={styles.required}>*</span>
+                    {t('regions_label')} <span className={styles.required}>*</span>
                 </label>
                 <div className={`${styles.checkboxGrid} ${errors.region ? styles.inputError : ''}`}>
                     {cameroonRegions.map((region) => (
@@ -133,15 +131,13 @@ export default function LocationSection({
                     ))}
                 </div>
                 {errors.region && <span className={styles.errorText}>{errors.region}</span>}
-                <p className={styles.helpText}>
-                    Select all regions where this product is available
-                </p>
+                <p className={styles.helpText}>{t('regions_help_text')}</p>
             </div>
 
             {formData.deliveryMethods.includes('pickup') && (
                 <div className={styles.formGroup}>
                     <label htmlFor="pickupAddress" className={styles.label}>
-                        Pickup Address <span className={styles.required}>*</span>
+                        {t('pickup_address_label')} <span className={styles.required}>*</span>
                     </label>
                     <textarea
                         id="pickupAddress"
@@ -150,7 +146,7 @@ export default function LocationSection({
                         }`}
                         value={formData.pickupAddress}
                         onChange={(e) => onChange('pickupAddress', e.target.value)}
-                        placeholder="Enter the address where customers can pick up the product"
+                        placeholder={t('pickup_address_placeholder')}
                         rows={3}
                     ></textarea>
                     {errors.pickupAddress && (
@@ -162,7 +158,7 @@ export default function LocationSection({
             {formData.deliveryMethods.includes('home_delivery') && (
                 <div className={styles.formGroup}>
                     <label htmlFor="deliveryAgentId" className={styles.label}>
-                        Delivery Agent <span className={styles.required}>*</span>
+                        {t('delivery_agent_label')} <span className={styles.required}>*</span>
                     </label>
                     <div className={styles.inputGroup}>
                         <input
@@ -173,7 +169,7 @@ export default function LocationSection({
                             }`}
                             value={agentSearchCode}
                             onChange={(e) => setAgentSearchCode(e.target.value)}
-                            placeholder="Enter delivery agent code"
+                            placeholder={t('delivery_agent_placeholder')}
                         />
                         <button
                             type="button"
@@ -183,14 +179,14 @@ export default function LocationSection({
                             {searching ? (
                                 <div className={styles.loadingSpinner}></div>
                             ) : agentSearchCode.trim() ? (
-                                'Search'
+                                t('search_button')
                             ) : (
-                                'Add Agent'
+                                t('add_agent_button')
                             )}
                         </button>
                     </div>
                     {agentSearchError && (
-                        <span className={styles.errorText}>{agentSearchError}</span>
+                        <span className={styles.errorText}>{t(agentSearchError)}</span>
                     )}
                     {errors.deliveryAgentId && (
                         <span className={styles.errorText}>{errors.deliveryAgentId}</span>

@@ -22,39 +22,9 @@ import { ProductService } from '../services/product.service';
 import { UploadAnimation } from './utils/upload-animation';
 import utils from '../services/utils.service';
 import { useAuthStore } from '@/app/store/useAuthStore';
-import PlanSubscriptionModal from "./plan-subscription-modal";
-
-// Define the form data structure for editing
-// export interface UpdateProductType {
-//     name: string;
-//     price: string;
-//     description: string;
-//     isAvailable: boolean;
-//     hasDeliveryFee: boolean;
-//     image: File | null;
-//     currentImage: string;
-//     galleryImages: File[];
-//     currentGalleryImages: string[];
-//     delivery: {
-//         pickup: boolean;
-//         pickupAddress: string;
-//         homeDelivery: boolean;
-//         deliveryAgentId: string;
-//         deliveryAgentName: string;
-//     };
-//     payment: {
-//         cash: boolean;
-//         bankTransfer: boolean;
-//         mobileMoney: boolean;
-//     };
-//     country: string;
-//     region: string[];
-//     faqs: {
-//         question: string;
-//         answer: string;
-//         id?: string;
-//     }[];
-// }
+import PlanSubscriptionModal from './plan-subscription-modal';
+import { useLanguage } from '../language-provider';
+import { formValidationTranslation } from '@/app/data/translation';
 
 interface EditProductFormProps {
     product: ProductType;
@@ -108,6 +78,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
 
     const { getPlan } = useUserPlanStore();
     const { user } = useAuthStore();
+    const { t, language } = useLanguage();
 
     const fetchUserPlan = useCallback(async () => {
         const userPlan = await getPlan();
@@ -168,47 +139,47 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
         const newErrors: Record<string, string> = {};
 
         if (step === 1) {
-            // Validate basic info
             if (!(formData.name || '').trim()) {
-                newErrors.name = 'Product name is required';
+                newErrors.name = formValidationTranslation.product_name_required[language];
             }
 
-            if ((formData.price || 0) < 9) {
-                newErrors.price = 'Please enter a valid price. (Should not be less than 10)';
+            if ((formData.price || 0) < 10) {
+                newErrors.price = formValidationTranslation.price_min[language];
             }
 
             if (!formData.imagePreview && !formData.image) {
-                newErrors.image = 'Main product image is required';
+                newErrors.image = formValidationTranslation.image_required[language];
             }
 
             if (!(formData.description || '').trim()) {
-                newErrors.description = 'Product description is required';
+                newErrors.description =
+                    formValidationTranslation.product_description_required[language];
             } else if ((formData.description?.length || 0) < 10) {
                 newErrors.description =
-                    'Product description is too short, should be atleast 10 characters';
+                    formValidationTranslation.product_description_too_short[language];
             }
         } else if (step === 2) {
-            // Validate delivery and payment
             if ((formData.deliveryMethods?.length || 0) === 0) {
-                newErrors.deliveryMethods = 'At least one delivery method must be selected';
+                newErrors.deliveryMethods =
+                    formValidationTranslation.delivery_method_required[language];
             }
         } else if (step === 3) {
-            // Validate location
             if ((formData.region?.length || 0) === 0) {
-                newErrors.region = 'At least one region must be selected';
+                newErrors.region = formValidationTranslation.region_required[language];
             }
 
             if (
                 (formData.deliveryMethods?.includes('pickup') || false) &&
                 !(formData.pickupAddress || '').trim()
             ) {
-                newErrors.pickupAddress = 'Pickup address is required when pickup is selected';
+                newErrors.pickupAddress =
+                    formValidationTranslation.pickup_address_required[language];
             } else if (
                 (formData.deliveryMethods?.includes('pickup') || false) &&
                 (formData.pickupAddress?.length || 0) < 10
             ) {
                 newErrors.pickupAddress =
-                    'Pickup address is too short, should be atleast 10 characters';
+                    formValidationTranslation.pickup_address_too_short[language];
             }
 
             if (
@@ -216,18 +187,17 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                 !(formData.deliveryAgentId || '').trim()
             ) {
                 newErrors.deliveryAgentId =
-                    'Delivery agent is required when home delivery is selected';
+                    formValidationTranslation.delivery_agent_required[language];
             }
         } else if (step === 4) {
-            // Validate FAQs
             (formData.faqs || []).forEach((faq, index) => {
                 if ((faq.question || '').trim() && !(faq.answer || '').trim()) {
                     newErrors[`faqs[${index}].answer`] =
-                        'Answer is required when question is provided';
+                        formValidationTranslation.faq_answer_required[language];
                 }
                 if (!(faq.question || '').trim() && (faq.answer || '').trim()) {
                     newErrors[`faqs[${index}].question`] =
-                        'Question is required when answer is provided';
+                        formValidationTranslation.faq_question_required[language];
                 }
             });
         } else if (step === 5) {
@@ -272,7 +242,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
             );
 
             // Show success message
-            setSuccessMessage('Product updated successfully!');
+            setSuccessMessage('product_updated_successfully');
 
             // Reset form state
             setHasChanges(false);
@@ -282,9 +252,8 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                 onSuccess();
             }, 1500);
         } catch (error) {
-            console.error('Error updating product:', error);
             setErrors({
-                submit: (error as Error).message || 'Failed to update product. Please try again.',
+                submit: (error as Error).message || 'AN_ERROR_OCCURRED',
             });
         } finally {
             setIsSubmitting(false);
@@ -297,15 +266,15 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
         <div className={styles.editProductContainer}>
             <div className={styles.header}>
                 <div className={styles.titleContainer}>
-                    <h1 className={styles.title}>Edit Product</h1>
+                    <h1 className={styles.title}>{t('edit_product')}</h1>
                     <span className={styles.productCode}>{product.product_code}</span>
                 </div>
                 <div className={styles.breadcrumbs}>
-                    <Link href="/dashboard/products">Products</Link>
+                    <Link href="/dashboard/products">{t('products')}</Link>
                     <span className={styles.breadcrumbSeparator}>/</span>
                     <Link href={`/dashboard/products/${product._id}`}>{product.name}</Link>
                     <span className={styles.breadcrumbSeparator}>/</span>
-                    <span className={styles.currentPage}>Edit</span>
+                    <span className={styles.currentPage}>{t('edit')}</span>
                 </div>
             </div>
 
@@ -317,7 +286,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                         }`}
                     >
                         <div className={styles.stepNumber}>1</div>
-                        <span className={styles.stepLabel}>Basic Info</span>
+                        <span className={styles.stepLabel}>{t('step_basic_info')}</span>
                     </div>
                     <div className={styles.progressLine}></div>
                     <div
@@ -326,7 +295,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                         }`}
                     >
                         <div className={styles.stepNumber}>2</div>
-                        <span className={styles.stepLabel}>Delivery & Payment</span>
+                        <span className={styles.stepLabel}>{t('step_delivery_payment')}</span>
                     </div>
                     <div className={styles.progressLine}></div>
                     <div
@@ -335,7 +304,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                         }`}
                     >
                         <div className={styles.stepNumber}>3</div>
-                        <span className={styles.stepLabel}>Location</span>
+                        <span className={styles.stepLabel}>{t('step_location')}</span>
                     </div>
                     <div className={styles.progressLine}></div>
                     <div
@@ -344,7 +313,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                         }`}
                     >
                         <div className={styles.stepNumber}>4</div>
-                        <span className={styles.stepLabel}>Additional Info</span>
+                        <span className={styles.stepLabel}>{t('step_additional_info')}</span>
                     </div>
                 </div>
             </div>
@@ -372,7 +341,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                             strokeLinejoin="round"
                         />
                     </svg>
-                    <span>{successMessage}</span>
+                    <span>{t(successMessage)}</span>
                 </div>
             )}
 
@@ -407,7 +376,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                     />
                 )}
 
-                {errors.submit && <div className={styles.errorMessage}>{errors.submit}</div>}
+                {errors.submit && <div className={styles.errorMessage}>{t(errors.submit)}</div>}
                 {isSubmitting && <UploadAnimation />}
 
                 <div className={styles.formActions}>
@@ -417,7 +386,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                             className={styles.nextButton}
                             onClick={handleNextStep}
                         >
-                            Next
+                            {t('next_button')}
                         </button>
                     ) : (
                         <button
@@ -425,7 +394,11 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                             className={styles.submitButton}
                             disabled={isSubmitting || !hasChanges}
                         >
-                            {isSubmitting ? 'Saving Changes...' : 'Save Changes'}
+                            {isSubmitting
+                                ? t('saving_changes_button')
+                                : !hasChanges
+                                ? t('no_change_to_save')
+                                : t('save_changes_button')}
                         </button>
                     )}
 
@@ -436,7 +409,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                             onClick={handlePrevStep}
                             disabled={isSubmitting}
                         >
-                            Back
+                            {t('back_button')}
                         </button>
                     )}
                 </div>
@@ -448,7 +421,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                         href={`/dashboard/products/${product._id}`}
                         className={styles.cancelButton}
                     >
-                        Cancel
+                        {t('cancel_button')}
                     </Link>
                 </div>
             )}

@@ -20,8 +20,8 @@ interface ProductDetailsProps {
 
 export default function ProductDetails({ product }: ProductDetailsProps) {
     const router = useRouter();
+    const { t, language } = useLanguage();
     const [isCopied, setIsCopied] = useState(false);
-    const { language } = useLanguage();
 
     const copyWhatsAppLink = () => {
         const text = `@product:${product.product_code}`;
@@ -57,7 +57,16 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                 product.isAvailable ? styles.active : styles.inactive
                             }`}
                         >
-                            {product.isAvailable ? 'Active' : 'Inactive'}
+                            {product.isActive ? t('active_status') : t('inactive_status')}
+                        </div>
+                        <div
+                            className={`${styles.statusBadge} ${
+                                product.isAvailable ? styles.active : styles.inactive
+                            }`}
+                        >
+                            {product.isAvailable
+                                ? t('available_status')
+                                : t('not_available_status')}
                         </div>
                     </div>
                     <div className={styles.productCode}>{product.product_code}</div>
@@ -89,18 +98,18 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                         strokeLinejoin="round"
                                     />
                                 </svg>
-                                <span>Free Delivery</span>
+                                <span>{t('free_delivery')}</span>
                             </div>
                         )}
                     </div>
 
                     <div className={styles.section}>
-                        <h3 className={styles.sectionTitle}>Description</h3>
+                        <h3 className={styles.sectionTitle}>{t('description_section')}</h3>
                         <FormattedDescription description={product.description || ''} />
                     </div>
 
                     <div className={styles.section}>
-                        <h3 className={styles.sectionTitle}>Delivery & Payment</h3>
+                        <h3 className={styles.sectionTitle}>{t('delivery_payment_section')}</h3>
                         <DeliveryInfo
                             deliveryMethods={product.deliveryMethods}
                             paymentOptions={product.paymentOptions}
@@ -110,13 +119,13 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                     </div>
 
                     <div className={styles.section}>
-                        <h3 className={styles.sectionTitle}>Location</h3>
+                        <h3 className={styles.sectionTitle}>{t('location_section')}</h3>
                         <LocationInfo country={product.country} regions={product.region} />
                     </div>
 
                     {product.faqs && product.faqs.length > 0 && (
                         <div className={styles.section}>
-                            <h3 className={styles.sectionTitle}>Frequently Asked Questions</h3>
+                            <h3 className={styles.sectionTitle}>{t('faq_section')}</h3>
                             <FaqSection faqs={product.faqs} />
                         </div>
                     )}
@@ -142,11 +151,11 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            Edit Product
+                            {t('edit_product_button')}
                         </div>
                         <button onClick={copyWhatsAppLink} className={styles.shareButton}>
                             {isCopied ? (
-                                '✓ Copied!'
+                                t('copied_confirmation')
                             ) : (
                                 <>
                                     <svg
@@ -162,7 +171,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                                             strokeLinejoin="round"
                                         />
                                     </svg>
-                                    Copy Whatsapp Link
+                                    {t('copy_whatsapp_link')}
                                 </>
                             )}
                         </button>

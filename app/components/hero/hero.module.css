@@ -81,7 +81,7 @@
   content: "";
   position: absolute;
   bottom: -10px;
-  left: 20px;
+  right: 20px;
   border-width: 10px 10px 0;
   border-style: solid;
   border-color: var(--card-background) transparent;

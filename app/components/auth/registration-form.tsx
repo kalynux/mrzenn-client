@@ -238,7 +238,7 @@ export default function RegistrationForm() {
             </div>
             <div className={styles.inputGroup}>
                 <label htmlFor="role" className={styles.label}>
-                    {t('register_as_label')}
+                    {t('register_as_label')} *
                 </label>
                 <select
                     id="role"
@@ -332,7 +332,7 @@ export default function RegistrationForm() {
 
                 <div className={styles.inputGroup}>
                     <label htmlFor="confirmPassword" className={styles.label}>
-                        {t('confirm_password_label')}
+                        {t('confirm_password_label')} *
                     </label>
                     <div className={styles.passwordInputWrapper}>
                         <input

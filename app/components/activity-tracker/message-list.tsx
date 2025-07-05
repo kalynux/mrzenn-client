@@ -19,25 +19,29 @@ interface MessageListProps {
 }
 
 export default function MessageList({ product }: MessageListProps) {
-    const { language } = useLanguage();
+    const { t, language } = useLanguage();
     // Format the timestamp for display
-    const formatTime = (isoString: string): string => {
+    const formatTime = (isoString: string, language: 'en' | 'fr'): string => {
         const date = new Date(isoString);
-        return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        return new Intl.DateTimeFormat(language, {
+            hour: '2-digit',
+            minute: '2-digit',
+        }).format(date);
     };
 
-    // Format the date for display
-    const formatDate = (isoString: string): string => {
+    const formatDate = (isoString: string, language: 'en' | 'fr'): string => {
         const date = new Date(isoString);
-        return date.toLocaleDateString([], {
+        return new Intl.DateTimeFormat(language, {
             weekday: 'long',
             year: 'numeric',
             month: 'long',
             day: 'numeric',
-        });
+        }).format(date);
     };
 
-    const isValidDate = (d: Date) => d instanceof Date && !isNaN(d.getTime());
+    const isValidDate = (d: Date): boolean => {
+        return d instanceof Date && !isNaN(d.getTime());
+    };
 
     const groupMessagesByDate = (messages: Message[]) => {
         const groups: { [key: string]: Message[] } = {};
@@ -77,7 +81,8 @@ export default function MessageList({ product }: MessageListProps) {
                         {product.product.name || 'Unknown Product'}
                     </h4>
                     <p className={styles.productDescription}>
-                        Price: {utils.formatCurrency(Number(product.product.price), language)}
+                        {t('label_price')}:{' '}
+                        {utils.formatCurrency(Number(product.product.price), language)}
                     </p>
                 </div>
             </div>
@@ -85,7 +90,7 @@ export default function MessageList({ product }: MessageListProps) {
             {groupedMessages.reverse().map((group, groupIndex) => (
                 <div key={groupIndex} className={styles.messageGroup}>
                     <div className={styles.dateHeader}>
-                        <span>{formatDate(group.date)}</span>
+                        <span>{formatDate(group.date, language)}</span>
                     </div>
 
                     {group.messages.reverse().map((message, messageIndex) => {
@@ -93,13 +98,14 @@ export default function MessageList({ product }: MessageListProps) {
                             <div key={messageIndex} className={`${styles.messageItem}`}>
                                 <div className={styles.messageContent}>
                                     <p className={`${styles.messageText} ${styles.userMessage}`}>
-                                        {message.user.toLowerCase() == 'user_message'
-                                            ? 'USER MESSAGE'
+                                        {message.user.toLowerCase() === 'user_message'
+                                            ? t('user_message_label')
                                             : message.user}{' '}
-                                        {message.bot.toLowerCase() == 'bot_generated_message'
-                                            ? `● BOT MESSAGE`
+                                        {message.bot.toLowerCase() === 'bot_generated_message'
+                                            ? `● ${t('bot_message_label')}`
                                             : ''}
                                     </p>
+
                                     {message.bot.toLowerCase() != 'bot_generated_message' && (
                                         <p
                                             style={{ whiteSpace: 'pre-wrap' }}
@@ -109,7 +115,7 @@ export default function MessageList({ product }: MessageListProps) {
                                         </p>
                                     )}
                                     <span className={styles.messageTime}>
-                                        {formatTime(message.createdAt)}
+                                        {formatTime(message.createdAt, language)}
                                     </span>
                                 </div>
                             </div>

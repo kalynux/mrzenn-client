@@ -5,8 +5,10 @@ import ConversationItem from './conversation-item';
 import styles from './activity-tracker.module.css';
 import { GroupedConversations } from '../services/types/activity';
 import { ActivityService } from '../services/activity.service';
+import { useLanguage } from '../language-provider';
 
 export default function ActivityTracker() {
+    const { t } = useLanguage();
     const [conversations, setConversations] = useState<GroupedConversations[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -22,8 +24,7 @@ export default function ActivityTracker() {
 
             setConversations(conversation);
         } catch (err) {
-            console.error('Error fetching conversations:', err);
-            setError('Failed to load conversations. Please try again later.');
+            setError((err as Error).message || 'AN_ERROR_OCCURRED');
         } finally {
             setIsLoading(false);
         }
@@ -36,27 +37,27 @@ export default function ActivityTracker() {
     return (
         <div className={styles.activityTracker}>
             <div className={styles.header}>
-                <h1 className={styles.title}>Conversation Tracking</h1>
-                <p className={styles.subtitle}>Monitor customer conversations with MrZenn bot</p>
+                <h1 className={styles.title}>{t('conversation_tracking_title')}</h1>
+                <p className={styles.subtitle}>{t('conversation_tracking_subtitle')}</p>
             </div>
 
             {isLoading ? (
                 <div className={styles.loadingContainer}>
                     <div className={styles.loadingSpinner}></div>
-                    <p>Loading conversations...</p>
+                    <p>{t('loading_conversations')}</p>
                 </div>
             ) : error ? (
                 <div className={styles.errorContainer}>
                     <p className={styles.errorMessage}>{error}</p>
                     <button className={styles.retryButton} onClick={fetchConversations}>
-                        Retry
+                        {t('retry_button')}
                     </button>
                 </div>
             ) : (
                 <div className={styles.conversationsList}>
                     {conversations.length === 0 ? (
                         <div className={styles.emptyState}>
-                            <p>No conversations found</p>
+                            <p>{t('no_conversations_found')}</p>
                         </div>
                     ) : (
                         conversations.map((conversation) => (

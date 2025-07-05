@@ -83,7 +83,7 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
         <form className={styles.form} onSubmit={handleSubmit}>
             <div className={styles.formGroup}>
                 <label htmlFor="password" className={styles.label}>
-                    Current Password <span className={styles.required}>*</span>
+                    {t('label_current_password')} <span className={styles.required}>*</span>
                 </label>
                 <div className={styles.passwordInputWrapper}>
                     <input
@@ -93,7 +93,7 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
                         value={passwordData.password}
                         onChange={handleChange}
                         className={`${styles.input} ${errors.password ? styles.inputError : ''}`}
-                        placeholder="Enter your current password"
+                        placeholder={t('placeholder_current_password')}
                         disabled={isLoading}
                     />
                     <button
@@ -101,9 +101,12 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
                         className={styles.passwordToggle}
                         onClick={() => togglePasswordVisibility('password')}
                         tabIndex={-1}
-                        aria-label={showPassword.password ? 'Hide password' : 'Show password'}
+                        aria-label={t(
+                            showPassword.password ? 'aria_hide_password' : 'aria_show_password'
+                        )}
                     >
                         {showPassword.password ? (
+                            /* eye-off icon */
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path
                                     d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
@@ -114,6 +117,7 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
                                 />
                             </svg>
                         ) : (
+                            /* eye icon */
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path
                                     d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
@@ -138,7 +142,7 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
 
             <div className={styles.formGroup}>
                 <label htmlFor="newPassword" className={styles.label}>
-                    New Password <span className={styles.required}>*</span>
+                    {t('label_new_password')} <span className={styles.required}>*</span>
                 </label>
                 <div className={styles.passwordInputWrapper}>
                     <input
@@ -148,7 +152,7 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
                         value={passwordData.newPassword}
                         onChange={handleChange}
                         className={`${styles.input} ${errors.newPassword ? styles.inputError : ''}`}
-                        placeholder="Enter your new password"
+                        placeholder={t('placeholder_new_password')}
                         disabled={isLoading}
                     />
                     <button
@@ -156,9 +160,12 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
                         className={styles.passwordToggle}
                         onClick={() => togglePasswordVisibility('newPassword')}
                         tabIndex={-1}
-                        aria-label={showPassword.newPassword ? 'Hide password' : 'Show password'}
+                        aria-label={t(
+                            showPassword.newPassword ? 'aria_hide_password' : 'aria_show_password'
+                        )}
                     >
                         {showPassword.newPassword ? (
+                            // Eye-off icon
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path
                                     d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
@@ -169,6 +176,7 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
                                 />
                             </svg>
                         ) : (
+                            // Eye icon
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path
                                     d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
@@ -196,7 +204,7 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
 
             <div className={styles.formGroup}>
                 <label htmlFor="confirmPassword" className={styles.label}>
-                    Confirm New Password <span className={styles.required}>*</span>
+                    {t('label_confirm_new_password')} <span className={styles.required}>*</span>
                 </label>
                 <div className={styles.passwordInputWrapper}>
                     <input
@@ -208,7 +216,7 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
                         className={`${styles.input} ${
                             errors.confirmPassword ? styles.inputError : ''
                         }`}
-                        placeholder="Confirm your new password"
+                        placeholder={t('placeholder_confirm_new_password')}
                         disabled={isLoading}
                     />
                     <button
@@ -216,11 +224,14 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
                         className={styles.passwordToggle}
                         onClick={() => togglePasswordVisibility('confirmPassword')}
                         tabIndex={-1}
-                        aria-label={
-                            showPassword.confirmPassword ? 'Hide password' : 'Show password'
-                        }
+                        aria-label={t(
+                            showPassword.confirmPassword
+                                ? 'aria_hide_password'
+                                : 'aria_show_password'
+                        )}
                     >
                         {showPassword.confirmPassword ? (
+                            // Eye-off icon
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path
                                     d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
@@ -231,6 +242,7 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
                                 />
                             </svg>
                         ) : (
+                            // Eye icon
                             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path
                                     d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
@@ -257,7 +269,7 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
 
             <div className={styles.formActions}>
                 <button type="submit" className={styles.submitButton} disabled={isLoading}>
-                    {isLoading ? 'Updating...' : 'Update Password'}
+                    {isLoading ? t('updating') : t('update_password')}
                 </button>
             </div>
         </form>

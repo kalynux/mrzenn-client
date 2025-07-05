@@ -8,6 +8,7 @@ import styles from './profile-forms.module.css';
 import { DeliveryAgent, RegisterDeliveryAgent, UpdateUser } from '../services/types/auth';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import { cameroonRegions } from '../constants/countries.constant';
+import { useLanguage } from '../language-provider';
 
 // interface ProfessionalInfoData {
 //   region: string[]
@@ -26,6 +27,7 @@ export default function ProfessionalInfoForm({
     isActive,
     onToggle,
 }: ProfessionalInfoFormProps) {
+    const { t } = useLanguage();
     const [isEditing, setIsEditing] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { update, isLoading } = useAuthStore();
@@ -38,11 +40,7 @@ export default function ProfessionalInfoForm({
         const { error } = await update(formData);
 
         if (error) {
-            setErrorMessage(
-                typeof error === 'string' && error
-                    ? error
-                    : 'Failed to update profile. Please try again.'
-            );
+            setErrorMessage(typeof error === 'string' && error ? error : 'AN_ERROR_OCCURRED');
         } else {
             setIsEditing(false);
         }
@@ -59,7 +57,7 @@ export default function ProfessionalInfoForm({
         if (formData.region.every((region) => region.trim().length > 0)) {
             setFormData({ ...formData, region: [...(formData.region || []), ''] });
         } else {
-            setErrorMessage('You can not add more empty region field');
+            setErrorMessage('can_not_add_more_empty_region');
         }
     };
 
@@ -79,31 +77,29 @@ export default function ProfessionalInfoForm({
     return (
         <div className={styles.formSection}>
             <div className={styles.sectionHeader} onClick={onToggle}>
-                <h3 className={styles.sectionTitle}>Professional Information</h3>
+                <h3 className={styles.sectionTitle}>{t('professional_info_title')}</h3>
                 {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
             </div>
             {errorMessage && (
                 <div className={styles.errorMessage}>
-                    <span>{errorMessage}</span>
+                    <span>{t(errorMessage)}</span>
                 </div>
             )}
             {isActive && (
                 <div className={styles.sectionContent}>
                     <form onSubmit={handleSubmit} className={styles.form}>
                         <div className={styles.formGroup}>
-                            <label className={styles.label}>Service Regions *</label>
+                            <label className={styles.label}>{t('service_regions_label')} *</label>
                             {formData.region.map((region, index) => (
                                 <div key={index} className={styles.regionInput}>
                                     <select
                                         value={region}
-                                        onChange={(e) =>
-                                            updateRegion(index, e.target.value)
-                                        }
+                                        onChange={(e) => updateRegion(index, e.target.value)}
                                         disabled={!isEditing}
                                         required
                                         className={styles.select}
                                     >
-                                        <option value="">Select a region...</option>
+                                        <option value="">{t('select_region_placeholder')}</option>
                                         {cameroonRegions.map((reg) => (
                                             <option
                                                 key={reg}
@@ -116,8 +112,6 @@ export default function ProfessionalInfoForm({
                                                 {reg}
                                             </option>
                                         ))}
-                                        {/* <option value="fr">Français</option>
-                                        <option value="en">English</option> */}
                                     </select>
                                     {isEditing && formData.region.length > 1 && (
                                         <button
@@ -137,20 +131,20 @@ export default function ProfessionalInfoForm({
                                     className={styles.addButton}
                                 >
                                     <Plus size={16} />
-                                    Add Region
+                                    {t('add_region_button')}
                                 </button>
                             )}
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label className={styles.label}>Bio</label>
+                            <label className={styles.label}>{t('bio_label')}</label>
                             <textarea
                                 value={formData.bio}
                                 onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                                 disabled={!isEditing}
                                 rows={4}
                                 className={styles.textarea}
-                                placeholder="Tell us about yourself and your delivery experience..."
+                                placeholder={t('bio_placeholder')}
                             />
                         </div>
 
@@ -161,7 +155,7 @@ export default function ProfessionalInfoForm({
                                     onClick={() => setIsEditing(true)}
                                     className={styles.editButton}
                                 >
-                                    Edit Professional Info
+                                    {t('edit_professional_button')}
                                 </button>
                             ) : (
                                 <div className={styles.actionButtons}>
@@ -171,7 +165,7 @@ export default function ProfessionalInfoForm({
                                         className={styles.saveButton}
                                     >
                                         <Save size={16} />
-                                        {isLoading ? 'Saving...' : 'Save Changes'}
+                                        {isLoading ? `${t('saving_text')}...` : t('save_button')}
                                     </button>
                                     <button
                                         type="button"
@@ -179,7 +173,7 @@ export default function ProfessionalInfoForm({
                                         className={styles.cancelButton}
                                     >
                                         <X size={16} />
-                                        Cancel
+                                        {t('cancel_button')}
                                     </button>
                                 </div>
                             )}

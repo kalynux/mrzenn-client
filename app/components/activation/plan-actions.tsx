@@ -1,28 +1,8 @@
 'use client';
 
+import { useLanguage } from '../language-provider';
 import { MyPlanType } from '../services/types/plans';
 import styles from './plan-actions.module.css';
-
-interface PlanData {
-    planId: {
-        _id: string;
-        plan_name: string;
-        conversation_limit: number;
-        price: number;
-        interaction: {
-            [key: string]: number;
-        };
-        duration: string;
-    };
-    plan_name: string;
-    balance: number;
-    conversations_consume: number;
-    status: string;
-    start_date: Date;
-    end_date: Date;
-    availability: boolean;
-    last_charged: Date;
-}
 
 interface PlanActionsProps {
     userPlan: MyPlanType;
@@ -37,11 +17,12 @@ export default function PlanActions({
     // onRenew,
     onChangePlan,
 }: PlanActionsProps) {
+    const { t } = useLanguage();
     const isAutoPlan = userPlan.plan_type.toUpperCase() === 'AUTO';
 
     return (
         <div className={styles.planActions}>
-            <h4>Plan Management</h4>
+            <h4>{t('plan_management_title')}</h4>
 
             <div className={styles.actionButtons}>
                 {isAutoPlan ? (
@@ -50,7 +31,7 @@ export default function PlanActions({
                         onClick={onTopUp}
                     >
                         <span className={styles.buttonIcon}>💳</span>
-                        Top Up Account
+                        {t('button_top_up')}
                     </button>
                 ) : (
                     <button
@@ -59,7 +40,7 @@ export default function PlanActions({
                         // onClick={onRenew}
                     >
                         <span className={styles.buttonIcon}>🔄</span>
-                        Renew Plan
+                        {t('button_renew')}
                     </button>
                 )}
 
@@ -69,19 +50,12 @@ export default function PlanActions({
                     onClick={onChangePlan}
                 >
                     <span className={styles.buttonIcon}>📋</span>
-                    Change Plan
+                    {t('button_change_plan')}
                 </button> */}
             </div>
 
             <div className={styles.actionInfo}>
-                {isAutoPlan ? (
-                    <p>
-                        Top up your account to continue using the service. Pay only for what you
-                        use.
-                    </p>
-                ) : (
-                    <p>Renew your plan to continue enjoying all features without interruption.</p>
-                )}
+                {isAutoPlan ? <p>{t('info_top_up')}</p> : <p>{t('info_renew')}</p>}
             </div>
         </div>
     );

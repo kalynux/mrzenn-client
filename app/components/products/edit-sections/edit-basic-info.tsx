@@ -9,6 +9,7 @@ import styles from './edit-sections.module.css';
 import Image from 'next/image';
 import { UpdateProductFormDataType, UpdateProductType } from '../../services/types/products';
 import { UserPlanLimitType } from '../../services/types/plans';
+import { useLanguage } from '../../language-provider';
 
 interface EditBasicInfoProps {
     formData: UpdateProductFormDataType;
@@ -23,6 +24,7 @@ export default function EditBasicInfo({
     errors,
     planLimit,
 }: EditBasicInfoProps) {
+    const { t } = useLanguage();
     const mainImageInputRef = useRef<HTMLInputElement>(null);
     const galleryInputRef = useRef<HTMLInputElement>(null);
     const [internError, setInternError] = useState<string | null>(null);
@@ -51,43 +53,6 @@ export default function EditBasicInfo({
         }
     };
 
-    // useEffect(() => {
-    //     return () => {
-    //         galleryPreviews.forEach((preview) => {
-    //             URL.revokeObjectURL(preview);
-    //         });
-    //     };
-    // }, [galleryPreviews]);
-
-    // Handle gallery images upload
-    // const handleGalleryUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    //     const files = e.target.files;
-    //     if (files && files.length > 0) {
-    //         const newFiles = Array.from(files);
-    //         onChange('gallery', [...(formChangedData.gallery || []), ...newFiles]);
-    //     }
-    // };
-
-    // // Handle removing a gallery image
-    // const handleRemoveGalleryImage = (index: number) => {
-    //     const updatedGallery = [...(formChangedData.gallery || [])];
-    //     updatedGallery.splice(index, 1);
-    //     onChange('gallery', updatedGallery);
-    // };
-
-    // // Handle removing a current gallery image
-    // const handleRemoveCurrentGalleryImage = (index: number) => {
-    //     const fullGallery = [...formData.currentGallery, ...(formChangedData.gallery || [])];
-    //     const updatedGallery = [...formData.currentGallery];
-    //     const removedImage = updatedGallery[index];
-    //     updatedGallery.splice(index, 1);
-    //     const imageAtIndex = updatedGallery[index];
-    //     if (imageAtIndex && typeof imageAtIndex !== 'string') {
-    //         onChange('imageToReplace', { index, removedImage });
-    //     }
-    //     setRemovedGalleryImages([...removedGalleryImages, removedImage]);
-    // };
-
     // Handle gallery images upload
     const handleGalleryUpload = (e: ChangeEvent<HTMLInputElement>) => {
         setInternError(null);
@@ -113,9 +78,7 @@ export default function EditBasicInfo({
                     }
                 });
             } else {
-                setInternError(
-                    `You have ${maxLenthUploadable} image(s) left to upload out of ${planLimit.maxGalleryImages}`
-                );
+                setInternError('images_left_to_upload');
             }
         }
         setTimeout(() => {
@@ -157,11 +120,11 @@ export default function EditBasicInfo({
 
     return (
         <div className={styles.formSection}>
-            <h2 className={styles.sectionTitle}>Basic Information</h2>
+            <h2 className={styles.sectionTitle}>{t('basic_info_title')}</h2>
 
             <div className={styles.formGroup}>
                 <label htmlFor="name" className={styles.label}>
-                    Product Name <span className={styles.required}>*</span>
+                    {t('product_name_label')} <span className={styles.required}>*</span>
                 </label>
                 <input
                     type="text"
@@ -169,14 +132,14 @@ export default function EditBasicInfo({
                     className={`${styles.input} ${errors.name ? styles.inputError : ''}`}
                     value={formData.name}
                     onChange={(e) => onChange('name', e.target.value)}
-                    placeholder="Enter product name"
+                    placeholder={t('product_name_placeholder')}
                 />
                 {errors.name && <span className={styles.errorText}>{errors.name}</span>}
             </div>
 
             <div className={styles.formGroup}>
                 <label htmlFor="price" className={styles.label}>
-                    Price (FCFA)
+                    {t('price_label')}
                 </label>
                 <input
                     type="number"
@@ -184,19 +147,19 @@ export default function EditBasicInfo({
                     className={styles.input}
                     value={formData.price}
                     onChange={(e) => onChange('price', e.target.value)}
-                    placeholder="Enter price in FCFA"
-                    min="0"
-                    step="1"
+                    placeholder={t('price_placeholder')}
+                    min="10"
                 />
-                <p className={styles.helpText}>Leave blank if price varies or is negotiable</p>
+                {errors.price && <span className={styles.errorText}>{errors.price}</span>}
+                {/* <p className={styles.helpText}>Leave blank if price varies or is negotiable</p> */}
             </div>
 
             <div className={styles.formGroup}>
-                <label className={styles.label}>Main Product Image</label>
+                <label className={styles.label}>{t('main_image_label')} *</label>
                 <div className={styles.currentImageContainer}>
                     <Image
                         src={formData.imagePreview || ''}
-                        alt="Current product image"
+                        alt={t('current_product_image')}
                         className={styles.currentImage}
                         width={100}
                         height={100}
@@ -207,17 +170,8 @@ export default function EditBasicInfo({
                             className={styles.changeImageButton}
                             onClick={() => mainImageInputRef.current?.click()}
                         >
-                            Change Image
+                            {t('change_image_button')}
                         </button>
-                        {/* {formChangedData.image && (
-                            <button
-                                type="button"
-                                className={styles.cancelButton}
-                                onClick={() => onChange('image', null)}
-                            >
-                                Cancel
-                            </button>
-                        )} */}
                     </div>
                 </div>
                 <input
@@ -231,71 +185,19 @@ export default function EditBasicInfo({
 
             <div className={styles.formGroup}>
                 <label className={styles.label}>
-                    Gallery Images {isLoading && '| Loading images...'}
+                    {t('gallery_images')} {isLoading && `| ${t('loading_images')}`}
                 </label>
-                {/* {!!maxLenthUploadable && (
-                    <div
-                        className={styles.galleryUpload}
-                        onClick={() => galleryInputRef.current?.click()}
-                    >
-                        <div className={styles.uploadPlaceholder}>
-                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                            </svg>
-                            <span>Click to add more product images</span>
-                        </div>
-                        <input
-                            type="file"
-                            ref={galleryInputRef}
-                            className={styles.fileInput}
-                            onChange={handleGalleryUpload}
-                            accept="image/*"
-                            multiple
-                        />
-                    </div>
-                )} */}
 
-                {/* {formData.galleryPreviews.length > 0 && (
-                    <div className={styles.galleryPreviewGrid}>
-                        {formData.galleryPreviews.map((preview, index) => (
-                            <div key={index} className={styles.galleryPreviewItem}>
-                                <Image
-                                    src={preview || '/placeholder.svg'}
-                                    alt={`Gallery ${index + 1}`}
-                                    className={styles.galleryPreviewImage}
-                                    width={100}
-                                    height={100}
-                                />
-                                <button
-                                    type="button"
-                                    className={styles.removeGalleryButton}
-                                    onClick={() => handleRemoveGalleryImage(index)}
-                                >
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <path
-                                            d="M18 6L6 18M6 6l12 12"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                    </svg>
-                                </button>
-                            </div>
-                        ))}
-                    </div>
-                )} */}
-                {internError && <span className={styles.errorText}>{internError}</span>}
+                {internError && (
+                    <span className={styles.errorText}>
+                        {t(internError)
+                            .replace('{{maxLenthUploadable}}', String(maxLenthUploadable))
+                            .replace(
+                                '{{planLimit.maxGalleryImages}}',
+                                String(planLimit.maxGalleryImages)
+                            )}
+                    </span>
+                )}
 
                 <div className={styles.galleryContainer}>
                     {/* Current gallery images */}
@@ -306,7 +208,10 @@ export default function EditBasicInfo({
                                     width={100}
                                     height={100}
                                     src={image || '/placeholder.svg'}
-                                    alt={`Gallery ${index + 1}`}
+                                    alt={t('gallery_image_alt').replace(
+                                        '{{index}}',
+                                        String(index + 1)
+                                    )}
                                     className={styles.galleryImage}
                                 />
                                 <button
@@ -331,39 +236,6 @@ export default function EditBasicInfo({
                             </div>
                         ))}
 
-                    {/* New gallery images */}
-                    {/* {formData.galleryImages.map((image, index) => (
-                        <div key={`new-${index}`} className={styles.galleryItem}>
-                            <Image
-                                src={URL.createObjectURL(image) || '/placeholder.svg'}
-                                alt={`New gallery ${index + 1}`}
-                                className={styles.galleryImage}
-                                width={100}
-                                height={100}
-                            />
-                            <div className={styles.newImageBadge}>New</div>
-                            <button
-                                type="button"
-                                className={styles.removeGalleryButton}
-                                onClick={() => handleRemoveGalleryImage(index)}
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M18 6L6 18M6 6l12 12"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
-                            </button>
-                        </div>
-                    ))} */}
-
                     {!!maxLenthUploadable && !isLoading && (
                         <div
                             className={styles.addGalleryImage}
@@ -378,7 +250,7 @@ export default function EditBasicInfo({
                                     strokeLinejoin="round"
                                 />
                             </svg>
-                            <span>Add Image</span>
+                            <span>{t('add_image_button')}</span>
                         </div>
                     )}
                 </div>
@@ -394,22 +266,19 @@ export default function EditBasicInfo({
 
             <div className={styles.formGroup}>
                 <label htmlFor="description" className={styles.label}>
-                    Product Description <span className={styles.required}>*</span>
+                    {t('product_description_label')} <span className={styles.required}>*</span>
                 </label>
                 <WhatsAppRichEditor
                     value={formData.description || ''}
                     onChange={(value) => onChange('description', value)}
-                    placeholder="Enter detailed product description with WhatsApp formatting"
+                    placeholder={t('description_placeholder')}
                     error={!!errors.description}
                     rows={5}
                 />
                 {errors.description && (
                     <span className={styles.errorText}>{errors.description}</span>
                 )}
-                <p className={styles.helpText}>
-                    Format your text using WhatsApp styling: *bold*, _italic_, ~strikethrough~, and
-                    more
-                </p>
+                <p className={styles.helpText}>{t('whatsapp_styling_help')}</p>
             </div>
 
             <div className={styles.formGroup}>
@@ -422,7 +291,7 @@ export default function EditBasicInfo({
                         className={styles.checkbox}
                     />
                     <label htmlFor="isAvailable" className={styles.checkboxLabel}>
-                        Product is available for purchase
+                        {t('product_available')}
                     </label>
                 </div>
             </div>
@@ -437,13 +306,10 @@ export default function EditBasicInfo({
                         className={styles.checkbox}
                     />
                     <label htmlFor="hasDeliveryFee" className={styles.checkboxLabel}>
-                        Price includes delivery fee
+                        {t('add_delivery_fee_label')}
                     </label>
                 </div>
-                <p className={styles.helpText}>
-                    If checked, the price includes delivery. If unchecked, delivery fee will be
-                    charged separately.
-                </p>
+                <p className={styles.helpText}>{t('delivery_fee_help')}</p>
             </div>
         </div>
     );

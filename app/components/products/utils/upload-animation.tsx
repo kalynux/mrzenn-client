@@ -1,19 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import styles from './upload-animation.module.css';
+import { useLanguage } from '../../language-provider';
 
 export const UploadAnimation = () => {
+    const { t } = useLanguage();
     const [statusMessage, setStatusMessage] = useState('');
 
     useEffect(() => {
         const statusMessages = [
-            'Preparing your files...',
-            'Almost there...',
-            'Just a moment...',
-            'Working on it...',
-            'Hang tight...',
-            'Processing your upload...',
-            "This won't take long...",
-            'Getting things ready...',
+            t('preparing_files_status'),
+            t('almost_there_status'),
+            t('just_a_moment_status'),
+            t('working_on_it_status'),
+            t('hang_tight_status'),
+            t('processing_upload_status'),
+            t('wont_take_long_status'),
+            t('getting_things_ready_status'),
         ];
 
         const interval = setInterval(() => {
@@ -22,7 +24,7 @@ export const UploadAnimation = () => {
         }, 2000 + Math.random() * 3000);
 
         return () => clearInterval(interval);
-    }, []);
+    }, [t]);
 
     return (
         <div className={styles.container}>

@@ -70,11 +70,7 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
         const { error } = await updatePassword(formData);
 
         if (error) {
-            setErrorMessage(
-                typeof error === 'string' && error
-                    ? error
-                    : 'Failed to update profile. Please try again.'
-            );
+            setErrorMessage(typeof error === 'string' && error ? error : 'AN_ERROR_OCCURRED');
         } else {
             setIsEditing(false);
             setFormData({
@@ -99,23 +95,21 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
     return (
         <div className={styles.formSection}>
             <div className={styles.sectionHeader} onClick={onToggle}>
-                <h3 className={styles.sectionTitle}>Change Password</h3>
+                <h3 className={styles.sectionTitle}>{t('change_password_title')}</h3>
                 {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
             </div>
 
             {errorMessage && (
                 <div className={styles.errorMessage}>
-                    <span>{errorMessage}</span>
+                    <span>{t(errorMessage)}</span>
                 </div>
             )}
 
             {isActive && (
                 <div className={styles.sectionContent}>
                     <form onSubmit={handleSubmit} className={styles.form}>
-                        {/* {errors && <div className={styles.errorMessage}>{errors}</div>} */}
-
                         <div className={styles.formGroup}>
-                            <label className={styles.label}>Current Password *</label>
+                            <label className={styles.label}>{t('current_password_label')} *</label>
                             <div className={styles.passwordInput}>
                                 <input
                                     name="password"
@@ -145,7 +139,7 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label className={styles.label}>New Password *</label>
+                            <label className={styles.label}>{t('new_password_label')} *</label>
                             <div className={styles.passwordInput}>
                                 <input
                                     name="newPassword"
@@ -171,7 +165,7 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
                         </div>
 
                         <div className={styles.formGroup}>
-                            <label className={styles.label}>Confirm New Password *</label>
+                            <label className={styles.label}>{t('confirm_password_label')} *</label>
                             <div className={styles.passwordInput}>
                                 <input
                                     name="confirmPassword"
@@ -207,7 +201,7 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
                                     onClick={() => setIsEditing(true)}
                                     className={styles.editButton}
                                 >
-                                    Change Password
+                                    {t('change_password_button')}
                                 </button>
                             ) : (
                                 <div className={styles.actionButtons}>
@@ -217,7 +211,9 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
                                         className={styles.saveButton}
                                     >
                                         <Save size={16} />
-                                        {isLoading ? 'Updating...' : 'Update Password'}
+                                        {isLoading
+                                            ? `${t('updating_text')}...`
+                                            : t('update_password_button')}
                                     </button>
                                     <button
                                         type="button"
@@ -225,7 +221,7 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
                                         className={styles.cancelButton}
                                     >
                                         <X size={16} />
-                                        Cancel
+                                        {t('cancel_button')}
                                     </button>
                                 </div>
                             )}
