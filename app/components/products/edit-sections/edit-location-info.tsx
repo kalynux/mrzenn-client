@@ -16,7 +16,7 @@ interface EditLocationInfoProps {
 }
 
 export default function EditLocationInfo({ formData, onChange, errors }: EditLocationInfoProps) {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [showAgentModal, setShowAgentModal] = useState(false);
     const [agentSearchCode, setAgentSearchCode] = useState('');
     const [agentSearchError, setAgentSearchError] = useState('');
@@ -108,7 +108,7 @@ export default function EditLocationInfo({ formData, onChange, errors }: EditLoc
                     {t('regions_label')} <span className={styles.required}>*</span>
                 </label>
                 <div className={`${styles.checkboxGrid} ${errors.region ? styles.inputError : ''}`}>
-                    {cameroonRegions.map((r) => (
+                    {cameroonRegions[language].map((r) => (
                         <div key={r} className={styles.checkboxGroup}>
                             <input
                                 type="checkbox"

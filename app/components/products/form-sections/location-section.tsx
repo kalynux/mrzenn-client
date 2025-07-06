@@ -23,7 +23,7 @@ export default function LocationSection({
     errors,
     planLimit,
 }: LocationSectionProps) {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [showAgentModal, setShowAgentModal] = useState(false);
     const [agentSearchCode, setAgentSearchCode] = useState('');
     const [agentSearchError, setAgentSearchError] = useState('');
@@ -116,7 +116,7 @@ export default function LocationSection({
                     {t('regions_label')} <span className={styles.required}>*</span>
                 </label>
                 <div className={`${styles.checkboxGrid} ${errors.region ? styles.inputError : ''}`}>
-                    {cameroonRegions.map((region) => (
+                    {cameroonRegions[language].map((region) => (
                         <div key={region} className={styles.checkboxGroup}>
                             <input
                                 type="checkbox"

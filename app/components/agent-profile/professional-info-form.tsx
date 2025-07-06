@@ -27,7 +27,7 @@ export default function ProfessionalInfoForm({
     isActive,
     onToggle,
 }: ProfessionalInfoFormProps) {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [isEditing, setIsEditing] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const { update, isLoading } = useAuthStore();
@@ -100,7 +100,7 @@ export default function ProfessionalInfoForm({
                                         className={styles.select}
                                     >
                                         <option value="">{t('select_region_placeholder')}</option>
-                                        {cameroonRegions.map((reg) => (
+                                        {cameroonRegions[language].map((reg) => (
                                             <option
                                                 key={reg}
                                                 value={reg}

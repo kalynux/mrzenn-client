@@ -1023,6 +1023,10 @@ export const translations: Translations = {
         en: 'Connect to Agent Dashboard',
         fr: 'Se connecter au tableau de bord agent',
     },
+    connect_agent_profile: {
+        en: 'Connect to Agent Profile',
+        fr: 'Se connecter au profil agent',
+    },
     basic_information_title: {
         en: 'Basic Information',
         fr: 'Informations de base',

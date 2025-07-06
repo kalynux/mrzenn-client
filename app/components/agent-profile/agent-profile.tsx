@@ -35,7 +35,7 @@ export default function AgentProfile() {
         return (
             <div onClick={handleLogout} className="redirectContainer">
                 <button className="redirectBtn">
-                    {isLoading ? `${t('loading_text')}...` : t('connect_agent_dashboard')}
+                    {isLoading ? `${t('loading_text')}...` : t('connect_agent_profile')}
                 </button>
             </div>
         );

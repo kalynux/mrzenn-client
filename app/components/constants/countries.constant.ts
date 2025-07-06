@@ -1,16 +1,43 @@
 // List of regions in Cameroon
-export const cameroonRegions = [
-    'Adamawa',
-    'Centre',
-    'East',
-    'Far North',
-    'Littoral',
-    'North',
-    'Northwest',
-    'South',
-    'Southwest',
-    'West',
-];
+// export const cameroonRegions = [
+//     'Adamawa',
+//     'Centre',
+//     'East',
+//     'Far North',
+//     'Littoral',
+//     'North',
+//     'Northwest',
+//     'South',
+//     'Southwest',
+//     'West',
+// ];
+
+export const cameroonRegions: {
+    en: [
+        'Adamawa',
+        'Centre',
+        'East',
+        'Far North',
+        'Littoral',
+        'North',
+        'Northwest',
+        'South',
+        'Southwest',
+        'West'
+    ];
+    fr: [
+        'Adamaoua',
+        'Centre',
+        'Est',
+        'Extrême-Nord',
+        'Littoral',
+        'Nord',
+        'Nord-Ouest',
+        'Sud',
+        'Sud-Ouest',
+        'Ouest'
+    ];
+};
 
 // List of African countries (for display only)
 export const africanCountries = [
