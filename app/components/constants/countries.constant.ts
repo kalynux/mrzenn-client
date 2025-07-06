@@ -12,7 +12,7 @@
 //     'West',
 // ];
 
-export const cameroonRegions: {
+export const cameroonRegions = {
     en: [
         'Adamawa',
         'Centre',
