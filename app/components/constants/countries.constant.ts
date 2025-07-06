@@ -23,8 +23,8 @@ export const cameroonRegions = {
         'Northwest',
         'South',
         'Southwest',
-        'West'
-    ];
+        'West',
+    ],
     fr: [
         'Adamaoua',
         'Centre',
@@ -35,8 +35,8 @@ export const cameroonRegions = {
         'Nord-Ouest',
         'Sud',
         'Sud-Ouest',
-        'Ouest'
-    ];
+        'Ouest',
+    ],
 };
 
 // List of African countries (for display only)
