@@ -503,7 +503,7 @@ export const translations: Translations = {
         en: 'Product',
         fr: 'Produit',
     },
-    add_: {
+    delivery_fee_label: {
         en: 'Delivery Fee',
         fr: 'Frais de livraison',
     },
@@ -2263,6 +2263,10 @@ export const translations: Translations = {
     INVALID_WHATSAPP_PASSWORD: {
         en: 'Invalid WhatsApp number or password. Please try again, if it persist contact our support team.',
         fr: 'Numéro ou mot de passe WhatsApp invalide. Veuillez réessayer, si le problème persiste, contactez notre équipe de support.',
+    },
+    PYS400: {
+        en: 'Your payment status has not changed yet. Please check back again later.',
+        fr: "Le statut de votre paiement n'a pas encore changé. Veuillez réessayer plus tard.",
     },
     // STATUS
     COMPLETE: {

@@ -69,7 +69,7 @@ export default function MessageList({ product }: MessageListProps) {
             <div className={styles.productInfo}>
                 <div className={styles.productImageContainer}>
                     <Image
-                        src={product.product.image[0] || '/placeholder.svg?height=100&width=100'}
+                        src={product.product?.image?.[0] || '/placeholder.svg?height=100&width=100'}
                         alt="Product"
                         className={styles.productImage}
                         width={100}
@@ -80,10 +80,12 @@ export default function MessageList({ product }: MessageListProps) {
                     <h4 className={styles.productCode}>
                         {product.product.name || 'Unknown Product'}
                     </h4>
-                    <p className={styles.productDescription}>
-                        {t('label_price')}:{' '}
-                        {utils.formatCurrency(Number(product.product.price), language)}
-                    </p>
+                    {product.product.price && (
+                        <p className={styles.productDescription}>
+                            {t('label_price')}:{' '}
+                            {utils.formatCurrency(Number(product.product.price), language)}
+                        </p>
+                    )}
                 </div>
             </div>
 

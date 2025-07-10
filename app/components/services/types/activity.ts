@@ -8,15 +8,15 @@ export interface Message {
 
 interface Product {
     _id: string;
-    product_code: string;
+    product_code?: string;
     name: string;
-    price: string;
-    image: string[];
+    price?: string;
+    image?: string[];
 }
 
 export interface Conversation {
     _id: string;
-    productId: Product;
+    productId: Product | null;
     vendorId: string;
     user: {
         name: string;

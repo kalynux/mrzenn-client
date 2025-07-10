@@ -53,12 +53,25 @@ export class ActivityService extends HttpService {
             const productMap = new Map<string, MessageProduct>();
 
             // Group user message by product (using productId as unique identifier)
-            userConversations.forEach((conversation) => {
-                const productId = conversation.productId._id;
+            userConversations.forEach((conversation, idx) => {
+                let productId: string;
+                let product: any;
+
+                if (conversation.productId) {
+                    productId = conversation.productId._id;
+                    product = conversation.productId;
+                } else {
+                    // Generate a unique string using index and timestamp
+                    productId = `PRODUCT_NOT_FOUND-${idx}-${Date.now()}`;
+                    product = {
+                        _id: productId,
+                        name: 'PRODUCT_NOT_FOUND',
+                    };
+                }
 
                 if (!productMap.has(productId)) {
                     productMap.set(productId, {
-                        product: conversation.productId,
+                        product,
                         messages: [],
                     });
                 }

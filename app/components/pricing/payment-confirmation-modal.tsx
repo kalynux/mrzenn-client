@@ -99,10 +99,10 @@ export default function PaymentConfirmationModal({ onClose, data }: PaymentConfi
                     return setStatusMessage('PENDING');
                 }
             } else {
-                alert(message || t('AN_ERROR_OCCURRED'));
+                alert(t(message || 'AN_ERROR_OCCURRED'));
             }
         } catch (error) {
-            alert((error as Error).message || t('AN_ERROR_OCCURRED'));
+            alert(t((error as Error).message || 'AN_ERROR_OCCURRED'));
         } finally {
             setIsChecking(false);
 

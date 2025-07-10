@@ -35,11 +35,11 @@ export default function TransactionCard({ transaction, onStatusUpdate }: Transac
             if (data.status && data.status !== transaction.status) {
                 onStatusUpdate(transaction._id, data.status);
             } else {
-                alert(message || t('status_check_error'));
+                alert(t(message || 'status_check_error'));
             }
             setLastChecked(new Date());
         } catch (error) {
-            alert((error as Error).message || t('AN_ERROR_OCCURRED'));
+            alert(t((error as Error).message || 'AN_ERROR_OCCURRED'));
         } finally {
             setChecking(false);
         }

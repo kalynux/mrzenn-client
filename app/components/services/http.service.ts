@@ -164,16 +164,10 @@ class HttpService {
         ) {
             StorageService.remove('token');
             StorageService.remove('user');
-            // const { logout } = useUser();
-            // logout();
-            // Add this: Notify the AuthContext to update user state
-            console.log('IN HERE');
             if (typeof window !== 'undefined') {
                 const currentPath = window.location.pathname;
 
-                console.log('IN XINDOW');
                 if (!currentPath.includes('/connect')) {
-                    console.log('IN CONNECT');
                     window.location.replace(appInfo.appLink + '/connect');
                 }
             }

@@ -51,7 +51,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
             newErrors.email = formValidationTranslation.email_invalid[language];
         }
 
-        if (formData.amount <= 999) {
+        if (formData.amount < 1000) {
             newErrors.amount = formValidationTranslation.payment_amount_min[language];
         }
 
@@ -90,7 +90,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
             });
             setShowConfirmation(true);
         } catch (error) {
-            alert((error as Error).message || t('AN_ERROR_OCCURRED'));
+            alert(t((error as Error).message || 'AN_ERROR_OCCURRED'));
         } finally {
             setLoading(false);
         }
@@ -122,7 +122,7 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                 }
             }
         } catch (error) {
-            alert((error as Error).message || t('AN_ERROR_OCCURRED'));
+            alert(t((error as Error).message || 'AN_ERROR_OCCURRED'));
         } finally {
             setLoading(false);
         }
@@ -134,7 +134,9 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
             ...prev,
             [name]:
                 name === 'amount'
-                    ? Number(value)
+                    ? value
+                        ? Number(value)
+                        : ''
                     : name === 'phone'
                     ? value.toString().startsWith('+')
                         ? value
@@ -259,7 +261,6 @@ export default function PaymentModal({ plan, onClose }: PaymentModalProps) {
                                     errors.amount ? styles.error : ''
                                 }`}
                                 min="1000"
-                                step="500"
                                 disabled={!isAutoPlan}
                             />
                             {errors.amount && (
