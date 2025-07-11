@@ -44,7 +44,9 @@ class UtilityService {
     }
 
     cleanObject(obj: Record<string, any>): Record<string, any> {
-        return Object.fromEntries(Object.entries(obj).filter(([_, value]) => !this.isEmpty(value)));
+        return Object.fromEntries(
+            Object.entries(obj).filter(([_, value]) => Array.isArray(value) || !this.isEmpty(value))
+        );
     }
 
     // isValidPhoneNumber = (phone: string): boolean => {

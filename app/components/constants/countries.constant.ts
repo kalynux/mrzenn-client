@@ -1,42 +1,73 @@
 // List of regions in Cameroon
-// export const cameroonRegions = [
-//     'Adamawa',
-//     'Centre',
-//     'East',
-//     'Far North',
-//     'Littoral',
-//     'North',
-//     'Northwest',
-//     'South',
-//     'Southwest',
-//     'West',
-// ];
 
-export const cameroonRegions = {
-    en: [
-        'Adamawa',
-        'Centre',
-        'East',
-        'Far North',
-        'Littoral',
-        'North',
-        'Northwest',
-        'South',
-        'Southwest',
-        'West',
-    ],
-    fr: [
-        'Adamaoua',
-        'Centre',
-        'Est',
-        'Extrême-Nord',
-        'Littoral',
-        'Nord',
-        'Nord-Ouest',
-        'Sud',
-        'Sud-Ouest',
-        'Ouest',
-    ],
+// export const cameroonRegions = {
+//     en: [
+//         'Adamawa',
+//         'Centre',
+//         'East',
+//         'Far North',
+//         'Littoral',
+//         'North',
+//         'Northwest',
+//         'South',
+//         'Southwest',
+//         'West',
+//     ],
+//     fr: [
+//         'Adamaoua',
+//         'Centre',
+//         'Est',
+//         'Extrême-Nord',
+//         'Littoral',
+//         'Nord',
+//         'Nord-Ouest',
+//         'Sud',
+//         'Sud-Ouest',
+//         'Ouest',
+//     ],
+// };
+
+export const cameroonRegionSpeudo = {
+    adamawa: {
+        en: 'Adamawa',
+        fr: 'Adamaoua',
+    },
+    centre: {
+        en: 'Centre',
+        fr: 'Centre',
+    },
+    east: {
+        en: 'East',
+        fr: 'Est',
+    },
+    far_north: {
+        en: 'Far North',
+        fr: 'Extrême-Nord',
+    },
+    littoral: {
+        en: 'Littoral',
+        fr: 'Littoral',
+    },
+    north: {
+        en: 'North',
+        fr: 'Nord',
+    },
+    northwest: {
+        en: 'Northwest',
+        fr: 'Nord-Ouest',
+    },
+    south: {
+        en: 'South',
+        fr: 'Sud',
+    },
+    southwest: {
+        en: 'Southwest',
+        fr: 'Sud-Ouest',
+    },
+    west: {
+        en: 'West',
+        fr: 'Ouest',
+    },
 };
 
 // List of African countries (for display only)

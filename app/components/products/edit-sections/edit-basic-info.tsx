@@ -83,7 +83,7 @@ export default function EditBasicInfo({
         }
         setTimeout(() => {
             setIsLoading(false);
-        }, 0);
+        });
     };
 
     const handleRemoveGalleryImage = (index: number) => {
@@ -115,7 +115,7 @@ export default function EditBasicInfo({
 
         setTimeout(() => {
             setIsLoading(false);
-        }, 0);
+        });
     };
 
     return (

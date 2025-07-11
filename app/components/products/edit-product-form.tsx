@@ -194,10 +194,23 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                 if ((faq.question || '').trim() && !(faq.answer || '').trim()) {
                     newErrors[`faqs[${index}].answer`] =
                         formValidationTranslation.faq_answer_required[language];
-                }
-                if (!(faq.question || '').trim() && (faq.answer || '').trim()) {
+                } else if (!(faq.question || '').trim() && (faq.answer || '').trim()) {
                     newErrors[`faqs[${index}].question`] =
                         formValidationTranslation.faq_question_required[language];
+                } else if (!(faq.question || '').trim() && !(faq.answer || '').trim()) {
+                    newErrors[`faqs[${index}].question`] =
+                        formValidationTranslation.faq_both_or_none[language];
+                    newErrors[`faqs[${index}].answer`] =
+                        formValidationTranslation.faq_both_or_none[language];
+                } else {
+                    if ((faq.question || '').trim().length < 3) {
+                        newErrors[`faqs[${index}].question`] =
+                            formValidationTranslation.faq_question_too_short[language];
+                    }
+                    if ((faq.answer || '').trim().length < 3) {
+                        newErrors[`faqs[${index}].answer`] =
+                            formValidationTranslation.faq_answer_too_short[language];
+                    }
                 }
             });
         } else if (step === 5) {
@@ -244,13 +257,10 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
             // Show success message
             setSuccessMessage('product_updated_successfully');
 
-            // Reset form state
-            setHasChanges(false);
-
             // Wait a bit before redirecting
             setTimeout(() => {
                 onSuccess();
-            }, 1500);
+            });
         } catch (error) {
             setErrors({
                 submit: (error as Error).message || 'AN_ERROR_OCCURRED',
@@ -260,7 +270,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
         }
     };
 
-    if (showPlanNotice) return <PlanSubscriptionModal />;
+    if (showPlanNotice) return <PlanSubscriptionModal onClose={()=> setShowPlanNotice(false)} />;
 
     return (
         <div className={styles.editProductContainer}>

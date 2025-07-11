@@ -4,7 +4,7 @@ import { useState } from 'react';
 import styles from './edit-sections.module.css';
 import { AuthService } from '../../services/auth.service';
 import { AgentType } from '../../services/types/auth';
-import { africanCountries, cameroonRegions } from '../../constants/countries.constant';
+import { africanCountries, cameroonRegionSpeudo } from '../../constants/countries.constant';
 import { UpdateProductFormDataType, UpdateProductType } from '../../services/types/products';
 import DeliveryAgentModal from '../delivery-agent-modal';
 import { useLanguage } from '../../language-provider';
@@ -78,7 +78,7 @@ export default function EditLocationInfo({ formData, onChange, errors }: EditLoc
         setShowAgentModal(false);
         setAgentSearchError('');
     };
-
+    
     return (
         <div className={styles.formSection}>
             <h2 className={styles.sectionTitle}>{t('location_info_title')}</h2>
@@ -94,11 +94,11 @@ export default function EditLocationInfo({ formData, onChange, errors }: EditLoc
                     // onChange={(e) => onChange('country', e.target.value)}
                     disabled
                 >
-                    {/* {africanCountries.map((c) => (
+                    {africanCountries.map((c) => (
                         <option key={c} value={c}>
                             {c}
                         </option>
-                    ))} */}
+                    ))}
                 </select>
                 <p className={styles.helpText}>{t('country_help_text')}</p>
             </div>
@@ -108,20 +108,26 @@ export default function EditLocationInfo({ formData, onChange, errors }: EditLoc
                     {t('regions_label')} <span className={styles.required}>*</span>
                 </label>
                 <div className={`${styles.checkboxGrid} ${errors.region ? styles.inputError : ''}`}>
-                    {cameroonRegions[language].map((r) => (
-                        <div key={r} className={styles.checkboxGroup}>
-                            <input
-                                type="checkbox"
-                                id={`region-${r}`}
-                                checked={[...(formData.region || [])].includes(r)}
-                                onChange={() => handleRegionChange(r)}
-                                className={styles.checkbox}
-                            />
-                            <label htmlFor={`region-${r}`} className={styles.checkboxLabel}>
-                                {r}
-                            </label>
-                        </div>
-                    ))}
+                    {Object.keys(cameroonRegionSpeudo).map((r) => {
+                        return (
+                            <div key={r} className={styles.checkboxGroup}>
+                                <input
+                                    type="checkbox"
+                                    id={`region-${r}`}
+                                    checked={[...(formData.region || [])].includes(r)}
+                                    onChange={() => handleRegionChange(r)}
+                                    className={styles.checkbox}
+                                />
+                                <label htmlFor={`region-${r}`} className={styles.checkboxLabel}>
+                                    {
+                                        cameroonRegionSpeudo[
+                                            r as keyof typeof cameroonRegionSpeudo
+                                        ][language]
+                                    }
+                                </label>
+                            </div>
+                        );
+                    })}
                 </div>
                 {errors.region && <span className={styles.errorText}>{errors.region}</span>}
                 <p className={styles.helpText}>{t('regions_help_text')}</p>
@@ -183,11 +189,21 @@ export default function EditLocationInfo({ formData, onChange, errors }: EditLoc
                         <div className={styles.selectedAgent}>
                             <div className={styles.agentInfo}>
                                 <span className={styles.agentId}>{formData.deliveryAgentName}</span>
-                                <span className={styles.agentName}>
-                                    {formData.deliveryAgentRegion
-                                        ? formData.deliveryAgentRegion.join(' | ')
-                                        : ''}
-                                </span>
+                                {formData.deliveryAgentRegion && (
+                                    <span className={styles.agentName}>
+                                        {formData.deliveryAgentRegion
+                                            .map((reg) =>
+                                                cameroonRegionSpeudo[
+                                                    reg as keyof typeof cameroonRegionSpeudo
+                                                ]
+                                                    ? cameroonRegionSpeudo[
+                                                          reg as keyof typeof cameroonRegionSpeudo
+                                                      ][language]
+                                                    : reg
+                                            )
+                                            .join(' | ')}
+                                    </span>
+                                )}
                             </div>
                             <button
                                 type="button"

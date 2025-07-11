@@ -4,14 +4,21 @@ import { useRouter } from 'next/navigation';
 import styles from './plan-subscription-modal.module.css';
 import { useLanguage } from '../language-provider';
 
-export default function PlanSubscriptionModal() {
+interface PlanSubscriptionModalProps {
+    onClose: () => void;
+}
+
+export default function PlanSubscriptionModal({ onClose }: PlanSubscriptionModalProps) {
     const router = useRouter();
     const { t } = useLanguage();
     return (
-        <div className={styles.modalOverlay}>
+        <div className={styles.modalOverlay} onClick={() => onClose()}>
             <div className={styles.modalContent}>
                 <div className={styles.modalHeader}>
                     <h2>{t('plan_notice_title')}</h2>
+                    <button className={styles.closeButton} onClick={() => onClose()}>
+                        ×
+                    </button>
                 </div>
                 <div className={styles.modalBody}>
                     <div

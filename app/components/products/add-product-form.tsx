@@ -294,7 +294,7 @@ export default function AddProductForm() {
         }
     };
 
-    if (showPlanNotice) return <PlanSubscriptionModal />;
+    if (showPlanNotice) return <PlanSubscriptionModal onClose={() => setShowPlanNotice(false)} />;
 
     // If the product was successfully submitted, show the success screen
     if (isSubmitted) {
@@ -315,7 +315,7 @@ export default function AddProductForm() {
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     className={styles.arrowBack}
-                    onClick={() => router.back()}
+                    onClick={() => router.push('/dashboard/products')}
                 >
                     <path
                         d="m15 18-6-6 6-6"
@@ -435,7 +435,11 @@ export default function AddProductForm() {
                             className={styles.submitButton}
                             disabled={isSubmitting}
                         >
-                            {isSubmitting ? `${t('adding_product_button')}...` : t('c')}
+                            {isSubmitting
+                                ? `${t('adding_product_button')}...`
+                                : errors.submit
+                                ? t('try_again')
+                                : t('upload_product_button')}
                         </button>
                     )}
 

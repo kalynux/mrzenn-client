@@ -53,7 +53,7 @@ export default function WhatsAppRichEditor({
                 textarea.focus();
                 textarea.selectionStart = start + prefix.length;
                 textarea.selectionEnd = start + prefix.length;
-            }, 0);
+            });
         } else {
             // Apply formatting to selected text
             const newText =
@@ -65,7 +65,7 @@ export default function WhatsAppRichEditor({
                 textarea.focus();
                 textarea.selectionStart = start + prefix.length;
                 textarea.selectionEnd = start + prefix.length + selectedText.length;
-            }, 0);
+            });
         }
     };
 
@@ -103,7 +103,7 @@ export default function WhatsAppRichEditor({
                 textarea.focus();
                 textarea.selectionStart = lineStart + prefix.length;
                 textarea.selectionEnd = lineStart + prefix.length;
-            }, 0);
+            });
         } else {
             // Apply formatting to each line in the selection
             const number = Number(prefix);
@@ -122,7 +122,7 @@ export default function WhatsAppRichEditor({
                 textarea.focus();
                 textarea.selectionStart = start;
                 textarea.selectionEnd = start + formattedText.length;
-            }, 0);
+            });
         }
     };
 

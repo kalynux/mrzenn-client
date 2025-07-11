@@ -1,5 +1,6 @@
 'use client';
 
+import { cameroonRegionSpeudo } from '../../constants/countries.constant';
 import { useLanguage } from '../../language-provider';
 import styles from './location-info.module.css';
 
@@ -9,7 +10,7 @@ interface LocationInfoProps {
 }
 
 export default function LocationInfo({ country, regions }: LocationInfoProps) {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     return (
         <div className={styles.locationInfo}>
             <div className={styles.country}>
@@ -39,7 +40,11 @@ export default function LocationInfo({ country, regions }: LocationInfoProps) {
                 <div className={styles.regionTags}>
                     {regions.map((region, index) => (
                         <span key={index} className={styles.regionTag}>
-                            {region}
+                            {cameroonRegionSpeudo[region as keyof typeof cameroonRegionSpeudo]
+                                ? cameroonRegionSpeudo[region as keyof typeof cameroonRegionSpeudo][
+                                      language
+                                  ]
+                                : region}
                         </span>
                     ))}
                 </div>

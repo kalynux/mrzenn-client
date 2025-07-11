@@ -39,7 +39,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                     className={styles.arrowBack}
-                    onClick={() => router.back()}
+                    onClick={() => router.push('/dashboard/products')}
                 >
                     <path
                         d="m15 18-6-6 6-6"
@@ -54,7 +54,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
                         <div className={styles.productTitle}>{product.name}</div>
                         <div
                             className={`${styles.statusBadge} ${
-                                product.isAvailable ? styles.active : styles.inactive
+                                product.isActive ? styles.active : styles.inactive
                             }`}
                         >
                             {product.isActive ? t('active_status') : t('inactive_status')}

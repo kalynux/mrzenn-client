@@ -60,7 +60,10 @@ export default function EditProductPage() {
         return (
             <div className={styles.errorContainer}>
                 <p className={styles.errorMessage}>{t('product_not_found')}</p>
-                <button className={styles.backButton} onClick={() => router.back()}>
+                <button
+                    className={styles.backButton}
+                    onClick={() => router.push('/dashboard/products')}
+                >
                     {t('back_to_products_button')}
                 </button>
             </div>

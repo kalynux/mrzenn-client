@@ -10,6 +10,7 @@ import utils from '../services/utils.service';
 import { useLanguage } from '../language-provider';
 import { ProductService } from '../services/product.service';
 import { appInfo } from '@/app/data/appInfo';
+import { cameroonRegionSpeudo } from '../constants/countries.constant';
 
 interface ProductCardProps {
     product: ProductType;
@@ -452,7 +453,13 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                         <div className={styles.regionTags}>
                             {product.region.map((region, index) => (
                                 <span key={index} className={styles.regionTag}>
-                                    {region}
+                                    {cameroonRegionSpeudo[
+                                        region as keyof typeof cameroonRegionSpeudo
+                                    ]
+                                        ? cameroonRegionSpeudo[
+                                              region as keyof typeof cameroonRegionSpeudo
+                                          ][language]
+                                        : region}
                                 </span>
                             ))}
                         </div>

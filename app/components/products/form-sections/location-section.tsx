@@ -5,7 +5,7 @@ import DeliveryAgentModal from '../delivery-agent-modal';
 import styles from '../add-product-form.module.css';
 import { UserPlanLimitType } from '../../services/types/plans';
 import { AuthService } from '../../services/auth.service';
-import { africanCountries, cameroonRegions } from '../../constants/countries.constant';
+import { africanCountries, cameroonRegionSpeudo } from '../../constants/countries.constant';
 import { AgentType } from '../../services/types/auth';
 import { ProductFormDataType } from '../../services/types/products';
 import { useLanguage } from '../../language-provider';
@@ -116,7 +116,7 @@ export default function LocationSection({
                     {t('regions_label')} <span className={styles.required}>*</span>
                 </label>
                 <div className={`${styles.checkboxGrid} ${errors.region ? styles.inputError : ''}`}>
-                    {cameroonRegions[language].map((region) => (
+                    {Object.keys(cameroonRegionSpeudo).map((region) => (
                         <div key={region} className={styles.checkboxGroup}>
                             <input
                                 type="checkbox"
@@ -126,7 +126,11 @@ export default function LocationSection({
                                 className={styles.checkbox}
                             />
                             <label htmlFor={`region-${region}`} className={styles.checkboxLabel}>
-                                {region}
+                                {
+                                    cameroonRegionSpeudo[
+                                        region as keyof typeof cameroonRegionSpeudo
+                                    ][language]
+                                }
                             </label>
                         </div>
                     ))}
@@ -199,9 +203,21 @@ export default function LocationSection({
                                 <span className={styles.agentName}>
                                     {formData.deliveryAgentName}
                                 </span>
-                                <span className={styles.agentData}>
-                                    {formData.deliveryAgentRegion.join(' | ')}
-                                </span>
+                                {formData.deliveryAgentRegion && (
+                                    <span className={styles.agentData}>
+                                        {formData.deliveryAgentRegion
+                                            .map((reg) =>
+                                                cameroonRegionSpeudo[
+                                                    reg as keyof typeof cameroonRegionSpeudo
+                                                ]
+                                                    ? cameroonRegionSpeudo[
+                                                          reg as keyof typeof cameroonRegionSpeudo
+                                                      ][language]
+                                                    : reg
+                                            )
+                                            .join(' | ')}
+                                    </span>
+                                )}
                             </div>
                             <button
                                 type="button"

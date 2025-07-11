@@ -84,7 +84,7 @@ export default function PaymentConfirmationModal({ onClose, data }: PaymentConfi
                     setStatusMessage('FAILED');
                     setTimeout(() => {
                         onClose();
-                    }, 2500);
+                    }, 1000);
                     return;
                 } else if (
                     paymentStatus.status.toUpperCase() ===
@@ -93,7 +93,7 @@ export default function PaymentConfirmationModal({ onClose, data }: PaymentConfi
                     setStatusMessage('SUCCESS');
                     setTimeout(() => {
                         onClose();
-                    }, 2500);
+                    });
                     return;
                 } else {
                     return setStatusMessage('PENDING');

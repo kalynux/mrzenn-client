@@ -99,7 +99,7 @@ export default function RequestForm({ commands }: RequestFormProps) {
                     textareaRef.current.setSelectionRange(newPosition, newPosition);
                     setCursorPosition(newPosition);
                 }
-            }, 0);
+            });
 
             // Clear suggestions
             setSuggestions([]);

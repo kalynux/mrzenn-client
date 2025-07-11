@@ -1712,6 +1712,10 @@ export const translations: Translations = {
         en: 'Product Added Successfully!',
         fr: 'Produit ajouté avec succès !',
     },
+    product_edited_success: {
+        en: 'Product edited successfully!',
+        fr: 'Produit modifié avec succès !',
+    },
     product_added_message_start: {
         en: 'Your product',
         fr: 'Votre produit',
@@ -2267,6 +2271,10 @@ export const translations: Translations = {
     PYS200: {
         en: 'Your payment status has not changed yet. Please check back again later.',
         fr: "Le statut de votre paiement n'a pas encore changé. Veuillez réessayer plus tard.",
+    },
+    NO_PLAN_AVAILABLE: {
+        en: "You don't have an active plan. Please subscribe to a plan to continue.",
+        fr: "Vous n'avez pas de forfait actif. Veuillez souscrire à un forfait pour continuer.",
     },
     // STATUS
     COMPLETE: {

@@ -6,6 +6,7 @@ import { AuthService } from '../services/auth.service';
 import { AgentType } from '../services/types/auth';
 import utils from '../services/utils.service';
 import { useLanguage } from '../language-provider';
+import { cameroonRegionSpeudo } from '../constants/countries.constant';
 
 // interface DeliveryAgent {
 //     id: string;
@@ -20,7 +21,7 @@ interface DeliveryAgentModalProps {
 }
 
 export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentModalProps) {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [searchTerm, setSearchTerm] = useState('');
     const [deliveryAgents, setDeliveryAgents] = useState<AgentType[] | []>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -116,7 +117,13 @@ export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentM
                                     <div className={styles.agentRegions}>
                                         {agent.region.map((region) => (
                                             <span key={region} className={styles.regionTag}>
-                                                {region}
+                                                {cameroonRegionSpeudo[
+                                                    region as keyof typeof cameroonRegionSpeudo
+                                                ]
+                                                    ? cameroonRegionSpeudo[
+                                                          region as keyof typeof cameroonRegionSpeudo
+                                                      ][language]
+                                                    : region}
                                             </span>
                                         ))}
                                     </div>

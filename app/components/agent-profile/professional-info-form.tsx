@@ -7,7 +7,7 @@ import { ChevronDown, ChevronUp, Save, X, Plus, Minus } from 'lucide-react';
 import styles from './profile-forms.module.css';
 import { DeliveryAgent, RegisterDeliveryAgent, UpdateUser } from '../services/types/auth';
 import { useAuthStore } from '@/app/store/useAuthStore';
-import { cameroonRegions } from '../constants/countries.constant';
+import { cameroonRegionSpeudo } from '../constants/countries.constant';
 import { useLanguage } from '../language-provider';
 
 // interface ProfessionalInfoData {
@@ -100,7 +100,7 @@ export default function ProfessionalInfoForm({
                                         className={styles.select}
                                     >
                                         <option value="">{t('select_region_placeholder')}</option>
-                                        {cameroonRegions[language].map((reg) => (
+                                        {Object.keys(cameroonRegionSpeudo).map((reg) => (
                                             <option
                                                 key={reg}
                                                 value={reg}
@@ -109,7 +109,11 @@ export default function ProfessionalInfoForm({
                                                     formData.region[index] !== reg
                                                 }
                                             >
-                                                {reg}
+                                                {
+                                                    cameroonRegionSpeudo[
+                                                        reg as keyof typeof cameroonRegionSpeudo
+                                                    ][language]
+                                                }
                                             </option>
                                         ))}
                                     </select>
