@@ -30,6 +30,7 @@ export default function EditDeliveryOptions({
             // Remove the method if it's already selected
             currentMethods.splice(index, 1);
             onChange('deliveryMethods', currentMethods);
+            if (!currentMethods.includes('home_delivery')) onChange('hasDeliveryFee', false);
         }
     };
 
@@ -75,6 +76,30 @@ export default function EditDeliveryOptions({
                     <span className={styles.errorText}>{errors['delivery.methods']}</span>
                 )}
                 <p className={styles.helpText}>{t('delivery_methods_help')}</p>
+            </div>
+
+            <div className={styles.formGroup}>
+                <div className={styles.checkboxGroup}>
+                    <input
+                        type="checkbox"
+                        id="hasDeliveryFee"
+                        checked={formData.hasDeliveryFee}
+                        onChange={(e) => onChange('hasDeliveryFee', e.target.checked)}
+                        className={styles.checkbox}
+                        disabled={!(formData.deliveryMethods || []).includes('home_delivery')}
+                    />
+                    <label
+                        htmlFor="hasDeliveryFee"
+                        className={`${styles.checkboxLabel} ${
+                            !formData.deliveryMethods?.includes('home_delivery')
+                                ? styles.disabled
+                                : {}
+                        }`}
+                    >
+                        {t('add_delivery_fee_label')}
+                    </label>
+                </div>
+                <p className={styles.helpText}>{t('delivery_fee_help')}</p>
             </div>
 
             <div className={styles.formGroup}>

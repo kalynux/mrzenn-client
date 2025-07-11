@@ -323,22 +323,6 @@ export default function BasicInfoSection({
                     <span className={styles.errorText}>{errors.description}</span>
                 )}
             </div>
-
-            <div className={styles.formGroup}>
-                <div className={styles.checkboxGroup}>
-                    <input
-                        type="checkbox"
-                        id="hasDeliveryFee"
-                        checked={formData.hasDeliveryFee}
-                        onChange={(e) => onChange('hasDeliveryFee', e.target.checked)}
-                        className={styles.checkbox}
-                    />
-                    <label htmlFor="hasDeliveryFee" className={styles.checkboxLabel}>
-                        {t('add_delivery_fee_label')}
-                    </label>
-                </div>
-                <p className={styles.helpText}>{t('delivery_fee_help')}</p>
-            </div>
         </div>
     );
 }

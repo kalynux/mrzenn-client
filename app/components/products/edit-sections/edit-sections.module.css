@@ -80,6 +80,7 @@
     font-size: 0.75rem;
     color: var(--text-secondary);
     margin-top: 0.25rem;
+    opacity: 0.7;
 }
 
 .checkboxContainer {
@@ -280,13 +281,13 @@
 }
 
 .selectedAgent {
-  margin-top: 1rem;
-  padding: 0.75rem;
-  background-color: rgba(159, 37, 211, 0.1);
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background-color: rgba(159, 37, 211, 0.1);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .agentInfo {
@@ -371,6 +372,10 @@
 .removeFaqButton svg {
     width: 0.875rem;
     height: 0.875rem;
+}
+
+.disabled {
+    color: var(--border-color);
 }
 
 .addFaqButton {
