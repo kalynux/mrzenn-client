@@ -27,7 +27,6 @@ export default function ConnectPage() {
         // Check if user was redirected from a protected route
         const redirect = searchParams.get('redirect');
         const role = searchParams.get('role');
-        console.log({ redirect, role });
         if (redirect) {
             setRedirectPath(redirect);
         }

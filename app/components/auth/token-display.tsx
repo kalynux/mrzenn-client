@@ -34,7 +34,7 @@ export default function TokenDisplay({ whatsappNumber, onClose }: TokenDisplayPr
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch (err) {
-            console.error('Failed to copy token:', err);
+            // console.error('Failed to copy token:', err);
         }
     };
 

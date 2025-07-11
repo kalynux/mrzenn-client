@@ -29,7 +29,6 @@ export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentM
 
     const fetchDeliveryAgent = useCallback(async () => {
         try {
-            console.log(deliveryAgents);
             if (!deliveryAgents.length) {
                 const authService = new AuthService();
                 const agents = await authService.getAgents();

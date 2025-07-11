@@ -33,7 +33,6 @@ export const useAuthStore = create<AuthState>()(
                     });
                     return { error: false };
                 } catch (error) {
-                    console.error('Auth error:', error);
                     return { error: (error as Error).message };
                 } finally {
                     set({ isLoading: false });
@@ -53,7 +52,6 @@ export const useAuthStore = create<AuthState>()(
                     });
                     return { error: false };
                 } catch (error) {
-                    console.error('Login error:', error);
                     return { error: (error as Error).message };
                 } finally {
                     set({ isLoading: false });
@@ -69,7 +67,6 @@ export const useAuthStore = create<AuthState>()(
                     set({ resetToken });
                     return { error: false };
                 } catch (error) {
-                    console.error('Login error:', error);
                     return { error: (error as Error).message };
                 } finally {
                     set({ isLoading: false });

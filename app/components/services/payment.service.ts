@@ -24,7 +24,7 @@ export class PaymentService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return { success, data, message };
         } catch (error) {
@@ -48,7 +48,7 @@ export class PaymentService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return { success, data, message };
         } catch (error) {

@@ -82,7 +82,6 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
 
     const fetchUserPlan = useCallback(async () => {
         const userPlan = await getPlan();
-        console.log({ userPlan });
         if (
             !userPlan ||
             (typeof userPlan === 'object' && 'error' in userPlan) ||
@@ -123,7 +122,6 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                     }
                 });
 
-                console.log({ newErrors });
                 return newErrors;
             });
         } else if (errors[field]) {

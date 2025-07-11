@@ -36,7 +36,7 @@ export default function AgentHomeDashboard() {
         setLoading(false)
       }, 1000)
     } catch (error) {
-      console.error("Error fetching dashboard stats:", error)
+      // console.error("Error fetching dashboard stats:", error)
       setLoading(false)
     }
   }

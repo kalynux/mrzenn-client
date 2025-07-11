@@ -28,7 +28,7 @@ export class PlanService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data;
         } catch (error) {
@@ -45,7 +45,7 @@ export class PlanService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data[0];
         } catch (error) {
@@ -63,7 +63,7 @@ export class PlanService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data;
         } catch (error) {
@@ -84,7 +84,7 @@ export class PlanService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data;
         } catch (error) {
@@ -102,7 +102,7 @@ export class PlanService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data;
         } catch (error) {
@@ -122,7 +122,7 @@ export class PlanService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return { data, message };
         } catch (error) {
@@ -140,7 +140,7 @@ export class PlanService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data;
         } catch (error) {

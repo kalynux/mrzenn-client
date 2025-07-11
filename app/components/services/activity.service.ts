@@ -20,7 +20,7 @@ export class ActivityService extends HttpService {
 
             const { success, data, message } = await super.send(reqData);
             if (!success || !data) throw new Error(message);
-            console.log(data);
+            if (!this.isProd) console.log(data);
             return this.groupConversations(data);
         } catch (error) {
             throw error;

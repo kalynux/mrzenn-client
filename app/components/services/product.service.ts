@@ -26,7 +26,7 @@ export class ProductService extends HttpService {
             super.requestDuration = 0;
             super.bodyType = 'form';
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data;
         } catch (error) {
@@ -44,7 +44,7 @@ export class ProductService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data;
         } catch (error) {
@@ -62,7 +62,7 @@ export class ProductService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data;
         } catch (error) {
@@ -81,7 +81,7 @@ export class ProductService extends HttpService {
 
             super.bodyType = 'form';
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data;
         } catch (error) {
@@ -152,7 +152,7 @@ export class ProductService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data;
         } catch (error) {
@@ -170,7 +170,7 @@ export class ProductService extends HttpService {
             };
 
             const { success, data, message } = await super.send(reqData);
-            console.log({ success, data, message });
+            if (!this.isProd) console.log({ success, data, message });
             if (!success) throw new Error(message);
             return data;
         } catch (error) {

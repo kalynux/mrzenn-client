@@ -21,7 +21,6 @@ export const useUserPlanStore = create<UserPlanState>()(
                         set({ userPlan: planData });
                         return planData;
                     } catch (error) {
-                        console.error('UserPlan error:', error);
                         return { error: (error as Error).message || 'Error getting user plan' };
                     } finally {
                         set({ isLoading: false });

@@ -60,7 +60,6 @@ export default function LocationSection({
             }
 
             const authService = new AuthService();
-            console.log('fsqfsdfsqfsf');
             const agentData = await authService.getAgentByCode(agentSearchCode.trim());
 
             if (agentData && !('message' in agentData)) {

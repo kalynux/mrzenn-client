@@ -12,10 +12,12 @@ class HttpService {
     private endPoint: typeof endPoint;
     private contentType: 'json' | 'form';
     private timeout: number;
+    public isProd: boolean;
 
     constructor(timeout: number = 60000, contentType: 'json' | 'form' = 'json') {
         this.contentType = contentType;
         this.timeout = timeout;
+        this.isProd = process.env.NODE_ENV === 'production';
         this.apiUrl =
             process.env.NODE_ENV === 'production'
                 ? process.env.NEXT_PUBLIC_PROD_SERVER_URL || ''
@@ -69,11 +71,10 @@ class HttpService {
                 }
 
                 config.withCredentials = true; // Include credentials in requests
-                console.log('Request send:', config);
                 return config;
             },
             (error) => {
-                console.error('Request error:', error);
+                if (!this.isProd) console.error('Request error:', error);
                 return Promise.reject(error);
             }
         );
@@ -81,16 +82,17 @@ class HttpService {
         // Response Interceptor
         this.axiosInstance.interceptors.response.use(
             (response: AxiosResponse) => {
-                console.log('Response received:', response);
                 return response;
             },
             (error) => {
-                if (error.code === 'ECONNABORTED') {
-                    console.error('Request timeout:', error);
-                } else if (!navigator.onLine) {
-                    console.error('Device is offline');
-                } else {
-                    console.error('Response error:', error);
+                if (!this.isProd) {
+                    if (error.code === 'ECONNABORTED') {
+                        console.error('Request timeout:', error);
+                    } else if (!navigator.onLine) {
+                        console.error('Device is offline');
+                    } else {
+                        console.error('Response error:', error);
+                    }
                 }
                 return Promise.reject(error);
             }
@@ -98,10 +100,9 @@ class HttpService {
     }
 
     send({ route, method = 'POST', data = {}, backAction }: SendParams): Promise<SendResponse> {
-        console.log({ route, method, data, backAction });
+        if (!this.isProd) console.log({ route, method, data, backAction });
         return new Promise(async (resolve, reject) => {
             const url = (this.endPoint[route] as Record<string, string>)[backAction];
-            console.log({ APIRUL: this.apiUrl, endpoint: url });
             if (!!url) {
                 try {
                     const response = await this.axiosInstance.request({

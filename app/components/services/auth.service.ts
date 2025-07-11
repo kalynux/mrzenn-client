@@ -13,10 +13,9 @@ export class AuthService extends HttpService {
     getUser = async (): Promise<User | null> => {
         try {
             const user = StorageService.get('user');
-            console.log({ SAVEDUSER: user });
             return user ? JSON.parse(user) : null;
         } catch (error) {
-            console.error('Error getting user:', error);
+            if (!this.isProd) console.error('Error getting user:', error);
             throw new Error('Failed to get user');
         }
     };
@@ -32,7 +31,6 @@ export class AuthService extends HttpService {
 
             const { success, data, message } = await super.send(reqData);
             if (!success || !data) throw new Error(message);
-            console.log(data);
             return data;
         } catch (error) {
             throw error;
@@ -50,7 +48,6 @@ export class AuthService extends HttpService {
 
             const { success, data, message } = await super.send(reqData);
             if (!success || !data) throw new Error(message);
-            console.log(data);
             return data;
         } catch (error) {
             throw error;
@@ -68,7 +65,6 @@ export class AuthService extends HttpService {
 
             const { success, data, message } = await super.send(reqData);
             if (!success) throw new Error(message);
-            console.log(data);
             return data;
         } catch (error) {
             throw error;
@@ -86,7 +82,6 @@ export class AuthService extends HttpService {
 
             const { success, data, message } = await super.send(reqData);
             if (!success) throw new Error(message);
-            console.log(data);
             return data;
         } catch (error) {
             throw error;
@@ -104,7 +99,6 @@ export class AuthService extends HttpService {
 
             const { success, data, message } = await super.send(reqData);
             if (!success) throw new Error(message);
-            console.log(data);
             return data;
         } catch (error) {
             throw error;
@@ -121,7 +115,6 @@ export class AuthService extends HttpService {
 
             const { success, data, message } = await super.send(reqData);
             if (!success) throw new Error(message);
-            console.log(data);
             return data;
         } catch (error) {
             throw error;
@@ -139,7 +132,6 @@ export class AuthService extends HttpService {
 
             const { success, data, message } = await super.send(reqData);
             if (!success) throw new Error(message);
-            console.log(data);
             return data;
         } catch (error) {
             throw error;
@@ -150,7 +142,7 @@ export class AuthService extends HttpService {
         try {
             StorageService.save('avatar', url);
         } catch (error) {
-            console.error('Error saving your avatar:', error);
+            if (!this.isProd) console.error('Error saving your avatar:', error);
             throw new Error('Failed to save your avatar');
         }
     };
@@ -160,7 +152,7 @@ export class AuthService extends HttpService {
             const data = StorageService.get('avatar');
             return data || '';
         } catch (error) {
-            console.error('Error getting user:', error);
+            if (!this.isProd) console.error('Error getting user:', error);
             throw new Error('Failed to get user');
         }
     };
@@ -175,7 +167,6 @@ export class AuthService extends HttpService {
 
             const { success, data, message } = await super.send(reqData);
             if (!success) throw new Error(message);
-            console.log(data);
             return data;
         } catch (error) {
             throw error;
