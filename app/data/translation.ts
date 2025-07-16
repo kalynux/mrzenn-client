@@ -2276,6 +2276,10 @@ export const translations: Translations = {
         en: "You don't have an active plan. Please subscribe to a plan to continue.",
         fr: "Vous n'avez pas de forfait actif. Veuillez souscrire à un forfait pour continuer.",
     },
+    CAN_NOT_SEND_YOU_MESSAGE: {
+        en: "We're unable to send you a confirmation message right now. To continue with your order, please send us a message (/interested) on WhatsApp first.",
+        fr: "Nous ne pouvons pas vous envoyer de message de confirmation pour le moment. Pour poursuivre votre commande, veuillez d'abord nous envoyer un message (/intéressé) sur WhatsApp.",
+    },
     // STATUS
     COMPLETE: {
         en: 'Complete',
