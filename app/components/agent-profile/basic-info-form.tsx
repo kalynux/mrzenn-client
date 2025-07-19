@@ -63,6 +63,18 @@ export default function BasicInfoForm({ data, isActive, onToggle }: BasicInfoFor
             {isActive && (
                 <div className={styles.sectionContent}>
                     <form onSubmit={handleSubmit} className={styles.form}>
+                        <div className={styles.formGroup}>
+                            <label className={styles.label}>{t('company_name_label')}</label>
+                            <input
+                                type="text"
+                                value={formData.shopName || ''}
+                                onChange={(e) =>
+                                    setFormData({ ...formData, shopName: e.target.value })
+                                }
+                                disabled={!isEditing}
+                                className={styles.input}
+                            />
+                        </div>
                         <div className={styles.formGrid}>
                             <div className={styles.formGroup}>
                                 <label className={styles.label}>{t('full_name_label')} *</label>

@@ -19,6 +19,7 @@ export default function RegistrationForm() {
     const { t, language } = useLanguage();
     const [formData, setFormData] = useState({
         name: '',
+        shopName: '',
         primaryPhone: '',
         whatsapp: '',
         email: '',
@@ -75,6 +76,7 @@ export default function RegistrationForm() {
 
         const result = await register({
             name: formData.name,
+            shopName: formData.shopName,
             primaryPhone: formData.primaryPhone.trim(),
             whatsapp: formData.whatsapp.trim(),
             ...(formData.email ? { email: formData.email } : {}),
@@ -139,6 +141,24 @@ export default function RegistrationForm() {
                     {errors.name && <span className={styles.fieldError}>{errors.name}</span>}
                 </div>
 
+                <div className={styles.inputGroup}>
+                    <label htmlFor="shopName" className={styles.label}>
+                        {t('label_shop_name')} *
+                    </label>
+                    <input
+                        type="text"
+                        id="shopName"
+                        name="shopName"
+                        value={formData.shopName}
+                        onChange={handleInputChange}
+                        className={`${styles.input} ${errors.shopName ? styles.inputError : ''}`}
+                        placeholder={t('placeholder_shop_name')}
+                        disabled={isLoading}
+                    />
+                    {errors.shopName && (
+                        <span className={styles.fieldError}>{errors.shopName}</span>
+                    )}
+                </div>
                 <div className={styles.inputGroup}>
                     <label htmlFor="language" className={styles.label}>
                         {t('language_label')} *

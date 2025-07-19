@@ -60,6 +60,7 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
         const validation = utils.validateUserUpdateForm(
             {
                 name: formData.name ?? '',
+                shopName: formData.shopName ?? '',
                 primaryPhone: formData.primaryPhone ?? '',
                 whatsapp: formData.whatsapp ?? '',
                 email: formData.email ?? '',
@@ -94,6 +95,23 @@ export default function ProfileForm({ profileData, onSubmit, isLoading }: Profil
                         disabled={isLoading}
                     />
                     {errors.name && <span className={styles.errorText}>{errors.name}</span>}
+                </div>
+
+                <div className={styles.formGroup}>
+                    <label htmlFor="shopName" className={styles.label}>
+                        {t('label_shop_name')} <span className={styles.required}>*</span>
+                    </label>
+                    <input
+                        type="text"
+                        id="shopName"
+                        name="shopName"
+                        value={formData.shopName}
+                        onChange={handleChange}
+                        className={`${styles.input} ${errors.shopName ? styles.inputError : ''}`}
+                        placeholder={t('placeholder_shop_name')}
+                        disabled={isLoading}
+                    />
+                    {errors.shopName && <span className={styles.errorText}>{errors.shopName}</span>}
                 </div>
 
                 <div className={styles.formGroup}>

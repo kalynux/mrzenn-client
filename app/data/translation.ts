@@ -1688,6 +1688,10 @@ export const translations: Translations = {
         en: 'Name',
         fr: 'Nom',
     },
+    by: {
+        en: 'By',
+        fr: 'Par',
+    },
     contact_whatsapp: {
         en: 'Contact on WhatsApp',
         fr: 'Contacter sur WhatsApp',
@@ -2124,6 +2128,18 @@ export const translations: Translations = {
         en: 'Name',
         fr: 'Nom',
     },
+    label_shop_name: {
+        en: 'Shop Name',
+        fr: 'Nom de la boutique',
+    },
+    placeholder_shop_name: {
+        en: 'Enter your shop name',
+        fr: 'Entrez le nom de votre boutique',
+    },
+    company_name_label: {
+        en: 'Company Name',
+        fr: "Nom de l'entreprise",
+    },
     placeholder_name: {
         en: 'Enter your full name',
         fr: 'Entrez votre nom complet',
@@ -2280,6 +2296,15 @@ export const translations: Translations = {
         en: "We're unable to send you a confirmation message right now. To continue with your order, please send us a message (/interested) on WhatsApp first.",
         fr: "Nous ne pouvons pas vous envoyer de message de confirmation pour le moment. Pour poursuivre votre commande, veuillez d'abord nous envoyer un message (/intéressé) sur WhatsApp.",
     },
+    PRODUCT_INACTIVE: {
+        en: "This product is currently inactive because the vendor's plan has expired.",
+        fr: 'Ce produit est actuellement inactif car le forfait du vendeur a expiré.',
+    },
+
+    PRODUCT_NOT_AVAILABLE: {
+        en: 'This product is currently not available. Please check back later or contact the vendor for more information.',
+        fr: "Ce produit n'est actuellement pas disponible. Veuillez réessayer plus tard ou contacter le vendeur pour plus d'informations.",
+    },
     // STATUS
     COMPLETE: {
         en: 'Complete',
@@ -2327,6 +2352,14 @@ export const formValidationTranslation = {
     name_min_length: {
         en: 'Name must be at least 3 characters',
         fr: 'Le nom doit contenir au moins 3 caractères',
+    },
+    shop_name_required: {
+        en: 'Shop name is required',
+        fr: 'Le nom de la boutique est requis',
+    },
+    shop_name_min_length: {
+        en: 'Shop name must be at least 2 characters',
+        fr: 'Le nom de la boutique doit contenir au moins 2 caractères',
     },
     whatsapp_required: {
         en: 'Your whatsapp number is required',

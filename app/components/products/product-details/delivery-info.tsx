@@ -71,7 +71,7 @@ export default function DeliveryInfo({
                                 {deliveryAgentId && typeof deliveryAgentId !== 'string' && (
                                     <div className={styles.agentInfo}>
                                         <p className={styles.agentName}>
-                                            {t('agent_name')}: {deliveryAgentId.name}
+                                            {t('by')}: {deliveryAgentId.shopName || deliveryAgentId.name}
                                         </p>
                                         <a
                                             href={`https://wa.me/${deliveryAgentId.whatsapp.replace(

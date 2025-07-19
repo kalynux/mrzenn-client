@@ -80,7 +80,7 @@ export default function LocationSection({
     // Handle delivery agent selection from modal
     const handleAgentSelect = (agentId: string, agent: AgentType) => {
         onChange('deliveryAgentId', agentId);
-        onChange('deliveryAgentName', agent.name);
+        onChange('deliveryAgentName', agent.shopName || agent.name);
         onChange('deliveryAgentRegion', agent.region);
         setShowAgentModal(false);
         setAgentSearchError('');

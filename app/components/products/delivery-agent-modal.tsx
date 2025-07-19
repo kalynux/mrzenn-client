@@ -103,7 +103,7 @@ export default function DeliveryAgentModal({ onSelect, onClose }: DeliveryAgentM
                                 onClick={() => onSelect(agent._id, agent)}
                             >
                                 <div className={styles.agentInfo}>
-                                    <span className={styles.agentName}>{agent.name}</span>
+                                    <span className={styles.agentName}>{agent.shopName || agent.name}</span>
                                     <span className={styles.agentData}>
                                         {agent.language === 'fr' ? t('french') : t('english')} |{' '}
                                         {t('standard')}:{' '}

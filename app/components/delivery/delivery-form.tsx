@@ -72,8 +72,11 @@ export default function DeliveryForm({ productId, initialData }: DeliveryFormPro
             setLoading(true);
             setError(null);
 
-            // const productService = new ProductService();
             const productData = await getProduct(productId);
+
+            if (!productData.isActive) throw new Error('PRODUCT_INACTIVE');
+            if (!productData.isAvailable) throw new Error('PRODUCT_NOT_AVAILABLE');
+
             setProduct(productData);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'AN_ERROR_OCCURRED');
@@ -104,7 +107,7 @@ export default function DeliveryForm({ productId, initialData }: DeliveryFormPro
                 <div className={styles.errorIcon}>⚠️</div>
                 <h3>{t('error_loading_product_title')}</h3>
                 <p>
-                    {t('error_loading_plans')}: {t(error)}
+                    {t('error_loading_product_title')}: {t(error)}
                 </p>
                 <button onClick={fetchProduct} className={styles.retryButton}>
                     {t('retry')}

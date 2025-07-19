@@ -24,6 +24,7 @@ interface ImageToReplace {
 
 export interface DeliveryAgent {
     _id: string;
+    shopName?: string;
     name: string;
     region: string[];
     whatsapp: string;

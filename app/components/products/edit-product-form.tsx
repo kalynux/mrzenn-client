@@ -60,7 +60,7 @@ export default function EditProductForm({ product, onSuccess }: EditProductFormP
                 ? []
                 : product.deliveryAgentId?.region || [],
         deliveryAgentName:
-            typeof product.deliveryAgentId === 'string' ? '' : product.deliveryAgentId?.name || '',
+            typeof product.deliveryAgentId === 'string' ? '' :  product.deliveryAgentId?.shopName || product.deliveryAgentId?.name || '',
     };
 
     const [formData, setFormData] = useState<UpdateProductFormDataType>(initialFormData);

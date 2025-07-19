@@ -37,8 +37,16 @@ export default function OrderForm({ product, initialData }: OrderFormProps) {
     const { language, t } = useLanguage();
     const [formData, setFormData] = useState<DeliveryFormData>({
         name: initialData.name || '',
-        whatsapp: initialData.tel.includes('+') ? initialData.tel : `+${initialData.tel}` || '',
-        phone: initialData.tel.includes('+') ? initialData.tel : `+${initialData.tel}` || '',
+        whatsapp: initialData.tel
+            ? initialData.tel.includes('+')
+                ? initialData.tel
+                : `+${initialData.tel}`
+            : '',
+        phone: initialData.tel
+            ? initialData.tel.includes('+')
+                ? initialData.tel
+                : `+${initialData.tel}`
+            : '',
         address: '',
         quantity: 1,
         deliveryType: 'standard',

@@ -152,6 +152,7 @@ class UtilityService {
     validateUserUpdateForm = (
         data: {
             name: string;
+            shopName: string;
             primaryPhone: string;
             whatsapp: string;
             email: string;
@@ -163,8 +164,14 @@ class UtilityService {
 
         if (!data.name.trim()) {
             errors.name = formValidationTranslation.name_required[lang];
-        } else if (data.name.length < 2) {
+        } else if (data.name.length < 5) {
             errors.name = formValidationTranslation.name_min_length[lang];
+        }
+
+        if (!data.shopName.trim()) {
+            errors.shopName = formValidationTranslation.shop_name_required[lang];
+        } else if (data.shopName.length < 2) {
+            errors.shopName = formValidationTranslation.shop_name_min_length[lang];
         }
 
         if (!data.primaryPhone.trim()) {

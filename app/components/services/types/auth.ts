@@ -17,6 +17,7 @@ export interface DeliveryFeeType {
 export interface DeliveryAgent {
     _id: string;
     name: string;
+    shopName?: string;
     whatsapp: string;
     primaryPhone: string;
     role: RoleType;
@@ -36,6 +37,7 @@ export interface DeliveryAgent {
 export interface Vendor {
     _id: string;
     name: string;
+    shopName: string;
     whatsapp: string;
     primaryPhone: string;
     role: RoleType;
@@ -74,6 +76,7 @@ export interface AuthState {
 
 export interface RegisterDeliveryAgent {
     name: string;
+    shopName: string;
     whatsapp: string;
     primaryPhone: string;
     email?: string;
@@ -88,6 +91,7 @@ export interface RegisterDeliveryAgent {
 
 export interface RegisterVendor {
     name: string;
+    shopName: string;
     primaryPhone: string;
     whatsapp: string;
     email?: string;
@@ -101,6 +105,7 @@ export interface RegisterVendor {
 export interface AgentType {
     _id: string;
     name: string;
+    shopName?: string;
     language: 'en' | 'fr';
     region: string[];
     isVerify: boolean;

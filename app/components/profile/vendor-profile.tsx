@@ -76,7 +76,7 @@ export default function VendorProfile() {
     return (
         <div className={styles.profileContainer}>
             <ProfileHeader
-                name={user.name}
+                name={user.shopName || user.name}
                 role={user.role}
                 isActive={user.isActive}
                 profileImage={user.logo?.[0]}

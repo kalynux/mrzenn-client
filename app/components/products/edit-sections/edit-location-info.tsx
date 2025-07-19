@@ -57,7 +57,7 @@ export default function EditLocationInfo({ formData, onChange, errors }: EditLoc
 
             if (agentData && !('message' in agentData)) {
                 onChange('deliveryAgentId', agentData._id);
-                onChange('deliveryAgentName', agentData.name);
+                onChange('deliveryAgentName', agentData.shopName || agentData.name);
                 onChange('deliveryAgentRegion', agentData.region);
                 setAgentSearchCode('');
             } else {
@@ -73,7 +73,7 @@ export default function EditLocationInfo({ formData, onChange, errors }: EditLoc
     // Handle delivery agent selection from modal
     const handleAgentSelect = (agentId: string, agent: AgentType) => {
         onChange('deliveryAgentId', agentId);
-        onChange('deliveryAgentName', agent.name);
+        onChange('deliveryAgentName', agent.shopName || agent.name);
         onChange('deliveryAgentRegion', agent.region);
         setShowAgentModal(false);
         setAgentSearchError('');

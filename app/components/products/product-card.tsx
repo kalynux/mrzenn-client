@@ -11,6 +11,14 @@ import { useLanguage } from '../language-provider';
 import { ProductService } from '../services/product.service';
 import { appInfo } from '@/app/data/appInfo';
 import { cameroonRegionSpeudo } from '../constants/countries.constant';
+import {
+    CheckCircle2,
+    CheckCircleIcon,
+    CheckIcon,
+    CopyCheckIcon,
+    CopyIcon,
+    PenIcon,
+} from 'lucide-react';
 
 interface ProductCardProps {
     product: ProductType;
@@ -134,6 +142,7 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
     };
 
     const onRetry = () => {
+        setUpdateError(null);
         if (retryFunc === 'status') return onToggleStatus(product._id);
         if (retryFunc === 'delivery') return onToggleDeliveryFee(product._id);
         if (retryFunc === 'delete') return confirmDelete();
@@ -364,46 +373,17 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                             </div>
                         </div>
                         <div className={styles.productHeader}>
-                            <p className={styles.productCode}>
+                            <div onClick={copyLinkToWhatsapp} className={styles.productCode}>
                                 {t('code')}: {product.product_code}
-                            </p>
-                            <button
-                                className={styles.optionsButton}
-                                onClick={copyLinkToWhatsapp}
-                                aria-label="Product options"
-                                aria-expanded={isDropdownOpen}
-                            >
-                                {!copied ? (
-                                    <svg
-                                        viewBox="0 0 24 24"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <path
-                                            d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                        />
-                                        <path
-                                            d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                        />
-                                        <path
-                                            d="M3 5h4m-2 2v-4"
-                                            stroke="currentColor"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                        />
-                                    </svg>
-                                ) : (
-                                    '✓'
-                                )}
-                            </button>
+                                <button
+                                    className={styles.optionsButton}
+                                    aria-label="Product options"
+                                    aria-expanded={isDropdownOpen}
+                                >
+                                    {!copied ? <CopyIcon /> : <CheckCircle2 />}
+                                </button>
+                            </div>
                         </div>
-
                         <div className={styles.productPrice}>
                             {utils.formatCurrency(Number(product.price), language)}
                         </div>
@@ -463,12 +443,20 @@ export default function ProductCard({ product, onUpdate, onDelete }: ProductCard
                                 </span>
                             ))}
                         </div>
-                        <Link
-                            href={`/dashboard/products/${product._id}`}
-                            className={styles.viewDetailsButton}
-                        >
-                            {t('view_details')}
-                        </Link>
+                        <div className={styles.productActions}>
+                            <Link
+                                href={`/dashboard/products/${product._id}`}
+                                className={`${styles.actionButton} ${styles.detailsButton}`}
+                            >
+                                {t('view_details')}
+                            </Link>
+                            <Link
+                                href={`/dashboard/products/${product._id}/edit`}
+                                className={styles.actionButton}
+                            >
+                                <PenIcon size={'0.875rem'} />
+                            </Link>
+                        </div>
                     </div>
                     {/* Delete Confirmation Modal */}
                     {showDeleteConfirm && (
