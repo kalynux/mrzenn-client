@@ -8,57 +8,50 @@ import styles from './profile-forms.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import utils from '../services/utils.service';
 import { useLanguage } from '../language-provider';
+import { UpdatePassword } from '../services/types/auth';
 
 interface PasswordFormProps {
-    isActive: boolean;
-    onToggle: () => void;
+    onSubmit: (data: UpdatePassword) => Promise<{ error: boolean | string }>;
+    isLoading: boolean;
 }
 
-export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) {
-    const { updatePassword, isLoading } = useAuthStore();
+export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps) {
     const { t, language } = useLanguage();
-    const [formData, setFormData] = useState({
+    const [passwordData, setPasswordData] = useState<UpdatePassword>({
         password: '',
         newPassword: '',
         confirmPassword: '',
     });
-    const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const [showPasswords, setShowPasswords] = useState({
-        current: false,
-        new: false,
-        confirm: false,
-    });
-    const [isEditing, setIsEditing] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
+    const [showPasswords, setShowPasswords] = useState({
+        password: false,
+        newPassword: false,
+        confirmPassword: false,
+    });
 
     // Handle form input changes
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-        setErrorMessage(null);
         const { name, value } = e.target;
-        setFormData({
-            ...formData,
+        setPasswordData({
+            ...passwordData,
             [name]: value,
         });
 
-        // Clear error for this field when user starts typing
-        if (errors[name]) {
-            setErrors({
-                ...errors,
-                [name]: '',
-            });
-        }
+        setErrors({
+            ...errors,
+            [name]: '',
+            confirmPassword: '',
+        });
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setErrors({});
-        setErrorMessage(null);
-
         const validation = utils.validateUpdatePasswordForm(
             {
-                password: formData.password,
-                newPassword: formData.newPassword,
-                confirmPassword: formData.confirmPassword || '',
+                password: passwordData.password,
+                newPassword: passwordData.newPassword,
+                confirmPassword: passwordData.confirmPassword || '',
             },
             language
         );
@@ -66,169 +59,118 @@ export default function PasswordForm({ isActive, onToggle }: PasswordFormProps) 
         if (!validation.isValid) {
             setErrors(validation.errors);
             return;
-        }
-        const { error } = await updatePassword(formData);
-
-        if (error) {
-            setErrorMessage(typeof error === 'string' && error ? error : 'AN_ERROR_OCCURRED');
         } else {
-            setIsEditing(false);
-            setFormData({
-                password: '',
-                newPassword: '',
-                confirmPassword: '',
-            });
+            const { error } = await onSubmit(passwordData);
+
+            if (!error) {
+                setPasswordData({
+                    password: '',
+                    newPassword: '',
+                    confirmPassword: '',
+                });
+            }
         }
     };
 
-    const handleCancel = () => {
-        setFormData({ password: '', newPassword: '', confirmPassword: '' });
-        setErrors({});
-        setIsEditing(false);
-        setErrorMessage(null);
-    };
-
-    const togglePasswordVisibility = (field: 'current' | 'new' | 'confirm') => {
+    const togglePasswordVisibility = (field: 'password' | 'newPassword' | 'confirmPassword') => {
         setShowPasswords((prev) => ({ ...prev, [field]: !prev[field] }));
     };
 
     return (
         <div className={styles.formSection}>
-            <div className={styles.sectionHeader} onClick={onToggle}>
+            <div className={styles.sectionHeader}>
                 <h3 className={styles.sectionTitle}>{t('change_password_title')}</h3>
-                {isActive ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
             </div>
 
-            {errorMessage && (
-                <div className={styles.errorMessage}>
-                    <span>{t(errorMessage)}</span>
-                </div>
-            )}
-
-            {isActive && (
-                <div className={styles.sectionContent}>
-                    <form onSubmit={handleSubmit} className={styles.form}>
-                        <div className={styles.formGroup}>
-                            <label className={styles.label}>{t('current_password_label')} *</label>
-                            <div className={styles.passwordInput}>
-                                <input
-                                    name="password"
-                                    type={showPasswords.current ? 'text' : 'password'}
-                                    value={formData.password}
-                                    onChange={handleChange}
-                                    disabled={!isEditing}
-                                    required
-                                    className={styles.input}
-                                />
-                                <button
-                                    type="button"
-                                    onClick={() => togglePasswordVisibility('current')}
-                                    className={styles.passwordToggle}
-                                    disabled={!isEditing}
-                                >
-                                    {showPasswords.current ? (
-                                        <EyeOff size={16} />
-                                    ) : (
-                                        <Eye size={16} />
-                                    )}
-                                </button>
-                            </div>
-                            {errors.password && (
-                                <span className={styles.errorText}>{errors.password}</span>
-                            )}
+            <div className={styles.sectionContent}>
+                <form onSubmit={handleSubmit} className={styles.form}>
+                    <div className={styles.formGroup}>
+                        <label className={styles.label}>{t('current_password_label')} *</label>
+                        <div className={styles.passwordInput}>
+                            <input
+                                name="password"
+                                type={showPasswords.password ? 'text' : 'password'}
+                                value={passwordData.password}
+                                onChange={handleChange}
+                                required
+                                className={styles.input}
+                            />
+                            <button
+                                type="button"
+                                onClick={() => togglePasswordVisibility('password')}
+                                className={styles.passwordToggle}
+                            >
+                                {showPasswords.password ? <EyeOff size={16} /> : <Eye size={16} />}
+                            </button>
                         </div>
+                        {errors.password && (
+                            <span className={styles.errorText}>{errors.password}</span>
+                        )}
+                    </div>
 
-                        <div className={styles.formGroup}>
-                            <label className={styles.label}>{t('new_password_label')} *</label>
-                            <div className={styles.passwordInput}>
-                                <input
-                                    name="newPassword"
-                                    type={showPasswords.new ? 'text' : 'password'}
-                                    value={formData.newPassword}
-                                    onChange={handleChange}
-                                    disabled={!isEditing}
-                                    required
-                                    className={styles.input}
-                                />
-                                <button
-                                    type="button"
-                                    onClick={() => togglePasswordVisibility('new')}
-                                    className={styles.passwordToggle}
-                                    disabled={!isEditing}
-                                >
-                                    {showPasswords.new ? <EyeOff size={16} /> : <Eye size={16} />}
-                                </button>
-                            </div>
-                            {errors.newPassword && (
-                                <span className={styles.errorText}>{errors.newPassword}</span>
-                            )}
+                    <div className={styles.formGroup}>
+                        <label className={styles.label}>{t('new_password_label')} *</label>
+                        <div className={styles.passwordInput}>
+                            <input
+                                name="newPassword"
+                                type={showPasswords.newPassword ? 'text' : 'password'}
+                                value={passwordData.newPassword}
+                                onChange={handleChange}
+                                required
+                                className={styles.input}
+                            />
+                            <button
+                                type="button"
+                                onClick={() => togglePasswordVisibility('newPassword')}
+                                className={styles.passwordToggle}
+                            >
+                                {showPasswords.newPassword ? (
+                                    <EyeOff size={16} />
+                                ) : (
+                                    <Eye size={16} />
+                                )}
+                            </button>
                         </div>
+                        {errors.newPassword && (
+                            <span className={styles.errorText}>{errors.newPassword}</span>
+                        )}
+                    </div>
 
-                        <div className={styles.formGroup}>
-                            <label className={styles.label}>{t('confirm_password_label')} *</label>
-                            <div className={styles.passwordInput}>
-                                <input
-                                    name="confirmPassword"
-                                    type={showPasswords.confirm ? 'text' : 'password'}
-                                    value={formData.confirmPassword}
-                                    onChange={handleChange}
-                                    disabled={!isEditing}
-                                    required
-                                    className={styles.input}
-                                />
-                                <button
-                                    type="button"
-                                    onClick={() => togglePasswordVisibility('confirm')}
-                                    className={styles.passwordToggle}
-                                    disabled={!isEditing}
-                                >
-                                    {showPasswords.confirm ? (
-                                        <EyeOff size={16} />
-                                    ) : (
-                                        <Eye size={16} />
-                                    )}
-                                </button>
-                            </div>
-                            {errors.confirmPassword && (
-                                <span className={styles.errorText}>{errors.confirmPassword}</span>
-                            )}
+                    <div className={styles.formGroup}>
+                        <label className={styles.label}>{t('confirm_password_label')} *</label>
+                        <div className={styles.passwordInput}>
+                            <input
+                                name="confirmPassword"
+                                type={showPasswords.confirmPassword ? 'text' : 'password'}
+                                value={passwordData.confirmPassword}
+                                onChange={handleChange}
+                                required
+                                className={styles.input}
+                            />
+                            <button
+                                type="button"
+                                onClick={() => togglePasswordVisibility('confirmPassword')}
+                                className={styles.passwordToggle}
+                            >
+                                {showPasswords.confirmPassword ? (
+                                    <EyeOff size={16} />
+                                ) : (
+                                    <Eye size={16} />
+                                )}
+                            </button>
                         </div>
+                        {errors.confirmPassword && (
+                            <span className={styles.errorText}>{errors.confirmPassword}</span>
+                        )}
+                    </div>
 
-                        <div className={styles.formActions}>
-                            {!isEditing ? (
-                                <button
-                                    type="button"
-                                    onClick={() => setIsEditing(true)}
-                                    className={styles.editButton}
-                                >
-                                    {t('change_password_button')}
-                                </button>
-                            ) : (
-                                <div className={styles.actionButtons}>
-                                    <button
-                                        type="submit"
-                                        disabled={isLoading}
-                                        className={styles.saveButton}
-                                    >
-                                        <Save size={16} />
-                                        {isLoading
-                                            ? `${t('updating_text')}...`
-                                            : t('update_password_button')}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onClick={handleCancel}
-                                        className={styles.cancelButton}
-                                    >
-                                        <X size={16} />
-                                        {t('cancel_button')}
-                                    </button>
-                                </div>
-                            )}
-                        </div>
-                    </form>
-                </div>
-            )}
+                    <div className={styles.formActions}>
+                        <button type="submit" className={styles.saveButton} disabled={isLoading}>
+                            {isLoading ? t('updating') : t('update_password')}
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     );
 }

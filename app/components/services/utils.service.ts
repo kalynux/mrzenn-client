@@ -1,6 +1,7 @@
 import { formValidationTranslation } from '@/app/data/translation';
 import { Language } from '@/app/types/language';
 import libphonenumber from 'google-libphonenumber';
+import { DeliveryAgent } from './types/auth';
 
 export interface ValidationResult {
     isValid: boolean;
@@ -47,6 +48,23 @@ class UtilityService {
         return Object.fromEntries(
             Object.entries(obj).filter(([_, value]) => Array.isArray(value) || !this.isEmpty(value))
         );
+    }
+
+    deepCleanObject(obj: any): any {
+        if (Array.isArray(obj)) {
+            return obj.map((item) => this.deepCleanObject(item));
+        }
+
+        if (obj !== null && typeof obj === 'object') {
+            const cleaned = Object.fromEntries(
+                Object.entries(obj)
+                    .map(([key, value]) => [key, this.deepCleanObject(value)])
+                    .filter(([_, value]) => Array.isArray(value) || !this.isEmpty(value))
+            );
+            return Object.keys(cleaned).length > 0 ? cleaned : null;
+        }
+
+        return obj;
     }
 
     // isValidPhoneNumber = (phone: string): boolean => {
@@ -210,6 +228,72 @@ class UtilityService {
         // if (!data.agreeToTerms) {
         //     errors.agreeToTerms = 'You must agree to the terms and conditions';
         // }
+
+        return {
+            isValid: Object.keys(errors).length === 0,
+            errors,
+        };
+    };
+
+    validateAgentUpdateForm = (data: DeliveryAgent, lang: Language): ValidationResult => {
+        const errors: Record<string, string> = {};
+        console.log('validateAgentUpdateForm');
+
+        if (!data.name.trim()) {
+            errors.name = formValidationTranslation.name_required[lang];
+        } else if (data.name.length < 3) {
+            errors.name = formValidationTranslation.name_min_length[lang];
+        }
+
+        if (data.shopName && data.shopName.length < 2) {
+            errors.shopName = formValidationTranslation.shop_name_min_length[lang];
+        }
+
+        if (data.email && !this.validateEmail(data.email)) {
+            errors.email = formValidationTranslation.email_invalid[lang];
+        }
+
+        if (
+            !Array.isArray(data.region) ||
+            data.region.length === 0 ||
+            data.region.some((r) => !r.trim())
+        ) {
+            errors.region = formValidationTranslation.region_required[lang];
+        }
+
+        if (!data.primaryPhone.trim()) {
+            errors.primaryPhone = formValidationTranslation.primary_phone_required[lang];
+        } else if (!this.isValidPhoneNumber(data.primaryPhone)) {
+            errors.primaryPhone = formValidationTranslation.phone_invalid[lang];
+        }
+
+        if (!data.whatsapp.trim()) {
+            errors.whatsapp = formValidationTranslation.whatsapp_required[lang];
+        } else if (!this.isValidPhoneNumber(data.whatsapp)) {
+            errors.whatsapp = formValidationTranslation.whatsapp_invalid[lang];
+        }
+
+        if (!data.address.trim()) {
+            errors.address = formValidationTranslation.address_required[lang];
+        } else if (data.address.length < 5) {
+            errors.address = formValidationTranslation.address_too_short[lang];
+        }
+
+        if (data.bio && data.bio.length < 10) {
+            errors.bio = formValidationTranslation.bio_too_short?.[lang] ?? 'bio too short';
+        }
+
+        if (data.delivery_fee?.standard && data.delivery_fee.standard < 500) {
+            errors['delivery_fee.standard'] =
+                formValidationTranslation.standard_delivery_fee_invalid?.[lang] ??
+                'Standard fee too low';
+        }
+        
+        if (data.delivery_fee?.express && data.delivery_fee.express < 1000) {
+            errors['delivery_fee.express'] =
+                formValidationTranslation.express_delivery_fee_invalid?.[lang] ??
+                'Express fee too low';
+        }
 
         return {
             isValid: Object.keys(errors).length === 0,

@@ -34,12 +34,11 @@ export default function PasswordForm({ onSubmit, isLoading }: PasswordFormProps)
         });
 
         // Clear error for this field when user starts typing
-        if (errors[name]) {
-            setErrors({
-                ...errors,
-                [name]: '',
-            });
-        }
+        setErrors({
+            ...errors,
+            [name]: '',
+            confirmPassword: '',
+        });
     };
 
     // Toggle password visibility

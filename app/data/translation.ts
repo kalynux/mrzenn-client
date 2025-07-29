@@ -435,6 +435,10 @@ export const translations: Translations = {
         en: 'Delivery Information',
         fr: 'Informations de livraison',
     },
+    my_info: {
+    en: 'My Info',
+    fr: 'Mes informations',
+},
     delivery_info_subtitle: {
         en: 'Please provide your delivery details',
         fr: 'Veuillez fournir vos informations de livraison',
@@ -1124,8 +1128,8 @@ export const translations: Translations = {
         fr: 'Profil public',
     },
     public_profile_description: {
-        en: 'Make your profile visible to customers when they search for delivery agents',
-        fr: "Rendez votre profil visible aux clients lorsqu'ils recherchent des livreurs",
+        en: 'Make your profile visible to vendors when they search for delivery agents',
+        fr: "Rendez votre profil visible aux vendeurs lorsqu'ils recherchent des livreurs",
     },
     active_status_title: {
         en: 'Active Status',
@@ -2236,6 +2240,14 @@ export const translations: Translations = {
         en: 'Start Trial',
         fr: "Commencer l'essai",
     },
+    add_service_region: {
+        en: 'Please add at least one service region.',
+        fr: 'Veuillez ajouter au moins une région de service.',
+    },
+    update_delivery_fee_info: {
+        en: 'Please update your EXPRESS delivery fee.',
+        fr: 'Veuillez mettre à jour votre tarif de livraison EXPRESS.',
+    },
     // active: {
     //     en: 'active',
     //     fr: 'actif',
@@ -2300,10 +2312,13 @@ export const translations: Translations = {
         en: "This product is currently inactive because the vendor's plan has expired.",
         fr: 'Ce produit est actuellement inactif car le forfait du vendeur a expiré.',
     },
-
     PRODUCT_NOT_AVAILABLE: {
         en: 'This product is currently not available. Please check back later or contact the vendor for more information.',
         fr: "Ce produit n'est actuellement pas disponible. Veuillez réessayer plus tard ou contacter le vendeur pour plus d'informations.",
+    },
+    THERE_IS_INPUT_ERROR: {
+        en: 'There is an input error. Please check your entries and try again.',
+        fr: 'Il y a une erreur de saisie. Veuillez vérifier vos champs et réessayer.',
     },
     // STATUS
     COMPLETE: {
@@ -2486,7 +2501,19 @@ export const formValidationTranslation = {
         fr: 'La FAQ doit contenir à la fois une question et une réponse, ou aucune des deux',
     },
     payment_amount_min: {
-        en: 'A valid payment amount is required (minimum 1000)',
-        fr: 'Un montant de paiement valide est requis (minimum 1000)',
+        en: 'A valid payment amount is required (minimum 1000 FCFA)',
+        fr: 'Un montant de paiement valide est requis (minimum 1000 FCFA)',
+    },
+    bio_too_short: {
+        en: 'Bio must be at least 10 characters',
+        fr: 'La biographie doit contenir au moins 10 caractères',
+    },
+    standard_delivery_fee_invalid: {
+        en: 'Standard delivery fee must be at least 500 FCFA',
+        fr: 'Les frais de livraison standard doivent être d\'au moins 500 FCFA',
+    },
+    express_delivery_fee_invalid: {
+        en: 'Express delivery fee must be at least 1000',
+        fr: 'Les frais de livraison express doivent être d\'au moins 1000 FCFA',
     },
 };

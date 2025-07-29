@@ -30,6 +30,27 @@
   padding: 1.5rem;
 }
 
+
+.infoMessage {
+  padding: 0.75rem;
+  background: var(--secondary-color);
+  color: white;
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  display: flex;
+  cursor: pointer;
+}
+
+.infoIcon {
+  margin-left: auto;
+  transition: transform .3s ease;
+}
+
+.infoMessage:hover .infoIcon {
+  transform: scale(1.1) translateX(5px)
+}
+
 .form {
   display: flex;
   flex-direction: column;
@@ -322,6 +343,8 @@
 .formActions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
   margin-top: 1rem;
 }
 

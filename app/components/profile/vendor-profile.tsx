@@ -7,7 +7,6 @@ import ProfileHeader from './profile-header';
 import styles from './vendor-profile.module.css';
 import { useAuthStore } from '@/app/store/useAuthStore';
 import { UpdatePassword, UpdateUser } from '../services/types/auth';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '../language-provider';
 
