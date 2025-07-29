@@ -6,7 +6,7 @@ import PlanStatus from './plan-status';
 import PlanActions from './plan-actions';
 import styles from './plan-management.module.css';
 import { PlanService } from '../services/plans.service';
-import { MyPlanType, PLAN_STATUS } from '../services/types/plans';
+import { MyPlanType } from '../services/types/plans';
 import PaymentModal from '../pricing/payment-modal';
 import TransactionDropdown from './transaction-dropdown';
 import { useLanguage } from '../language-provider';

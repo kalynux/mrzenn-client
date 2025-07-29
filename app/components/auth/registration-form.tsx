@@ -12,8 +12,13 @@ import utils from '../services/utils.service';
 import { appInfo } from '@/app/data/appInfo';
 import { RoleType } from '../services/types/auth';
 import { useLanguage } from '../language-provider';
+import { Eye, EyeOff } from 'lucide-react';
 
-export default function RegistrationForm() {
+export default function RegistrationForm({
+    setTab,
+}: {
+    setTab: React.Dispatch<React.SetStateAction<'login' | 'register'>>;
+}) {
     const router = useRouter();
     const { register, isLoading, redirectPath, role, setRedirectPath } = useAuthStore();
     const { t, language } = useLanguage();
@@ -308,40 +313,43 @@ export default function RegistrationForm() {
                             aria-label={showPassword.password ? 'Hide password' : 'Show password'}
                         >
                             {showPassword.password ? (
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
+                                // <svg
+                                //     viewBox="0 0 24 24"
+                                //     fill="none"
+                                //     xmlns="http://www.w3.org/2000/svg"
+                                // >
+                                //     <path
+                                //         d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
+                                //         stroke="currentColor"
+                                //         strokeWidth="2"
+                                //         strokeLinecap="round"
+                                //         strokeLinejoin="round"
+                                //     />
+                                // </svg>
+
+                                <EyeOff />
                             ) : (
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                    <path
-                                        d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
+                                <Eye />
+                                // <svg
+                                //     viewBox="0 0 24 24"
+                                //     fill="none"
+                                //     xmlns="http://www.w3.org/2000/svg"
+                                // >
+                                //     <path
+                                //         d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                                //         stroke="currentColor"
+                                //         strokeWidth="2"
+                                //         strokeLinecap="round"
+                                //         strokeLinejoin="round"
+                                //     />
+                                //     <path
+                                //         d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
+                                //         stroke="currentColor"
+                                //         strokeWidth="2"
+                                //         strokeLinecap="round"
+                                //         strokeLinejoin="round"
+                                //     />
+                                // </svg>
                             )}
                         </button>
                     </div>
@@ -383,40 +391,43 @@ export default function RegistrationForm() {
                             }
                         >
                             {showPassword.confirmPassword ? (
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
+                                // <svg
+                                //     viewBox="0 0 24 24"
+                                //     fill="none"
+                                //     xmlns="http://www.w3.org/2000/svg"
+                                // >
+                                //     <path
+                                //         d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
+                                //         stroke="currentColor"
+                                //         strokeWidth="2"
+                                //         strokeLinecap="round"
+                                //         strokeLinejoin="round"
+                                //     />
+                                // </svg>
+
+                                <EyeOff />
                             ) : (
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                    <path
-                                        d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
+                                <Eye />
+                                // <svg
+                                //     viewBox="0 0 24 24"
+                                //     fill="none"
+                                //     xmlns="http://www.w3.org/2000/svg"
+                                // >
+                                //     <path
+                                //         d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                                //         stroke="currentColor"
+                                //         strokeWidth="2"
+                                //         strokeLinecap="round"
+                                //         strokeLinejoin="round"
+                                //     />
+                                //     <path
+                                //         d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
+                                //         stroke="currentColor"
+                                //         strokeWidth="2"
+                                //         strokeLinecap="round"
+                                //         strokeLinejoin="round"
+                                //     />
+                                // </svg>
                             )}
                         </button>
                     </div>
@@ -456,6 +467,12 @@ export default function RegistrationForm() {
                     t('create_account_button')
                 )}
             </button>
+            <div className={styles.createAccountLink}>
+                {t('already_have_account_text')}{' '}
+                <a href="#" className={styles.link} onClick={() => setTab('login')}>
+                    {t('already_have_account_link')}
+                </a>
+            </div>
         </form>
     );
 }

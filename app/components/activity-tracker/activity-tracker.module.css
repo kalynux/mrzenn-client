@@ -72,6 +72,11 @@
   background-color: var(--secondary-color);
 }
 
+.errorIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);

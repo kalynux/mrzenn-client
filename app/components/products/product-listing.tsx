@@ -5,7 +5,7 @@ import ProductCard from './product-card';
 import styles from './product-listing.module.css';
 import Link from 'next/link';
 import { ProductService } from '../services/product.service';
-import { ProductType, UpdateProductType } from '../services/types/products';
+import { ProductType } from '../services/types/products';
 import { useLanguage } from '../language-provider';
 
 export default function ProductListing() {
@@ -26,8 +26,6 @@ export default function ProductListing() {
             setIsLoading(false);
         }
     }, []);
-
-    // Handle product status toggle (activate/deactivate)
 
     const handleUpdate = async (productId: string, data: { [key: string]: string | boolean }) => {
         setProducts((prevProducts) =>
@@ -54,19 +52,22 @@ export default function ProductListing() {
                     {t('products_title')} {products.length ? `(${products.length})` : ''}
                 </h1>
                 <p className={styles.subtitle}>{t('manage_products_subtitle')}</p>
-                <Link href="/dashboard/products/add" className={styles.addButton}>
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M12 5v14M5 12h14"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                    {t('add_product_button')}
-                </Link>
+                {products.length !== 0 && (
+                    <Link href="/dashboard/products/add" className={styles.addButton}>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M12 5v14M5 12h14"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                        {t('add_product_button')}
+                    </Link>
+                )}
             </div>
+            <hr />
 
             {isLoading ? (
                 <div className={styles.loadingContainer}>
@@ -84,6 +85,7 @@ export default function ProductListing() {
                 <div className={styles.productGrid}>
                     {products.length === 0 ? (
                         <div className={styles.emptyState}>
+                            <div className={styles.errorIcon}>🛒</div>
                             <p>{t('no_products_text')}</p>
                             <Link href="/dashboard/products/add" className={styles.addButton}>
                                 <svg

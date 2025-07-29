@@ -22,7 +22,7 @@ export default function ActivityTracker() {
             const activityService = new ActivityService();
             const conversation = await activityService.getMyUsersMessages();
 
-            setConversations(conversation);
+            setConversations(conversation || []);
         } catch (err) {
             setError((err as Error).message || 'AN_ERROR_OCCURRED');
         } finally {
@@ -57,6 +57,7 @@ export default function ActivityTracker() {
                 <div className={styles.conversationsList}>
                     {conversations.length === 0 ? (
                         <div className={styles.emptyState}>
+                            <div className={styles.errorIcon}>⚠️</div>
                             <p>{t('no_conversations_found')}</p>
                         </div>
                     ) : (

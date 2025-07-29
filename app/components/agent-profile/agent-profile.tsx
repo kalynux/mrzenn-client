@@ -69,9 +69,13 @@ export default function AgentProfile() {
     if (!user || user.role !== 'DELIVERY_AGENT') {
         return (
             <div onClick={handleLogout} className="redirectContainer">
-                <button className="redirectBtn">
-                    {isLoading ? `${t('loading_text')}...` : t('connect_agent_profile')}
-                </button>
+                <div className={styles.login_container}>
+                    <div className={styles.errorIcon}>⚠️</div>
+                    <span>{t('unable_to_access_profile')}</span>
+                    <button className="redirectBtn">
+                        {isLoading ? `${t('loading_text')}...` : t('connect_agent_profile')}
+                    </button>
+                </div>
             </div>
         );
     }

@@ -65,9 +65,13 @@ export default function VendorProfile() {
     if (!user || user.role !== 'VENDOR') {
         return (
             <div onClick={handleLogout} className="redirectContainer">
-                <button className="redirectBtn">
-                    {isLoading ? t('loading') : t('connect_to_dashboard')}
-                </button>
+                <div className={styles.login_container}>
+                    <div className={styles.errorIcon}>⚠️</div>
+                    <span>{t('unable_to_access_profile')}</span>
+                    <button className="redirectBtn">
+                        {isLoading ? t('loading') : t('connect_to_dashboard')}
+                    </button>
+                </div>
             </div>
         );
     } // should have been redirected

@@ -11,8 +11,13 @@ import { useAuthStore } from '@/app/store/useAuthStore';
 import utils from '../services/utils.service';
 import ForgotPasswordModal from './forgot-password-modal';
 import { useLanguage } from '../language-provider';
+import { Eye, EyeOff } from 'lucide-react';
 
-export default function LoginForm() {
+export default function LoginForm({
+    setTab,
+}: {
+    setTab: React.Dispatch<React.SetStateAction<'login' | 'register'>>;
+}) {
     const router = useRouter();
     const { login, isLoading, redirectPath, role, setRedirectPath } = useAuthStore();
     const { t, language } = useLanguage();
@@ -151,56 +156,63 @@ export default function LoginForm() {
                             aria-label={showPassword ? 'Hide password' : 'Show password'}
                         >
                             {showPassword ? (
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
+                                // <svg
+                                //     viewBox="0 0 24 24"
+                                //     fill="none"
+                                //     xmlns="http://www.w3.org/2000/svg"
+                                // >
+                                //     <path
+                                //         d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22m-16.65-5.29A13.9 13.9 0 0 1 1 12s4-8 11-8c1.94 0 3.75.48 5.33 1.32"
+                                //         stroke="currentColor"
+                                //         strokeWidth="2"
+                                //         strokeLinecap="round"
+                                //         strokeLinejoin="round"
+                                //     />
+                                // </svg>
+                                <EyeOff />
                             ) : (
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                >
-                                    <path
-                                        d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                    <path
-                                        d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
-                                        stroke="currentColor"
-                                        strokeWidth="2"
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                    />
-                                </svg>
+                                <Eye />
+                                // <svg
+                                //     viewBox="0 0 24 24"
+                                //     fill="none"
+                                //     xmlns="http://www.w3.org/2000/svg"
+                                // >
+                                //     <path
+                                //         d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"
+                                //         stroke="currentColor"
+                                //         strokeWidth="2"
+                                //         strokeLinecap="round"
+                                //         strokeLinejoin="round"
+                                //     />
+                                //     <path
+                                //         d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"
+                                //         stroke="currentColor"
+                                //         strokeWidth="2"
+                                //         strokeLinecap="round"
+                                //         strokeLinejoin="round"
+                                //     />
+                                // </svg>
                             )}
                         </button>
                     </div>
                     {errors.password && (
                         <span className={styles.fieldError}>{errors.password}</span>
                     )}
-                </div>
-                <button type="submit" className={styles.submitButton} disabled={isLoading}>
-                    {isLoading ? <span className={styles.buttonSpinner}></span> : t('login_button')}
-                </button>
-                <div className={styles.forgotPassword}>
                     <a href="#" className={styles.link} onClick={handleForgotPasswordClick}>
                         {t('forgot_password_link')}
                     </a>
                 </div>
+                <button type="submit" className={styles.submitButton} disabled={isLoading}>
+                    {isLoading ? <span className={styles.buttonSpinner}></span> : t('login_button')}
+                </button>
+                <div className={styles.createAccountLink}>
+                    {t('create_account_text')}{' '}
+                    <a href="#" className={styles.link} onClick={() => setTab('register')}>
+                        {t('create_account_link')}
+                    </a>
+                </div>
             </form>
+
             {showForgotPassword && (
                 <ForgotPasswordModal onClose={() => setShowForgotPassword(false)} />
             )}

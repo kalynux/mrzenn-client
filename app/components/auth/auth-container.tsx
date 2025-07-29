@@ -28,7 +28,7 @@ export default function AuthContainer() {
             </div>
 
             <div className={styles.formContainer}>
-                {activeTab === 'login' ? <LoginForm /> : <RegistrationForm />}
+                {activeTab === 'login' ? <LoginForm setTab={setActiveTab} /> : <RegistrationForm setTab={setActiveTab} />}
             </div>
         </div>
     );

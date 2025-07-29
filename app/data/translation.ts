@@ -436,9 +436,9 @@ export const translations: Translations = {
         fr: 'Informations de livraison',
     },
     my_info: {
-    en: 'My Info',
-    fr: 'Mes informations',
-},
+        en: 'My Info',
+        fr: 'Mes informations',
+    },
     delivery_info_subtitle: {
         en: 'Please provide your delivery details',
         fr: 'Veuillez fournir vos informations de livraison',
@@ -2248,6 +2248,26 @@ export const translations: Translations = {
         en: 'Please update your EXPRESS delivery fee.',
         fr: 'Veuillez mettre à jour votre tarif de livraison EXPRESS.',
     },
+    unable_to_access_profile: {
+        en: 'Unable to access your profile. Please log in again.',
+        fr: "Impossible d'accéder à votre profil. Veuillez vous reconnecter.",
+    },
+    create_account_text: {
+        en: "Don't have an account?",
+        fr: "Vous n'avez pas de compte ?",
+    },
+    create_account_link: {
+        en: 'Create one now.',
+        fr: 'Créez-en un dès maintenant.',
+    },
+    already_have_account_text: {
+        en: 'Already have an account?',
+        fr: 'Vous avez déjà un compte ?',
+    },
+    already_have_account_link: {
+        en: 'Login now.',
+        fr: 'Connectez-vous maintenant.',
+    },
     // active: {
     //     en: 'active',
     //     fr: 'actif',
@@ -2320,6 +2340,15 @@ export const translations: Translations = {
         en: 'There is an input error. Please check your entries and try again.',
         fr: 'Il y a une erreur de saisie. Veuillez vérifier vos champs et réessayer.',
     },
+    NO_ACCOUNT_FOUND: {
+        en: "Sorry, we couldn't find your account. Please make sure you've entered the correct information.",
+        fr: "Désolé, nous n'avons pas trouvé votre compte. Veuillez vous assurer que les informations saisies sont correctes.",
+    },
+    INVALID_PASSWORD: {
+        en: 'The password you have entered is incorrect.',
+        fr: 'Le mot de passe que vous avez saisi est incorrect.',
+    },
+
     // STATUS
     COMPLETE: {
         en: 'Complete',
@@ -2510,10 +2539,10 @@ export const formValidationTranslation = {
     },
     standard_delivery_fee_invalid: {
         en: 'Standard delivery fee must be at least 500 FCFA',
-        fr: 'Les frais de livraison standard doivent être d\'au moins 500 FCFA',
+        fr: "Les frais de livraison standard doivent être d'au moins 500 FCFA",
     },
     express_delivery_fee_invalid: {
         en: 'Express delivery fee must be at least 1000',
-        fr: 'Les frais de livraison express doivent être d\'au moins 1000 FCFA',
+        fr: "Les frais de livraison express doivent être d'au moins 1000 FCFA",
     },
 };

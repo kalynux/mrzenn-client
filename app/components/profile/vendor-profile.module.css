@@ -44,10 +44,25 @@
   color: var(--primary-color);
 }
 
+.login_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1rem;
+  text-align: center;
+}
+
 .errorMessage {
   background-color: rgba(229, 57, 53, 0.1);
   border-left: 4px solid #e53935;
   color: #e53935;
+}
+
+.errorIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
 }
 
 @keyframes fadeIn {
@@ -55,6 +70,7 @@
     opacity: 0;
     transform: translateY(-10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
